@@ -31,27 +31,21 @@ npm run check     # type-check the project
 Push the **whole project folder** as it is here. It has two parts:
 
 - the source: `src/`, `public/`, `scripts/`, `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `integrations/`, `.gitignore`, `README.md`
+- `.github/workflows/deploy.yml` — the GitHub Actions workflow that builds and deploys the site
 - the built site at the repository root: `index.html`, `paper1.html`, `paper5.html`, `404.html`, `favicon.svg`, `_astro/`, and `.nojekyll`
 
-The built files at the root are what GitHub Pages serves. Do not upload `dist/`, `.astro/`, or `node_modules/`; they are in `.gitignore`.
+Do not upload `dist/`, `.astro/`, or `node_modules/`; they are in `.gitignore`.
 
 ## Publish on GitHub Pages
 
 1. Push this project to the `main` branch of the repository.
-2. In the repository, open **Settings → Pages** and set **Source** to **Deploy from a branch**, branch **main**, folder **/ (root)**.
-3. GitHub Pages serves the site from the root of `main`: `https://psxd.github.io/portfolio/`. No workflow or Actions run is needed.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. GitHub shows the **Deploy to GitHub Pages** workflow (`.github/workflows/deploy.yml`); pick it.
+3. Push to `main` again, or open the **Actions** tab and run **Deploy to GitHub Pages** with **Run workflow**.
+4. The workflow installs dependencies, builds the site with the project base path, and deploys `dist/` to `https://psxd.github.io/portfolio/`.
 
-The root files are built for the project-page URL `https://psxd.github.io/portfolio`, so internal links and assets start with `/portfolio/`. Paper URLs follow the same base path: `/paper1` becomes `https://psxd.github.io/portfolio/paper1`.
+Paper URLs follow the same base path: `/paper1` becomes `https://psxd.github.io/portfolio/paper1`.
 
-## Rebuild the root after a content change
-
-When you change `src/` (for example from the studio), refresh the built files at the root before you push:
-
-```bash
-npm run build:root
-```
-
-This builds the site and copies `dist/` to the repository root (plus `.nojekyll`). Commit the changed root files together with your source change, then push to `main`. GitHub Pages publishes the new files in about a minute.
+The built files at the root are also included as a fallback. If you pick **Deploy from a branch → main → / (root)** instead, GitHub Pages serves them directly with no workflow. After a content change in that mode, run `npm run build:root` to refresh the root files, then commit and push.
 
 ## Open the studio
 
@@ -69,7 +63,7 @@ This builds the site and copies `dist/` to the repository root (plus `.nojekyll`
    - **Repository folder** — `/Users/pradosh/Documents/GitHub/portfolio` by default.
    - **Content file path** — keep `src/data/content.json` (relative to that folder).
 4. Click **Save to repository**. The local dev server writes `src/data/content.json` in this project (the local site updates right away) and in `<folder>/src/data/content.json` in the repository folder. No token is needed.
-5. Run `npm run build:root` in the repository folder to refresh the built site at the root, then commit and push the change with git. GitHub Pages publishes it in about a minute.
+5. Commit and push the change with git in the repository folder. The GitHub Actions workflow rebuilds and deploys the site in a minute or two. (If you use the branch deploy fallback instead, run `npm run build:root` before you commit.)
 
 The save endpoint is `integrations/local-publish.mjs`, a dev-only Vite middleware. It is not part of the static build, and it only writes a `.json` file inside the configured repository folder. When a paper has a PDF, the same endpoint copies it into `<folder>/public/pdfs/`.
 
