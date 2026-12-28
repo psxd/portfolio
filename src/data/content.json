@@ -1,0 +1,387 @@
+{
+  "meta": {
+    "title": "Pradosh Sivaramkumar",
+    "description": "Portfolio of Pradosh Sivaramkumar, an aerospace engineering graduate student at Georgia Institute of Technology working on modelling the near-Earth space environment."
+  },
+  "copy": {
+    "header": {
+      "cta": "Let's talk",
+      "ctaSub": "Get in touch",
+      "subAllPapers": "All papers",
+      "subAbout": "About",
+      "mobileKicker": "Navigate the orbit"
+    },
+    "hero": {
+      "topline": "About",
+      "idLabel": "Portfolio",
+      "scroll": "Scroll to explore",
+      "primaryCta": "Read the papers",
+      "secondaryCta": "Get in touch"
+    },
+    "papers": {
+      "topline": "Papers",
+      "title": "Selected papers.",
+      "lead": "Journal articles, conference papers, and preprints. Every paper has its own page with the abstract, key findings, and a ready-to-copy citation.",
+      "empty": "No papers in this group yet."
+    },
+    "research": {
+      "topline": "Research",
+      "title": "Threads I pull on.",
+      "lead": "The questions that keep me at the whiteboard. Each thread pairs analytical dynamics with numerical optimization and starts from a real mission need.",
+      "outroKicker": "Next orbit",
+      "outroTitle": "Curious how these threads turn into papers?",
+      "outroCta": "Browse the papers",
+      "railHint": "Drag or scroll to pan"
+    },
+    "journey": {
+      "topline": "Journey",
+      "title": "A path, not a line.",
+      "lead": "From the first orbital mechanics lecture to the current research problem. Here is where I studied, what I built, and what I am working on now.",
+      "quote": "“The best trajectory is the one you can explain on a napkin.”",
+      "empty": "Journey entries will appear here once they are added in the studio."
+    },
+    "toolkit": {
+      "topline": "Toolkit",
+      "title": "Instruments of the trade.",
+      "lead": "The languages, tools, and methods I reach for when an orbit refuses to behave.",
+      "skillsKicker": "Experience",
+      "skillsTitle": "Tools that turn equations into trajectories.",
+      "awardsKicker": "Recognition",
+      "awardsTitle": "A few nice nods.",
+      "noteKicker": "Currently",
+      "noteCta": "Start a conversation"
+    },
+    "github": {
+      "topline": "GitHub · Open source",
+      "title": "Code in the open.",
+      "lead": "Solvers, notebooks, and small tools I use in my own research. Fork them, open an issue, or send a better idea.",
+      "cardTag": "GitHub profile",
+      "visitCta": "Visit GitHub",
+      "empty": "Repositories will appear here once they are added in the studio."
+    },
+    "contact": {
+      "eyebrow": "07 — Contact",
+      "title": "Have an orbit worth chasing?",
+      "text": "I am always glad to hear about hard trajectory problems, research collaborations, and talks. Send a note and I will reply within a few days.",
+      "emailCta": "Email me",
+      "copyCta": "Copy email",
+      "cvCta": "View CV",
+      "emailLabel": "Direct line",
+      "sideLabel": "Find me elsewhere"
+    },
+    "footer": {
+      "brandSub": "Graduate Research Assistant",
+      "note": "Made with orbital mechanics & strong coffee."
+    },
+    "paper": {
+      "back": "All papers",
+      "readPdf": "Read the PDF",
+      "tocLabel": "On this page",
+      "abstractKicker": "01 — Overview",
+      "abstractHeading": "Abstract",
+      "findingsKicker": "02 — Results",
+      "findingsHeading": "Key findings",
+      "linksKicker": "03 — Explore",
+      "linksHeading": "Read & links",
+      "pdfCardTitle": "PDF",
+      "localFile": "Local file",
+      "citeKicker": "04 — Reuse",
+      "citeHeading": "Cite this paper",
+      "plainText": "Plain text",
+      "bibtex": "BibTeX",
+      "prevLabel": "← Previous paper",
+      "nextLabel": "Next paper →"
+    }
+  },
+  "profile": {
+    "name": "Pradosh Sivaramkumar",
+    "role": "Aerospace Engineering Graduate Student",
+    "focus": "Astrodynamics & Trajectory Design",
+    "kicker": "Astrodynamics · Space Policy |",
+    "heroLine1": "Orbits are",
+    "heroLine2": "stories in motion.",
+    "heroIntro": "I turn celestial mechanics into practical, fuel-light paths through space — from low-thrust spirals to cislunar orbits that stay put.",
+    "summary": "I am a graduate student in aerospace engineering, researching how spacecraft can move farther, smarter, and with less fuel. My work lives where celestial mechanics meets numerical optimization: low-thrust transfers, cislunar resonances, and autonomous orbit determination. Away from the solver, I enjoy turning hard orbital problems into clear figures, open tools, and good conversations.",
+    "location": "Georgia Institue of Technology · Engineering Space Policy Lab (ESPL)",
+    "email": "you@e.com",
+    "availability": "Open to research collaborations",
+    "cvUrl": "",
+    "socials": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/your-username"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=your-id"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/your-username"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0000-0000-0000-0000"
+      }
+    ]
+  },
+  "stats": [],
+  "research": [
+    {
+      "title": "Cislunar & Multi-Body Dynamics",
+      "kicker": "Gravity's backstage",
+      "description": "I map the hidden highways of the Earth–Moon system: invariant manifolds, resonant orbit families, and the small nudges that move a spacecraft between them.",
+      "questions": [
+        "Which halo families stay cheap to reach and easy to keep?",
+        "How do solar perturbations reshape cislunar resonances?"
+      ],
+      "color": "lavender",
+      "glyph": "halo"
+    },
+    {
+      "title": "Low-Thrust Trajectory Design",
+      "kicker": "Small push, long game",
+      "description": "Electric propulsion turns a tiny, steady push into a completely different route. I build optimization methods that find these slow, fuel-light paths without losing numerical grip.",
+      "questions": [
+        "How can homotopy make hard thrust arcs converge reliably?",
+        "Where do eclipses and power limits bend the optimal path?"
+      ],
+      "color": "peach",
+      "glyph": "spiral"
+    },
+    {
+      "title": "Autonomous Orbit Determination",
+      "kicker": "Knowing where you are",
+      "description": "Far from ground stations, a spacecraft has to estimate its own state. I combine dynamical models with lightweight filters and learned surrogates to keep that estimate honest.",
+      "questions": [
+        "How little tracking data does a robust estimate need?",
+        "When can a learned model safely replace a physics model?"
+      ],
+      "color": "mint",
+      "glyph": "grid"
+    },
+    {
+      "title": "Space Sustainability & End-of-Life",
+      "kicker": "Leaving orbit gracefully",
+      "description": "Every mission needs a quiet exit. I design graveyard and re-entry trajectories that respect resonances, fuel budgets, and the long-term health of the orbital environment.",
+      "questions": [
+        "Which disposal orbits stay stable for a century or more?",
+        "How do we plan safe exits with a degraded spacecraft?"
+      ],
+      "color": "sky",
+      "glyph": "resonance"
+    }
+  ],
+  "papers": [
+    {
+      "id": 1,
+      "title": "Low-Thrust Transfers to Near-Rectilinear Halo Orbits via Indirect Optimization",
+      "authors": "Your Name, Co-author A, and Co-author B",
+      "venue": "Journal of Guidance, Control, and Dynamics",
+      "year": "2026",
+      "status": "Published",
+      "tags": [
+        "Low-thrust",
+        "Cislunar dynamics",
+        "Optimal control"
+      ],
+      "abstract": "Fuel-optimal low-thrust transfers from a geostationary transfer orbit to a southern L2 near-rectilinear halo orbit are highly sensitive to the unstable manifold structure of the Earth–Moon system. This work combines an indirect single-shooting formulation with a homotopy on thrust acceleration to construct feasible spirals in under six hours of compute time. The resulting transfers reduce propellant use by 18.4% over a two-impulse benchmark while meeting eclipse and power constraints.",
+      "keyFindings": [
+        "A homotopy on thrust magnitude converges where direct shooting stalls.",
+        "The L2 stable manifold lowers insertion Δv by 18.4%.",
+        "Eclipse-aware thruster scheduling keeps power margins positive across the spiral."
+      ],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.0000/example.jgcd.2026.1"
+        },
+        {
+          "label": "PDF",
+          "url": "https://example.com/papers/paper1.pdf"
+        }
+      ],
+      "pdfUrl": "",
+      "featured": true
+    },
+    {
+      "id": 5,
+      "title": "Riding the Solar Wind: Displaced Solar Orbits for Low-Cost Heliophysics",
+      "authors": "Your Name, Co-author C, and Co-author B",
+      "venue": "Advances in Space Research",
+      "year": "2026",
+      "status": "Under review",
+      "tags": [
+        "Heliophysics",
+        "Solar sail",
+        "Orbit design"
+      ],
+      "abstract": "Displaced solar orbits can place a small heliophysics observatory far from the Sun–Earth line without a large propulsion budget. We survey artificial equilibrium points created by a low-performance solar sail and identify a family that remains shadow-free for most of the year. A continuation study quantifies sail-area and launch-energy trade-offs, showing that a 45-square-metre sail can hold an off-axis vantage point for a three-year mission.",
+      "keyFindings": [
+        "A shadow-free family of displaced solar orbits exists for modest sail sizes.",
+        "A 45-square-metre sail holds the vantage point for a three-year mission.",
+        "Continuation maps the trade between sail area and launch energy."
+      ],
+      "links": [
+        {
+          "label": "Preprint",
+          "url": "https://example.com/papers/paper5.pdf"
+        }
+      ],
+      "pdfUrl": "",
+      "featured": false
+    }
+  ],
+  "journey": [
+    {
+      "type": "Education",
+      "role": "B.Tech in Aerospace Engineering",
+      "org": "Your Undergraduate University",
+      "location": "",
+      "start": "2017",
+      "end": "2021",
+      "description": "Built a foundation in fluid mechanics, flight dynamics, and numerical methods, then found my way into orbital mechanics through a final-year project on lunar transfer design.",
+      "highlights": [
+        "Graduated first class with distinction",
+        "Bachelor's thesis: Low-energy transfers in the Earth–Moon system"
+      ]
+    },
+    {
+      "type": "Education",
+      "role": "M.S. in Aerospace Engineering",
+      "org": "Your Graduate University",
+      "location": "Astrodynamics & Mission Design Lab",
+      "start": "2021",
+      "end": "2023",
+      "description": "Focused on celestial mechanics and optimal control. My thesis explored reduced-order models for low-energy lunar transfers.",
+      "highlights": [
+        "Thesis: Reduced-order models for low-energy lunar transfers",
+        "Coursework: Advanced celestial mechanics, optimal control, estimation theory"
+      ]
+    },
+    {
+      "type": "Industry",
+      "role": "Trajectory Design Intern",
+      "org": "Company Name",
+      "location": "Summer internship",
+      "start": "2022",
+      "end": "2022",
+      "description": "Supported preliminary trajectory trades for a small lunar orbiter and built an internal tool for quick porkchop plot generation.",
+      "highlights": [
+        "Automated launch-window scans for a small lunar orbiter",
+        "Built an internal porkchop plot generator used by the mission design team"
+      ]
+    },
+    {
+      "type": "Education",
+      "role": "Ph.D. in Aerospace Engineering",
+      "org": "Your University",
+      "location": "Astrodynamics & Mission Design Lab",
+      "start": "2023",
+      "end": "Expected 2027",
+      "description": "Dissertation: Low-thrust pathways to cislunar resonant orbits. My research combines dynamical systems theory, numerical optimization, and eclipse-aware mission design.",
+      "highlights": [
+        "Graduate research assistantship",
+        "Focus: low-thrust transfers, cislunar resonances, and autonomous navigation"
+      ]
+    },
+    {
+      "type": "Research",
+      "role": "Graduate Research Assistant",
+      "org": "Your University",
+      "location": "Astrodynamics & Mission Design Lab",
+      "start": "2023",
+      "end": "Present",
+      "description": "Develop indirect optimization methods for low-thrust cislunar transfers and study station-keeping strategies for resonant orbits under realistic power and navigation constraints.",
+      "highlights": [
+        "Built a homotopy-based indirect solver for fuel-optimal low-thrust arcs",
+        "Developed shadow-aware station-keeping strategies for cislunar resonant orbits",
+        "Mentored three undergraduate researchers on orbital mechanics projects"
+      ]
+    },
+    {
+      "type": "Teaching",
+      "role": "Teaching Assistant",
+      "org": "Your University",
+      "location": "Orbital Mechanics & Space Flight Dynamics",
+      "start": "2024",
+      "end": "Present",
+      "description": "Run weekly problem-solving sessions and labs for a 90-student orbital mechanics course. I also build interactive notebooks that let students see perturbations change an orbit in real time.",
+      "highlights": [
+        "Designed interactive notebooks for orbital perturbation exercises",
+        "Received the departmental Outstanding Teaching Assistant Award"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        "Python",
+        "Julia",
+        "MATLAB",
+        "C++",
+        "Fortran",
+        "SQL"
+      ]
+    },
+    {
+      "category": "Astro tools",
+      "items": [
+        "GMAT",
+        "STK / Ansys",
+        "Orekit",
+        "SPICE",
+        "Tudat",
+        "poliastro"
+      ]
+    },
+    {
+      "category": "Methods",
+      "items": [
+        "Direct & indirect optimization",
+        "Homotopy continuation",
+        "Boundary-value solvers",
+        "Kalman filtering",
+        "Differentiable simulation",
+        "ML surrogates"
+      ]
+    }
+  ],
+  "awards": [],
+  "github": {
+    "username": "your-username",
+    "profileUrl": "https://github.com/your-username",
+    "intro": "I publish the code behind my papers: trajectory solvers, small simulation tools, and teaching notebooks. Everything is open to read, run, and break.",
+    "repos": [
+      {
+        "name": "low-thrust-toolkit",
+        "description": "Indirect optimization and homotopy continuation for fuel-optimal low-thrust transfers.",
+        "language": "Javascript, Python",
+        "stars": "",
+        "url": "https://github.com/your-username/low-thrust-toolkit"
+      },
+      {
+        "name": "lambert-julia",
+        "description": "A differentiable multi-revolution Lambert solver in Julia, with exact sensitivities.",
+        "language": "Julia",
+        "stars": "",
+        "url": "https://github.com/your-username/lambert-julia"
+      },
+      {
+        "name": "cislunar-manifolds",
+        "description": "Scripts to compute invariant manifolds and resonant families in the Earth–Moon system.",
+        "language": "MATLAB",
+        "stars": "",
+        "url": "https://github.com/your-username/cislunar-manifolds"
+      },
+      {
+        "name": "porkchop",
+        "description": "Fast launch-window scans and porkchop plots for preliminary mission design.",
+        "language": "TypeScript",
+        "stars": "",
+        "url": "https://github.com/your-username/porkchop"
+      }
+    ]
+  }
+}

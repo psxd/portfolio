@@ -1,0 +1,25 @@
+---
+import { content, href, homeHref } from '../lib/content';
+import FooterBar from './FooterBar.astro';
+
+const name = content.profile.name || 'Your Name';
+---
+
+<footer class="site-footer" id="top">
+  <div class="container">
+    <div class="site-footer-top">
+      <a class="brand brand--footer" href={href('')}>
+        <span class="brand-text">
+          <span class="brand-name">{name}</span>
+          <span class="brand-sub">{content.copy.footer.brandSub}</span>
+        </span>
+      </a>
+      <nav class="site-footer-nav" aria-label="Footer">
+        <a href={homeHref('about')}>About</a>
+        <a href={homeHref('papers')}>Papers</a>
+        <a href={homeHref('contact')}>Contact</a>
+      </nav>
+    </div>
+    <FooterBar />
+  </div>
+</footer>

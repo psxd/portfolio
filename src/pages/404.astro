@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content, href } from '../lib/content';
+
+const name = content.profile.name || 'Portfolio';
+const home = href('');
+---
+
+<BaseLayout title={`Page not found — ${name}`} description="This page drifted out of its orbit." noindex>
+  <main id="main" class="notfound">
+    <div class="notfound-stars" aria-hidden="true"></div>
+    <div class="notfound-inner">
+      <a class="notfound-brand" href={home}>
+        <span>{name}</span>
+      </a>
+
+      <p class="notfound-code" aria-hidden="true">404</p>
+      <h1 class="notfound-title">This page drifted <em>out of orbit.</em></h1>
+      <p class="notfound-text">
+        The address may be misspelled, or the page may have moved to a new trajectory. Head back to the main site and try from there.
+      </p>
+      <div class="notfound-actions">
+        <a class="btn btn--ink" href={home}>
+          <span>Back to the portfolio</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        {import.meta.env.DEV && (
+          <a class="btn btn--ghost" href={href('studio')}>
+            <span>Open the studio</span>
+          </a>
+        )}
+      </div>
+
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .notfound {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 96px var(--page-pad) 64px;
+    background: transparent;
+  }
+
+  .notfound-stars {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(10, 10, 10, 0.08) 0,
+      rgba(10, 10, 10, 0.08) 1px,
+      transparent 1px,
+      transparent calc(100% / 6)
+    );
+    border-inline: 1px solid rgba(10, 10, 10, 0.08);
+    pointer-events: none;
+  }
+
+  .notfound-inner {
+    position: relative;
+    width: min(100%, 680px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .notfound-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .notfound-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .notfound-mark svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .notfound-code {
+    margin-top: 26px;
+    font-family: var(--font-display);
+    font-style: normal;
+    font-weight: 700;
+    font-size: clamp(6rem, 20vw, 11rem);
+    line-height: 0.82;
+    letter-spacing: -0.06em;
+    color: var(--ink);
+  }
+
+  .notfound-title {
+    margin-top: 20px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5.4vw, 3.6rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .notfound-title em {
+    font-style: normal;
+    font-weight: 700;
+    background: none;
+  }
+
+  .notfound-text {
+    margin-top: 18px;
+    max-width: 480px;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--ink-2);
+  }
+
+  .notfound-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+
+  @media (max-width: 560px) {
+    .notfound-actions {
+      width: 100%;
+    }
+
+    .notfound-actions :global(.btn) {
+      flex: 1 1 100%;
+    }
+  }
+</style>

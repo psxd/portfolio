@@ -1,0 +1,629 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Glyph from '../components/Glyph.astro';
+import '../styles/home.css';
+import {
+  content,
+  href,
+  resolveHref,
+  isExternalUrl,
+  splitKicker,
+  pastelAt,
+  statusTone,
+  typeTone,
+  formatPaperNumber,
+  countLabel,
+  PASTELS,
+  JOURNEY_TYPES,
+  safeUrl,
+} from '../lib/content';
+
+const { profile, papers, research, journey, skills, awards, stats, github, copy } = content;
+const focus = splitKicker(profile.kicker);
+const socials = profile.socials.filter((social) => social.label && safeUrl(social.url));
+const email = profile.email;
+const cvUrl = profile.cvUrl ? resolveHref(profile.cvUrl) : '';
+const year = new Date().getFullYear();
+
+const words = (value: string): string[] => value.trim().split(/\s+/).filter(Boolean);
+const fullName = profile.name || 'Your Name';
+const firstName = words(fullName)[0] || fullName;
+const line1 = ['Hi,', "I'm"];
+const line2 = [firstName];
+
+const githubUrl = github.profileUrl ? safeUrl(github.profileUrl) : github.username ? `https://github.com/${github.username}` : '';
+const githubExternal = isExternalUrl(githubUrl);
+const githubName = github.username || 'your-username';
+const githubIntro = github.intro || 'Open-source solvers, notebooks, and small tools from my research. Everything is open to read, run, and break.';
+const repoCount = github.repos.length;
+const parseStars = (value: string): number => {
+  const match = value.trim().toLowerCase().match(/^([\d.]+)\s*([km])?/);
+  if (!match) return 0;
+  const base = parseFloat(match[1]);
+  if (!Number.isFinite(base)) return 0;
+  return base * (match[2] === 'k' ? 1000 : match[2] === 'm' ? 1000000 : 1);
+};
+const starTotal = github.repos.reduce((total, repo) => total + parseStars(repo.stars), 0);
+const starsLabel = starTotal >= 1000 ? `${(starTotal / 1000).toFixed(1)}k` : String(Math.round(starTotal));
+const pulseTones = ['var(--paper)', 'var(--accent)', 'var(--paper)', 'var(--accent)'];
+const pulseDots = Array.from({ length: 65 }, (_, index) => {
+  const wave = Math.abs(Math.sin(index * 0.83) * Math.cos(index * 0.37) * Math.sin(index * 0.21 + 1.3));
+  const level = wave > 0.16 ? 0.24 + wave * 0.7 : 0.08;
+  return { o: Math.min(0.95, level).toFixed(2), d: index, tone: pulseTones[index % pulseTones.length] };
+});
+
+const statusGroup = (status: string): string => {
+  const value = status.toLowerCase();
+  if (value.includes('review') || value.includes('submitted')) return 'review';
+  if (value.includes('conference') || value.includes('proceedings')) return 'conference';
+  if (value.includes('preprint')) return 'preprint';
+  return 'published';
+};
+const filterLabels: Record<string, string> = {
+  published: 'Published',
+  conference: 'Conference',
+  review: 'Under review',
+  preprint: 'Preprint',
+};
+const filterOrder = ['published', 'conference', 'review', 'preprint'];
+const paperGroups = papers.map((paper) => statusGroup(paper.status));
+const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
+---
+
+<BaseLayout>
+  <Header isHome />
+  <main id="main">
+    <!-- ============ Hero (nav: About) ============ -->
+    <section class="hero" id="about" data-hero aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="section-topline hero-topline">
+            <span class="num">01</span>
+            <span>{copy.hero.topline}</span>
+            <span class="rule"></span>
+          </div>
+
+          <p class="hero-id hero-anim">
+            <strong>{copy.hero.idLabel}</strong>
+            <span class="slash">/</span>
+            <span>Vol. {year}</span>
+            {profile.location && (
+              <>
+                <span class="slash">/</span>
+                <span>{profile.location}</span>
+              </>
+            )}
+          </p>
+
+          <h1 class="hero-title" id="hero-title" aria-label={`${line1.join(' ')} ${fullName}`}>
+            <span class="hero-line" aria-hidden="true">
+              {line1.map((word, index) => (
+                <span class="word"><span class="word-in" style={`--i:${index}`}>{word}</span></span>
+              ))}
+            </span>
+            <span class="hero-line" aria-hidden="true">
+              {line2.map((word, index) => (
+                <span class="word"><span class="word-in" style={`--i:${index}`}>{word}</span></span>
+              ))}
+            </span>
+          </h1>
+
+          <p class="hero-intro hero-anim">{profile.heroIntro}</p>
+
+          <div class="hero-actions hero-anim">
+            <a class="btn btn--ink" href="#papers">
+              <span>{copy.hero.primaryCta}</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact">
+              <span>{copy.hero.secondaryCta}</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5h11v7h-11zM3 5l5 3.6L13 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          </div>
+
+          {focus.length > 0 && (
+            <ul class="hero-focus hero-anim" aria-label="Focus areas">
+              {focus.map((item) => <li>{item}</li>)}
+            </ul>
+          )}
+        </div>
+
+      </div>
+
+      <a class="hero-scroll" href="#papers">
+        <span class="hero-scroll-line" aria-hidden="true"></span>
+        <span>{copy.hero.scroll}</span>
+      </a>
+
+    </section>
+
+    <!-- ============ Papers ============ -->
+    <section class="papers" id="papers" aria-labelledby="papers-title">
+      <div class="container">
+        <div class="section-topline" data-reveal>
+          <span class="num">02</span>
+          <span>{copy.papers.topline}</span>
+          <span class="rule"></span>
+        </div>
+        <div class="papers-head">
+          <h2 class="papers-title" id="papers-title" data-reveal>{copy.papers.title}</h2>
+          <p class="papers-lead" data-reveal style="--delay:100ms">
+            {copy.papers.lead}
+          </p>
+        </div>
+
+        {papers.length > 0 ? (
+          <>
+            <div class="papers-toolbar" data-reveal="fade">
+              <div class="paper-filters" role="group" aria-label="Filter papers by type">
+                <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
+                  All <span class="filter-count">{papers.length}</span>
+                </button>
+                {presentFilters.map((key) => (
+                  <button class="filter-btn" type="button" data-filter={key} aria-pressed="false">
+                    {filterLabels[key]} <span class="filter-count">{paperGroups.filter((group) => group === key).length}</span>
+                  </button>
+                ))}
+              </div>
+              <p class="paper-count" data-paper-count aria-live="polite">{countLabel(papers.length, 'paper')}</p>
+            </div>
+
+            <div class="paper-list" data-paper-list>
+              {papers.map((paper, index) => (
+                <article
+                  class="paper-item"
+                  data-paper-item
+                  data-status={paperGroups[index]}
+                  data-reveal
+                  style={`--row-bg: var(--${pastelAt(index)}-2); --delay:${Math.min(index, 4) * 60}ms`}
+                >
+                  <a
+                    class="paper-link"
+                    href={href(`paper${paper.id}`)}
+                    data-peek-link
+                    data-peek-tone={pastelAt(index)}
+                    data-peek-meta={`${paper.year} · ${paper.status}`}
+                    data-peek-title={paper.title}
+                    data-peek-text={paper.abstract}
+                  >
+                    <span class="paper-number">{formatPaperNumber(paper.id)}</span>
+                    <span class="paper-main">
+                      <span class="paper-meta">
+                        <span class="paper-status" style={`--status-color: var(--${statusTone(paper.status)})`}>{paper.status}</span>
+                        <span class="paper-year">{paper.year}</span>
+                      </span>
+                      <span class="paper-title">{paper.title}</span>
+                      {paper.authors && <span class="paper-authors">{paper.authors}</span>}
+                      {paper.venue && <span class="paper-venue">{paper.venue}</span>}
+                    </span>
+                    <span class="paper-side">
+                      {paper.tags.length > 0 && (
+                        <span class="paper-tags">
+                          {paper.tags.slice(0, 3).map((tag) => <span class="paper-tag">{tag}</span>)}
+                        </span>
+                      )}
+                      <span class="paper-arrow" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      </span>
+                    </span>
+                  </a>
+                </article>
+              ))}
+            </div>
+            <p class="papers-empty" data-papers-empty hidden>{copy.papers.empty}</p>
+          </>
+        ) : (
+          <p class="papers-empty">Papers will appear here as soon as they are added in the studio.</p>
+        )}
+      </div>
+    </section>
+
+    <div class="paper-peek" data-peek-card aria-hidden="true">
+      <div class="paper-peek-top">
+        <span data-peek-meta></span>
+        <span aria-hidden="true">↗</span>
+      </div>
+      <p class="paper-peek-title" data-peek-title></p>
+      <p class="paper-peek-text" data-peek-text></p>
+      <span class="paper-peek-cta">
+        Read the paper
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </span>
+    </div>
+
+    <!-- ============ Research ============ -->
+    <section class="research" id="research" data-research aria-labelledby="research-title">
+      <div class="research-sticky">
+        <div class="container">
+          <div class="section-topline" data-reveal="fade">
+            <span class="num">03</span>
+            <span>{copy.research.topline}</span>
+            <span class="rule"></span>
+          </div>
+          <div class="research-head-row">
+            <h2 class="research-title" id="research-title" data-reveal>{copy.research.title}</h2>
+            <p class="research-lead" data-reveal style="--delay:90ms">
+              {copy.research.lead}
+            </p>
+          </div>
+        </div>
+
+        <div class="research-viewport" data-research-viewport>
+          <div class="research-track" data-research-track>
+            {research.map((item, index) => (
+              <article class={`research-card research-card--${item.color}`}>
+                <div class="research-card-top">
+                  <span class="research-index">{formatPaperNumber(index + 1)}</span>
+                  <span class="research-kicker">{item.kicker}</span>
+                  <Glyph name={item.glyph} />
+                </div>
+                <div class="research-card-body">
+                  <h3>{item.title}</h3>
+                  <p class="research-card-desc">{item.description}</p>
+                  {item.questions.length > 0 && (
+                    <ul class="research-questions">
+                      {item.questions.map((question, qIndex) => (
+                        <li><span>Q{qIndex + 1}</span>{question}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                <div class="research-card-foot">
+                  <span>Thread {formatPaperNumber(index + 1)}</span>
+                  <span>{item.questions.length > 0 ? countLabel(item.questions.length, 'question') : 'Ongoing'}</span>
+                </div>
+              </article>
+            ))}
+
+            <article class="research-card research-card--outro">
+              <svg class="research-outro-orbit" viewBox="0 0 300 240" fill="none" aria-hidden="true">
+                <ellipse cx="150" cy="120" rx="140" ry="52" stroke="currentColor" stroke-width="1.2" transform="rotate(-24 150 120)" />
+                <ellipse cx="150" cy="120" rx="92" ry="32" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 7" transform="rotate(28 150 120)" />
+                <circle cx="150" cy="120" r="24" fill="currentColor" />
+                <circle cx="262" cy="60" r="9" fill="currentColor" />
+              </svg>
+              <p class="research-outro-kicker">{copy.research.outroKicker}</p>
+              <h3 class="research-outro-title">{copy.research.outroTitle}</h3>
+              <a class="btn btn--ink" href="#papers">
+                <span>{copy.research.outroCta}</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="research-rail">
+            <span class="research-rail-count">
+              <span data-research-current>01</span> / {formatPaperNumber(Math.max(1, research.length))}
+            </span>
+            <span class="research-rail-line" aria-hidden="true"><span></span></span>
+            <span class="research-rail-hint" data-research-hint>{copy.research.railHint}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Journey ============ -->
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <div class="container journey-grid">
+        <div class="journey-intro" data-reveal="left">
+          <div class="section-topline">
+            <span class="num">04</span>
+            <span>{copy.journey.topline}</span>
+            <span class="rule"></span>
+          </div>
+          <h2 class="journey-title" id="journey-title">{copy.journey.title}</h2>
+          <p class="journey-lead">
+            {copy.journey.lead}
+          </p>
+          {journey.length > 0 && (
+            <div class="journey-legend" aria-label="Entry types">
+              {JOURNEY_TYPES.map((type) => <span>{type}</span>)}
+            </div>
+          )}
+          <blockquote class="journey-quote">{copy.journey.quote}</blockquote>
+        </div>
+
+        {journey.length > 0 ? (
+          <ol class="journey-list" data-journey>
+            {journey.map((item, index) => (
+              <li class="journey-item" data-reveal style={`--delay:${Math.min(index, 4) * 50}ms`}>
+                <span class="journey-node" aria-hidden="true"></span>
+                <article
+                  class="journey-card"
+                  style={`--type-color: var(--${typeTone(item.type)}); --type-soft: var(--${typeTone(item.type)}-2)`}
+                >
+                  <div class="journey-meta">
+                    <span class="journey-type">{item.type}</span>
+                    <span class="journey-period">{item.start || item.end ? `${item.start}${item.end ? ` — ${item.end}` : ''}` : ''}</span>
+                  </div>
+                  <h3 class="journey-role">{item.role}</h3>
+                  {(item.org || item.location) && (
+                    <p class="journey-org">
+                      {item.org}
+                      {item.org && item.location && <span>·</span>}
+                      {item.location}
+                    </p>
+                  )}
+                  {item.description && <p class="journey-desc">{item.description}</p>}
+                  {item.highlights.length > 0 && (
+                    <ul class="journey-highlights">
+                      {item.highlights.map((highlight) => <li>{highlight}</li>)}
+                    </ul>
+                  )}
+                </article>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="papers-empty">{copy.journey.empty}</p>
+        )}
+      </div>
+    </section>
+
+    <!-- ============ Toolkit ============ -->
+    <section class="toolkit" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="container">
+        <div class="toolkit-head">
+          <div class="section-topline" data-reveal>
+            <span class="num">05</span>
+            <span>{copy.toolkit.topline}</span>
+            <span class="rule"></span>
+          </div>
+          <h2 class="toolkit-title" id="toolkit-title" data-reveal>{copy.toolkit.title}</h2>
+          <p class="toolkit-lead" data-reveal style="--delay:90ms">
+            {copy.toolkit.lead}
+          </p>
+        </div>
+
+        <div class="bento">
+          {skills.length > 0 && (
+            <div class="bento-card bento-skills" data-reveal="scale">
+              <div class="bento-card-head">
+                <span>{copy.toolkit.skillsKicker}</span>
+                <span>{countLabel(skills.length, 'group')}</span>
+              </div>
+              <h3 class="bento-card-title">{copy.toolkit.skillsTitle}</h3>
+              <div class="skill-groups">
+                {skills.map((group, index) => (
+                  <div class="skill-group">
+                    <span class="skill-group-name">{group.category}</span>
+                    <div class="skill-chips">
+                      {group.items.map((item) => (
+                        <span class="skill-chip" style={`--chip-bg: var(--${PASTELS[index % PASTELS.length]}-2)`}>{item}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {awards.length > 0 && (
+            <div class="bento-card bento-awards" data-reveal="scale" style="--delay:90ms">
+              <div class="bento-card-head">
+                <span>{copy.toolkit.awardsKicker}</span>
+                <span>{countLabel(awards.length, 'honor')}</span>
+              </div>
+              <h3 class="bento-card-title">{copy.toolkit.awardsTitle}</h3>
+              <ul class="award-list">
+                {awards.map((award) => (
+                  <li class="award-item">
+                    <span class="award-year">{award.year}</span>
+                    <span>
+                      <span class="award-title">{award.title}</span>
+                      {award.org && <span class="award-org" style="display:block">{award.org}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {stats.length > 0 && (
+            <div class="bento-card bento-stats" data-reveal="scale" aria-label="Numbers at a glance" style="--delay:120ms">
+              {stats.map((stat, index) => (
+                <div class="stat">
+                  <div>
+                    <span class="stat-value" data-count={stat.value}>{stat.value}</span>
+                    {stat.suffix && <span class="stat-suffix" style={`--stat-accent: var(--${PASTELS[(index + 3) % PASTELS.length]})`}>{stat.suffix}</span>}
+                  </div>
+                  <p class="stat-label">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div class="bento-card bento-note" data-reveal="scale" style="--delay:120ms">
+            <svg class="bento-note-orbit" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <ellipse cx="120" cy="120" rx="112" ry="42" stroke="currentColor" stroke-width="1.3" transform="rotate(-24 120 120)" />
+              <ellipse cx="120" cy="120" rx="74" ry="28" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 7" transform="rotate(30 120 120)" />
+              <circle cx="120" cy="120" r="20" fill="currentColor" />
+              <circle cx="214" cy="66" r="8" fill="currentColor" />
+            </svg>
+            <p class="bento-note-kicker">{copy.toolkit.noteKicker}</p>
+            <p class="bento-note-title">{profile.availability || 'Always happy to talk shop.'}</p>
+            <a class="btn btn--ink btn--sm" href={email ? `mailto:${email}` : '#contact'}>
+              <span>{copy.toolkit.noteCta}</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GitHub ============ -->
+    <section class="github" id="github" aria-labelledby="github-title">
+      <div class="container">
+        <div class="github-head">
+          <div class="section-topline" data-reveal>
+            <span class="num">06</span>
+            <span>{copy.github.topline}</span>
+            <span class="rule"></span>
+          </div>
+          <h2 class="github-title" id="github-title" data-reveal>{copy.github.title}</h2>
+          <p class="github-lead" data-reveal style="--delay:90ms">
+            {copy.github.lead}
+          </p>
+        </div>
+
+        <div class="github-grid">
+          <div class="github-card" data-reveal>
+            <div class="github-card-top">
+              <span class="github-mark" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>
+              </span>
+              <span class="github-card-tag">{copy.github.cardTag}</span>
+            </div>
+            <div>
+              <p class="github-handle">@{githubName}</p>
+              <div class="github-pulse" aria-hidden="true">
+                {pulseDots.map((dot) => <span class="pulse-dot" style={`--o:${dot.o};--d:${dot.d};--dot:${dot.tone}`}></span>)}
+              </div>
+            </div>
+            <p class="github-card-note">{githubIntro}</p>
+            <div class="github-card-stats">
+              <div class="github-stat">
+                <strong>{repoCount}</strong>
+                <span>{repoCount === 1 ? 'Public repo' : 'Public repos'}</span>
+              </div>
+              {starTotal > 0 && (
+                <div class="github-stat">
+                  <strong>{starsLabel}</strong>
+                  <span>Stars earned</span>
+                </div>
+              )}
+            </div>
+            {githubUrl && (
+              <div class="github-card-actions">
+                <a
+                  class="btn btn--sm btn--light"
+                  href={resolveHref(githubUrl)}
+                  target={githubExternal ? '_blank' : undefined}
+                  rel={githubExternal ? 'noopener noreferrer' : undefined}
+                >
+                  <span>{copy.github.visitCta}</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
+              </div>
+            )}
+          </div>
+
+          {github.repos.length > 0 ? (
+            <div class="github-list">
+              {github.repos.map((repo, index) => {
+                const repoUrl = repo.url ? safeUrl(repo.url) : '';
+                const repoExternal = isExternalUrl(repoUrl);
+                const rowStyle = `--row-bg: var(--${PASTELS[index % PASTELS.length]}-2); --delay:${Math.min(index, 4) * 60}ms`;
+                const rowContent = (
+                  <>
+                    <span class="github-row-num">{formatPaperNumber(index + 1)}</span>
+                    <span class="github-row-main">
+                      <span class="github-row-name">{repo.name || 'Repository'}</span>
+                      {repo.description && <span class="github-row-desc">{repo.description}</span>}
+                      {(repo.language || repo.stars) && (
+                        <span class="github-row-meta">
+                          {repo.language && (
+                            <span class="github-lang" style={`--lang: var(--${PASTELS[(index + 2) % PASTELS.length]})`}>{repo.language}</span>
+                          )}
+                          {repo.stars && <span class="github-stars">{repo.stars}</span>}
+                        </span>
+                      )}
+                    </span>
+                    <span class="github-row-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </span>
+                  </>
+                );
+                return repoUrl ? (
+                  <a
+                    class="github-row"
+                    href={resolveHref(repoUrl)}
+                    target={repoExternal ? '_blank' : undefined}
+                    rel={repoExternal ? 'noopener noreferrer' : undefined}
+                    data-reveal
+                    style={rowStyle}
+                  >{rowContent}</a>
+                ) : (
+                  <div class="github-row" data-reveal style={rowStyle}>{rowContent}</div>
+                );
+              })}
+            </div>
+          ) : (
+            <p class="github-empty">{copy.github.empty}</p>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel" data-reveal="scale">
+
+          <div class="contact-copy">
+            <p class="contact-eyebrow">{copy.contact.eyebrow}</p>
+            <h2 class="contact-title" id="contact-title">{copy.contact.title}</h2>
+            <p class="contact-text">
+              {copy.contact.text}
+            </p>
+            <div class="contact-actions">
+              {email && (
+                <a class="btn btn--ink" href={`mailto:${email}`}>
+                  <span>{copy.contact.emailCta}</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5h11v7h-11zM3 5l5 3.6L13 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
+              )}
+              {email && (
+                <button class="btn btn--ghost" type="button" data-copy={email} data-copy-message="Email address copied">
+                  <span>{copy.contact.copyCta}</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" stroke="currentColor" stroke-width="1.4" /><path d="M10.5 3.5v-.2a1.3 1.3 0 0 0-1.3-1.3H3.8a1.3 1.3 0 0 0-1.3 1.3v5.4a1.3 1.3 0 0 0 1.3 1.3h.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+                </button>
+              )}
+              {cvUrl && (
+                <a class="btn btn--ghost" href={cvUrl} target="_blank" rel="noopener noreferrer">
+                  <span>{copy.contact.cvCta}</span>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
+              )}
+            </div>
+            {email && (
+              <div class="contact-email-row">
+                <span class="contact-email-label">{copy.contact.emailLabel}</span>
+                <a class="contact-email" href={`mailto:${email}`}>{email}</a>
+              </div>
+            )}
+          </div>
+
+          {socials.length > 0 && (
+            <div class="contact-side">
+              <p class="contact-side-label">{copy.contact.sideLabel}</p>
+              {socials.map((social) => {
+                const external = isExternalUrl(social.url);
+                return (
+                  <a
+                    class="contact-social"
+                    href={resolveHref(social.url)}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                  >
+                    <span>{social.label}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+  <script>
+    import '../scripts/home';
+  </script>
+</BaseLayout>

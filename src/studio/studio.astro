@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Studio from '../components/studio/Studio';
+import '../styles/studio.css';
+---
+
+<BaseLayout title="Content Studio" description="Edit your portfolio content in the browser." noindex bodyClass="studio-body">
+  <Studio client:only="preact" />
+</BaseLayout>
