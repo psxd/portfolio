@@ -28,27 +28,30 @@ npm run check     # type-check the project
 
 ## What to upload to GitHub
 
-Push the **whole project folder** as it is here — the source files. Do not upload `dist/` or `node_modules/`; they are already listed in `.gitignore`, and GitHub Actions builds the site for you.
+Push the **whole project folder** as it is here. It has two parts:
 
-Included in the upload:
+- the source: `src/`, `public/`, `scripts/`, `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `integrations/`, `.gitignore`, `README.md`
+- the built site at the repository root: `index.html`, `paper1.html`, `paper5.html`, `404.html`, `favicon.svg`, `_astro/`, and `.nojekyll`
 
-- `src/` — pages, styles, scripts, studio, and `src/data/content.json`
-- `public/` — `favicon.svg`, and your CV PDF if you add one
-- `.github/workflows/deploy.yml` — the build and deploy workflow (keep this exact path)
-- `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `.gitignore`, `README.md`
-
-The easiest and safest way is to push from this folder with git: `git init`, `git add .`, `git commit -m "Initial site"`, then push to your new repository on GitHub.
-
-If you use the GitHub website instead: **Add file → Upload files** skips folders that start with a dot, so the `.github` folder will not be uploaded. After the upload, create the workflow by hand with **Add file → Create new file**, type `.github/workflows/deploy.yml` as the file name, and paste the contents of the local `.github/workflows/deploy.yml`.
+The built files at the root are what GitHub Pages serves. Do not upload `dist/`, `.astro/`, or `node_modules/`; they are in `.gitignore`.
 
 ## Publish on GitHub Pages
 
-1. Create a new repository on GitHub and push this project to the `main` branch.
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Push again (or run the **Deploy to GitHub Pages** workflow from the Actions tab).
-4. The workflow in `.github/workflows/deploy.yml` builds the site and deploys it. It passes `SITE_URL` and `BASE_PATH` to Astro, so the site works at both `https://username.github.io/` and `https://username.github.io/repo/`.
+1. Push this project to the `main` branch of the repository.
+2. In the repository, open **Settings → Pages** and set **Source** to **Deploy from a branch**, branch **main**, folder **/ (root)**.
+3. GitHub Pages serves the site from the root of `main`: `https://psxd.github.io/portfolio/`. No workflow or Actions run is needed.
 
-Paper URLs follow the same base path. In a project page, `/paper1` becomes `https://username.github.io/repo/paper1`.
+The root files are built for the project-page URL `https://psxd.github.io/portfolio`, so internal links and assets start with `/portfolio/`. Paper URLs follow the same base path: `/paper1` becomes `https://psxd.github.io/portfolio/paper1`.
+
+## Rebuild the root after a content change
+
+When you change `src/` (for example from the studio), refresh the built files at the root before you push:
+
+```bash
+npm run build:root
+```
+
+This builds the site and copies `dist/` to the repository root (plus `.nojekyll`). Commit the changed root files together with your source change, then push to `main`. GitHub Pages publishes the new files in about a minute.
 
 ## Open the studio
 
@@ -66,7 +69,7 @@ Paper URLs follow the same base path. In a project page, `/paper1` becomes `http
    - **Repository folder** — `/Users/pradosh/Documents/GitHub/portfolio` by default.
    - **Content file path** — keep `src/data/content.json` (relative to that folder).
 4. Click **Save to repository**. The local dev server writes `src/data/content.json` in this project (the local site updates right away) and in `<folder>/src/data/content.json` in the repository folder. No token is needed.
-5. Commit and push the change with git in the repository folder. GitHub Pages rebuilds the site in a minute or two.
+5. Run `npm run build:root` in the repository folder to refresh the built site at the root, then commit and push the change with git. GitHub Pages publishes it in about a minute.
 
 The save endpoint is `integrations/local-publish.mjs`, a dev-only Vite middleware. It is not part of the static build, and it only writes a `.json` file inside the configured repository folder. When a paper has a PDF, the same endpoint copies it into `<folder>/public/pdfs/`.
 
