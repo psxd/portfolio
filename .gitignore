@@ -1,0 +1,13 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# local files
+.freebuff/
+.env
+.env.local
+.DS_Store
+*.log

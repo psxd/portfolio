@@ -1,0 +1,80 @@
+---
+import type { GlyphName } from '../lib/types';
+
+interface Props {
+  name: GlyphName;
+  class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+---
+
+<svg class:list={['glyph', `glyph--${name}`, className]} viewBox="0 0 180 120" fill="none" aria-hidden="true">
+  {name === 'halo' && (
+    <>
+      <ellipse cx="90" cy="60" rx="72" ry="24" stroke="currentColor" stroke-width="1.5" transform="rotate(-16 90 60)" />
+      <ellipse cx="90" cy="60" rx="52" ry="32" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 6" transform="rotate(32 90 60)" />
+      <path d="M90 60C92 38 110 27 132 34C143 41 140 58 123 67C107 76 90 72 78 62" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="90" cy="60" r="9" fill="currentColor" />
+      <circle cx="132" cy="34" r="5" class="glyph-dot" fill="currentColor" />
+      <path d="M20 93h28M48 93l-5-4m5 4-5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      <circle cx="153" cy="87" r="2.5" fill="currentColor" />
+    </>
+  )}
+  {name === 'spiral' && (
+    <>
+      <path d="M91 60c0-7 6-12 13-11 11 2 17 14 14 26-4 18-24 28-43 22C51 89 38 63 47 39 58 10 103-3 137 18c15 10 22 25 24 41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      <circle cx="91" cy="60" r="7" fill="currentColor" />
+      <circle cx="161" cy="59" r="4.5" class="glyph-dot" fill="currentColor" />
+      <path d="M20 26v14M13 33h14M168 96v10M163 101h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M65 108h50" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 6" stroke-linecap="round" />
+    </>
+  )}
+  {name === 'grid' && (
+    <>
+      <g class="glyph-orbit">
+        <ellipse cx="90" cy="60" rx="68" ry="20" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 6" transform="rotate(20 90 60)" />
+      </g>
+      <g stroke="currentColor" stroke-width="1.2">
+        <path d="M56 36 90 60l34-24M56 84l34-24m34 24L90 60M90 28v64" />
+      </g>
+      <g fill="currentColor">
+        <circle cx="90" cy="60" r="7" />
+        <circle cx="56" cy="36" r="4" />
+        <circle cx="124" cy="36" r="4" />
+        <circle cx="56" cy="84" r="4" />
+        <circle cx="124" cy="84" r="4" />
+        <circle cx="38" cy="62" r="2.5" />
+        <circle cx="142" cy="58" r="2.5" />
+      </g>
+      <circle cx="142" cy="58" r="7" stroke="currentColor" stroke-width="1.3" class="glyph-pulse" />
+    </>
+  )}
+  {name === 'resonance' && (
+    <>
+      <path d="M16 60c15 0 15-32 30-32s15 64 30 64 15-64 30-64 15 64 30 64 15-32 28-32" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="glyph-wave" />
+      <path d="M16 60h148" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 5" />
+      <circle cx="46" cy="28" r="4" fill="currentColor" />
+      <circle cx="136" cy="92" r="4" fill="currentColor" />
+      <path d="M26 24v10M21 29h10M154 92v8M150 96h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+    </>
+  )}
+  {name === 'orbit' && (
+    <>
+      <ellipse cx="90" cy="60" rx="70" ry="26" stroke="currentColor" stroke-width="1.5" transform="rotate(-22 90 60)" />
+      <ellipse cx="90" cy="60" rx="46" ry="16" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 6" transform="rotate(28 90 60)" />
+      <circle cx="90" cy="60" r="12" fill="currentColor" />
+      <circle cx="145" cy="34" r="5.5" fill="currentColor" class="glyph-dot" />
+      <circle cx="46" cy="82" r="3" fill="currentColor" />
+    </>
+  )}
+  {name === 'comet' && (
+    <>
+      <path d="M30 98C55 22 116 8 158 26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M44 96C70 42 115 30 148 42" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 6" stroke-linecap="round" />
+      <circle cx="72" cy="64" r="11" fill="currentColor" />
+      <path d="M36 32 52 44M20 54l20 4M48 16l10 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      <circle cx="146" cy="34" r="4" fill="currentColor" class="glyph-dot" />
+    </>
+  )}
+</svg>

@@ -1,0 +1,100 @@
+---
+import { content, href, homeHref } from '../lib/content';
+
+interface Props {
+  isHome?: boolean;
+  minimal?: boolean;
+}
+
+const { isHome = true, minimal = false } = Astro.props;
+const name = content.profile.name || 'Portfolio';
+const copy = content.copy;
+const nav = [
+  { label: 'About', hash: 'about' },
+  { label: 'Papers', hash: 'papers' },
+  { label: 'Research', hash: 'research' },
+  { label: 'Journey', hash: 'journey' },
+  { label: 'Toolkit', hash: 'toolkit' },
+  { label: 'GitHub', hash: 'github' },
+];
+const linkFor = (hash: string) => (isHome ? `#${hash}` : homeHref(hash));
+const home = href('');
+---
+
+<header class:list={['site-header', { 'site-header--sub': minimal }]} data-header>
+  <div class="header-inner">
+    <a class="brand" href={home} aria-label={`${name} — home`}>
+      <span class="brand-text">
+        <span class="brand-name">{name}</span>
+      </span>
+    </a>
+
+    <div class="header-row">
+      {!minimal ? (
+        <nav class="site-nav" aria-label="Primary">
+          {nav.map((item) => (
+            <a href={linkFor(item.hash)} data-nav-link>{item.label}</a>
+          ))}
+        </nav>
+      ) : (
+        <nav class="site-nav site-nav--sub" aria-label="Secondary">
+          <a href={homeHref('papers')}>{copy.header.subAllPapers}</a>
+          <a href={homeHref('about')}>{copy.header.subAbout}</a>
+        </nav>
+      )}
+
+      <div class="header-actions">
+      {!minimal ? (
+        <a class="header-cta" href={linkFor('contact')}>
+          <span>{copy.header.cta}</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      ) : (
+        <a class="header-cta" href={homeHref('contact')}>
+          <span>{copy.header.ctaSub}</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      )}
+      {!minimal && (
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
+          <span></span>
+          <span></span>
+        </button>
+      )}
+      </div>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true">
+    <span data-scroll-progress></span>
+  </div>
+</header>
+
+{!minimal && (
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <div class="mobile-menu-inner">
+      <p class="eyebrow">{copy.header.mobileKicker}</p>
+      <nav class="mobile-nav" aria-label="Mobile">
+        {nav.map((item, index) => (
+          <a href={linkFor(item.hash)} style={`--i:${index}`} data-mobile-link>
+            <span class="mobile-nav-num">0{index + 1}</span>
+            <span>{item.label}</span>
+            <span class="mobile-nav-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+        <a href={linkFor('contact')} style={`--i:${nav.length}`} data-mobile-link>
+          <span class="mobile-nav-num">0{nav.length + 1}</span>
+          <span>Contact</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <span>{name} · {content.profile.role}</span>
+        <a href={`mailto:${content.profile.email}`}>{content.profile.email}</a>
+      </div>
+    </div>
+  </div>
+)}
