@@ -2917,7 +2917,8 @@
 }
 
 .github-title {
-  max-width: 12ch;
+  max-width: none;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: clamp(2.9rem, 5.6vw, 5.2rem);
   font-weight: 700;
@@ -3473,7 +3474,10 @@
   }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 600px) {
+  .github-title {
+    font-size: clamp(1.7rem, 10vw, 3rem);
+  }
 }
 
 @media (max-width: 560px) {
