@@ -4528,6 +4528,15 @@
   overflow: hidden;
 }
 
+/* No decorative circles in the threads section. */
+.research-card::after {
+  content: none;
+}
+
+.research-outro-orbit {
+  display: none;
+}
+
 .research-rail {
   padding-bottom: 0;
 }
