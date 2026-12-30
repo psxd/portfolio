@@ -952,7 +952,8 @@
 
 .about-heading {
   margin-top: 22px;
-  max-width: 13ch;
+  max-width: none;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: clamp(2.7rem, 5vw, 4.9rem);
   line-height: 0.98;
@@ -1045,6 +1046,8 @@
 }
 
 .papers-title {
+  max-width: none;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: clamp(3rem, 6.3vw, 6.2rem);
   line-height: 0.9;
@@ -1436,7 +1439,8 @@
 }
 
 .research-title {
-  max-width: 11ch;
+  max-width: none;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: clamp(2.9rem, 5.6vw, 5.4rem);
   line-height: 0.9;
@@ -1847,7 +1851,7 @@
 
 .journey-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: start;
   gap: clamp(36px, 6vw, 100px);
 }
@@ -1859,9 +1863,10 @@
 
 .journey-title {
   margin-top: 20px;
-  max-width: 10ch;
+  max-width: none;
+  white-space: nowrap;
   font-family: var(--font-display);
-  font-size: clamp(2.9rem, 5.3vw, 5.1rem);
+  font-size: clamp(2.3rem, 4.2vw, 3.8rem);
   line-height: 0.92;
   letter-spacing: -0.03em;
 }
@@ -2121,9 +2126,10 @@
 }
 
 .toolkit-title {
-  max-width: 12ch;
+  max-width: none;
+  white-space: nowrap;
   font-family: var(--font-display);
-  font-size: clamp(2.9rem, 5.6vw, 5.2rem);
+  font-size: clamp(2rem, 4vw, 4.5rem);
   line-height: 0.92;
   letter-spacing: -0.03em;
 }
@@ -2444,9 +2450,10 @@
 
 .contact-title {
   margin-top: 16px;
-  max-width: 13ch;
+  max-width: none;
+  white-space: nowrap;
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 5.2vw, 5rem);
+  font-size: clamp(1.7rem, 3.6vw, 3.2rem);
   line-height: 0.94;
   letter-spacing: -0.025em;
 }
@@ -2820,12 +2827,23 @@
   .bento-card {
     border-radius: 24px;
   }
-  .research-title,
+  .papers-title {
+    font-size: clamp(1.8rem, 9vw, 3rem);
+  }
+  .research-title {
+    font-size: clamp(1.6rem, 8vw, 3rem);
+  }
   .journey-title {
-    font-size: clamp(2.5rem, 11vw, 3.4rem);
+    font-size: clamp(1.6rem, 8vw, 3rem);
+  }
+  .toolkit-title {
+    font-size: clamp(1.3rem, 6.2vw, 3rem);
+  }
+  .github-title {
+    font-size: clamp(1.7rem, 10vw, 3rem);
   }
   .contact-title {
-    font-size: clamp(2.4rem, 10.6vw, 3.4rem);
+    font-size: clamp(1.3rem, 5.6vw, 3rem);
   }
   .contact-actions .btn {
     flex: 1 1 100%;
