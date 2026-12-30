@@ -19,6 +19,11 @@ interface DebrisDot {
   alpha: number;
   twinkle: number;
   accent: boolean;
+  // Interactive offset from the orbit path, in px. The pointer nudges dots away.
+  ox: number;
+  oy: number;
+  vx: number;
+  vy: number;
 }
 
 const TAU = Math.PI * 2;
@@ -82,6 +87,7 @@ function initField(canvas: HTMLCanvasElement): void {
   let pointerX = 0;
   let pointerY = 0;
   let resizeTimer: number | undefined;
+  const pointer = { x: 0, y: 0, vx: 0, vy: 0, active: false, lastX: 0, lastY: 0, lastT: 0 };
 
   const build = () => {
     width = Math.max(1, window.innerWidth);
@@ -94,7 +100,7 @@ function initField(canvas: HTMLCanvasElement): void {
     cy = height / 2;
 
     const maxR = Math.hypot(width, height) * 0.52;
-    const count = Math.round(Math.min(240, Math.max(70, (width * height) / 7000)));
+    const count = Math.round(Math.min(340, Math.max(90, (width * height) / 4800)));
     const rand = mulberry32(20261227);
     const refA = maxR * 0.5;
 
@@ -119,10 +125,14 @@ function initField(canvas: HTMLCanvasElement): void {
         b: a * Math.sqrt(1 - e * e),
         m0: rand() * TAU,
         n,
-        size: 0.7 + rand() * 1.2,
-        alpha: 0.2 + rand() * 0.5,
+        size: 0.6 + rand() * 1.1,
+        alpha: 0.16 + rand() * 0.42,
         twinkle: rand() * TAU,
         accent: rand() < 0.07,
+        ox: 0,
+        oy: 0,
+        vx: 0,
+        vy: 0,
       });
     }
   };
@@ -140,12 +150,52 @@ function initField(canvas: HTMLCanvasElement): void {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
+    // Pointer velocity fades out when the pointer stops moving.
+    const drag = Math.exp(-6 * dt);
+    pointer.vx *= drag;
+    pointer.vy *= drag;
+
+    const spring = 5.5;
+    const damp = Math.exp(-2.4 * dt);
+    const radius = 135;
+
     bodies.forEach((d) => {
       const p = orbitPoint(d, d.m0 + d.n * time, cx + px, cy + py);
-      if (p.x < -8 || p.y < -8 || p.x > width + 8 || p.y > height + 8) return;
+      if (still) {
+        d.ox = 0;
+        d.oy = 0;
+      } else {
+        const x = p.x + d.ox;
+        const y = p.y + d.oy;
+        let ax = -d.ox * spring;
+        let ay = -d.oy * spring;
+        if (pointer.active) {
+          const rx = x - pointer.x;
+          const ry = y - pointer.y;
+          const dist = Math.hypot(rx, ry);
+          if (dist < radius) {
+            const f = 1 - dist / radius;
+            const near = f * f;
+            const inv = dist > 0.001 ? 1 / dist : 0;
+            // Soft push away from the pointer.
+            ax += rx * inv * near * 420;
+            ay += ry * inv * near * 420;
+            // Carry dots a little with the pointer motion.
+            ax += pointer.vx * near * 1.4;
+            ay += pointer.vy * near * 1.4;
+          }
+        }
+        d.vx = (d.vx + ax * dt) * damp;
+        d.vy = (d.vy + ay * dt) * damp;
+        d.ox += d.vx * dt;
+        d.oy += d.vy * dt;
+      }
+      const dx = p.x + d.ox;
+      const dy = p.y + d.oy;
+      if (dx < -8 || dy < -8 || dx > width + 8 || dy > height + 8) return;
       const twinkle = still ? 1 : 0.8 + 0.2 * Math.sin(now / 1600 + d.twinkle);
       ctx.beginPath();
-      ctx.arc(p.x, p.y, d.size, 0, TAU);
+      ctx.arc(dx, dy, d.size, 0, TAU);
       ctx.fillStyle = d.accent
         ? `rgba(${ACCENT}, ${d.alpha.toFixed(3)})`
         : `rgba(${INK}, ${(d.alpha * twinkle).toFixed(3)})`;
@@ -213,9 +263,31 @@ function initField(canvas: HTMLCanvasElement): void {
       (event) => {
         targetX = (event.clientX / Math.max(width, 1)) * 2 - 1;
         targetY = (event.clientY / Math.max(height, 1)) * 2 - 1;
+        if (event.pointerType === 'touch') return;
+        const now = performance.now();
+        if (pointer.active && pointer.lastT) {
+          const dtm = Math.min(0.1, Math.max(0.004, (now - pointer.lastT) / 1000));
+          const vx = Math.max(-2400, Math.min(2400, (event.clientX - pointer.lastX) / dtm));
+          const vy = Math.max(-2400, Math.min(2400, (event.clientY - pointer.lastY) / dtm));
+          pointer.vx += (vx - pointer.vx) * 0.35;
+          pointer.vy += (vy - pointer.vy) * 0.35;
+        }
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.lastX = event.clientX;
+        pointer.lastY = event.clientY;
+        pointer.lastT = now;
+        pointer.active = true;
       },
       { passive: true },
     );
+    const release = () => {
+      pointer.active = false;
+    };
+    window.addEventListener('pointerout', (event) => {
+      if (!event.relatedTarget) release();
+    });
+    window.addEventListener('blur', release);
   }
 
   if (typeof reduceMotion.addEventListener === 'function') {
