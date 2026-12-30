@@ -3112,10 +3112,11 @@
 }
 
 .github-list {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-top: 1px solid var(--line-strong);
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-content: stretch;
+  gap: clamp(10px, 1vw, 14px);
+  border: 0;
 }
 
 .github-row {
@@ -3124,8 +3125,11 @@
   grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
-  padding: clamp(16px, 1.9vw, 21px) clamp(8px, 1.3vw, 14px);
-  border-bottom: 1px solid var(--line-strong);
+  padding: clamp(16px, 1.9vw, 21px) clamp(12px, 1.6vw, 18px);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper-2);
+  box-shadow: none;
   isolation: isolate;
   transition: padding 0.4s var(--ease-out);
 }
@@ -3133,9 +3137,9 @@
 .github-row::before {
   content: '';
   position: absolute;
-  inset: 4px 0;
+  inset: 0;
   z-index: -1;
-  border-radius: 20px;
+  border-radius: 0;
   background: var(--row-bg, var(--lavender-2));
   opacity: 0;
   transform: scaleY(0.3);
@@ -3946,10 +3950,6 @@
   border: 1px solid var(--ink);
   border-radius: 0;
   box-shadow: none;
-}
-
-.github-list {
-  border: 1px solid var(--ink);
 }
 
 .github-row:hover {
