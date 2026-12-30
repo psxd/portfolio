@@ -140,7 +140,7 @@ function initField(canvas: HTMLCanvasElement): void {
   const draw = (now: number) => {
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
-    const still = reduceMotion.matches;
+    const still = reduceMotion.matches || document.documentElement.classList.contains('a11y-reduce-motion');
     if (!still) time += dt;
     pointerX += (targetX - pointerX) * 0.05;
     pointerY += (targetY - pointerY) * 0.05;
@@ -205,7 +205,7 @@ function initField(canvas: HTMLCanvasElement): void {
 
   const loop = (now: number) => {
     draw(now);
-    if (!reduceMotion.matches && pageVisible) {
+    if (!reduceMotion.matches && !document.documentElement.classList.contains('a11y-reduce-motion') && pageVisible) {
       raf = window.requestAnimationFrame(loop);
     } else {
       raf = 0;

@@ -1,0 +1,28 @@
+---
+const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '').trim();
+---
+
+<section
+  class="consent-banner"
+  id="cookie-consent"
+  data-consent
+  data-ga-id={gaId}
+  role="region"
+  aria-label="Cookie consent"
+  hidden
+>
+  <div class="consent-text">
+    <p class="consent-title">Cookies &amp; analytics</p>
+    <p class="consent-copy">
+      This site can use Google Analytics cookies to see which pages are useful. No analytics data is collected unless you accept.
+    </p>
+  </div>
+  <div class="consent-actions">
+    <button type="button" class="btn btn--ink btn--sm" data-consent-accept>Accept analytics</button>
+    <button type="button" class="btn btn--ghost btn--sm" data-consent-decline>Decline</button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/consent';
+</script>

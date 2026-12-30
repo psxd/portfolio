@@ -412,6 +412,7 @@ export function homeHref(hash = ''): string {
 export function safeUrl(url: string, fallback = ''): string {
   const value = url.trim();
   if (!value) return fallback;
+  if (value.startsWith('//')) return fallback;
   if (/^(https?:|mailto:|tel:)/i.test(value) || /^(\/|\.\/|\.\.\/|#)/.test(value)) return value;
   if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return fallback;
   return `https://${value}`;

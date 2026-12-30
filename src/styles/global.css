@@ -1215,3 +1215,256 @@ pre {
   opacity: 1;
   transform: none;
 }
+
+/* ---------- Cookie consent banner ---------- */
+.consent-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 9998;
+  transform: translateX(-50%);
+  width: min(680px, calc(100vw - 28px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper-2);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+.consent-banner[hidden] {
+  display: none;
+}
+.consent-text {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.consent-title {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.consent-copy {
+  margin-top: 6px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.consent-actions .btn {
+  border-radius: 0;
+}
+
+/* ---------- Cookie settings button in the footer ---------- */
+.footer-cookie {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.footer-cookie:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Accessibility panel ---------- */
+.a11y-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 9996;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  box-shadow: 0 8px 22px -10px rgba(10, 10, 10, 0.55);
+  transition: transform 0.2s var(--ease-out), background 0.2s ease;
+}
+.a11y-toggle:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.a11y-toggle svg {
+  width: 24px;
+  height: 24px;
+}
+.a11y-panel {
+  position: fixed;
+  left: 18px;
+  bottom: 74px;
+  z-index: 9997;
+  width: min(270px, calc(100vw - 36px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper-2);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+.a11y-panel[hidden] {
+  display: none;
+}
+.a11y-title {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.a11y-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.a11y-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.a11y-group {
+  display: flex;
+  gap: 8px;
+}
+.a11y-btn {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.a11y-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.a11y-btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.a11y-btn--wide {
+  width: 100%;
+  text-align: left;
+}
+.a11y-status {
+  min-height: 1em;
+  font-size: 0.74rem;
+  color: var(--ink-2);
+}
+@media (max-width: 600px) {
+  body.has-consent .a11y-toggle {
+    bottom: 176px;
+  }
+  body.has-consent .a11y-panel {
+    bottom: 232px;
+  }
+}
+
+/* ---------- Accessibility: high contrast ---------- */
+html.a11y-contrast {
+  --paper: #ffffff;
+  --paper-2: #ffffff;
+  --ink: #000000;
+  --ink-2: #111111;
+  --ink-3: #222222;
+  --line: #000000;
+  --line-strong: #000000;
+  --accent: #000000;
+  --accent-deep: #000000;
+  --accent-2: #ffffff;
+  --lavender: #000000;
+  --lavender-2: #ffffff;
+  --peach: #000000;
+  --peach-2: #ffffff;
+  --mint: #000000;
+  --mint-2: #ffffff;
+  --butter: #000000;
+  --butter-2: #ffffff;
+  --sky: #000000;
+  --sky-2: #ffffff;
+  --rose: #000000;
+  --rose-2: #ffffff;
+  --coral: #000000;
+}
+html.a11y-contrast body,
+html.a11y-contrast .site-header,
+html.a11y-contrast .contact-panel,
+html.a11y-contrast .site-footer {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+html.a11y-contrast body::after,
+html.a11y-contrast .debris-canvas {
+  display: none !important;
+}
+html.a11y-contrast a,
+html.a11y-contrast button {
+  text-decoration: underline;
+}
+html.a11y-contrast .btn,
+html.a11y-contrast .contact-panel .btn--ghost,
+html.a11y-contrast .contact-panel .btn--ink {
+  border: 2px solid #000000 !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+html.a11y-contrast .contact-title,
+html.a11y-contrast .contact-text,
+html.a11y-contrast .contact-eyebrow,
+html.a11y-contrast .contact-side-label,
+html.a11y-contrast .contact-email-label,
+html.a11y-contrast .contact-email,
+html.a11y-contrast .contact-social {
+  color: #000000 !important;
+}
+html.a11y-contrast .research-card,
+html.a11y-contrast .bento-card,
+html.a11y-contrast .journey-card,
+html.a11y-contrast .paper-link,
+html.a11y-contrast .github-row,
+html.a11y-contrast .github-card {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* ---------- Accessibility: reduced motion ---------- */
+html.a11y-reduce-motion {
+  scroll-behavior: auto !important;
+}
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

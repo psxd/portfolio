@@ -1,0 +1,35 @@
+<button
+  type="button"
+  class="a11y-toggle"
+  data-a11y-toggle
+  aria-expanded="false"
+  aria-controls="a11y-panel"
+  aria-label="Accessibility options"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="5" r="2" />
+    <path d="M4 9h16M12 9v5M12 14l-3.5 6M12 14l3.5 6" />
+  </svg>
+</button>
+
+<div class="a11y-panel" id="a11y-panel" data-a11y-panel role="group" aria-label="Accessibility options" hidden>
+  <p class="a11y-title">Accessibility</p>
+
+  <div class="a11y-row">
+    <span class="a11y-label">Text size</span>
+    <div class="a11y-group">
+      <button type="button" class="a11y-btn" data-a11y="smaller" aria-label="Decrease text size">A−</button>
+      <button type="button" class="a11y-btn" data-a11y="larger" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
+
+  <button type="button" class="a11y-btn a11y-btn--wide" data-a11y="contrast" aria-pressed="false">High contrast</button>
+  <button type="button" class="a11y-btn a11y-btn--wide" data-a11y="motion" aria-pressed="false">Reduce motion</button>
+  <button type="button" class="a11y-btn a11y-btn--wide" data-a11y="reset">Reset all</button>
+
+  <p class="a11y-status" data-a11y-status role="status" aria-live="polite"></p>
+</div>
+
+<script>
+  import '../scripts/a11y';
+</script>

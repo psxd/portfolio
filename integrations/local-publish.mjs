@@ -1,6 +1,6 @@
 import { promises as fs } from 'node:fs';
 import { Buffer } from 'node:buffer';
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,9 +16,18 @@ function send(res, status, payload) {
   res.end(JSON.stringify(payload));
 }
 
-async function readBody(req) {
+async function readBody(req, maxBytes = 2 * 1024 * 1024) {
   const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
+  let total = 0;
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > maxBytes) {
+      const error = new Error('Request body is too large.');
+      error.code = 'BODY_TOO_LARGE';
+      throw error;
+    }
+    chunks.push(chunk);
+  }
   return Buffer.concat(chunks).toString('utf8');
 }
 
@@ -64,9 +73,12 @@ export default function localPublish() {
                     if (req.method === 'POST' && url.endsWith('/api/pdf')) {
                       let upload;
                       try {
-                        upload = JSON.parse((await readBody(req)) || '{}');
-                      } catch {
-                        send(res, 400, { error: 'The request body is not valid JSON.' });
+                        upload = JSON.parse((await readBody(req, 35 * 1024 * 1024)) || '{}');
+                      } catch (error) {
+                        const tooLarge = error?.code === 'BODY_TOO_LARGE';
+                        send(res, tooLarge ? 413 : 400, {
+                          error: tooLarge ? 'The PDF is larger than 25 MB.' : 'The request body is not valid JSON.',
+                        });
                         return;
                       }
 
@@ -116,9 +128,12 @@ export default function localPublish() {
 
                     let body;
                     try {
-                      body = JSON.parse((await readBody(req)) || '{}');
-                    } catch {
-                      send(res, 400, { error: 'The request body is not valid JSON.' });
+                      body = JSON.parse((await readBody(req, 2 * 1024 * 1024)) || '{}');
+                    } catch (error) {
+                      const tooLarge = error?.code === 'BODY_TOO_LARGE';
+                      send(res, tooLarge ? 413 : 400, {
+                        error: tooLarge ? 'The content file is larger than 2 MB.' : 'The request body is not valid JSON.',
+                      });
                       return;
                     }
 
@@ -193,6 +208,44 @@ export default function localPublish() {
             ],
           },
         });
+      },
+      'astro:build:done': async ({ dir, logger }) => {
+      /* Add a CSP hash for every inlined script, so the strict CSP allows our own scripts. */
+      const outDir = fileURLToPath(dir);
+      const htmlFiles = [];
+      const walk = async (folder) => {
+        const entries = await fs.readdir(folder, { withFileTypes: true });
+        for (const entry of entries) {
+          const full = path.join(folder, entry.name);
+          if (entry.isDirectory()) await walk(full);
+          else if (entry.name.endsWith('.html')) htmlFiles.push(full);
+        }
+      };
+      await walk(outDir);
+
+      for (const file of htmlFiles) {
+        let html = await fs.readFile(file, 'utf8');
+        const hashes = new Set();
+        html.replace(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi, (match, code) => {
+          if (code.trim()) hashes.add(createHash('sha256').update(code).digest('base64'));
+          return match;
+        });
+        if (!hashes.size) continue;
+        html = html.replace(
+          /(<meta\s+http-equiv="Content-Security-Policy"\s+content=")([^"]*)(")/i,
+          (match, start, content, end) => {
+            const list = content.includes('script-src')
+              ? content.replace(
+                  /script-src ([^;]*)/,
+                  (part) => `${part} ${[...hashes].map((hash) => `'sha256-${hash}'`).join(' ')}`,
+                )
+              : content;
+            return `${start}${list}${end}`;
+          },
+        );
+        await fs.writeFile(file, html, 'utf8');
+      }
+      logger?.info?.(`CSP hashes added to ${htmlFiles.length} HTML file(s).`);
       },
     },
   };
