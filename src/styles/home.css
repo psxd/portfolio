@@ -4559,6 +4559,29 @@
   display: none;
 }
 
+.research-card-foot {
+  flex-wrap: wrap;
+}
+
+.research-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 14px;
+}
+
+.research-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.research-links a:hover {
+  color: var(--accent);
+}
+
 .research-rail {
   padding-bottom: 0;
 }

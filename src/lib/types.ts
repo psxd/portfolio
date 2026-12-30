@@ -17,6 +17,7 @@ export interface ResearchArea {
   kicker: string;
   description: string;
   questions: string[];
+  links: SocialLink[];
   color: Pastel;
   glyph: GlyphName;
 }

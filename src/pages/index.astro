@@ -233,8 +233,8 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
       </span>
     </div>
 
-    <!-- ============ Research ============ -->
-    <section class="research" id="research" aria-labelledby="research-title">
+    <!-- ============ Projects ============ -->
+    <section class="research" id="projects" aria-labelledby="research-title">
       <div class="research-inner">
         <div class="container">
           <div class="section-topline" data-reveal="fade">
@@ -271,8 +271,22 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
                   )}
                 </div>
                 <div class="research-card-foot">
-                  <span>Thread {formatPaperNumber(index + 1)}</span>
-                  <span>{item.questions.length > 0 ? countLabel(item.questions.length, 'question') : 'Ongoing'}</span>
+                  <span>Project {formatPaperNumber(index + 1)}</span>
+                  {item.links.length > 0 ? (
+                    <span class="research-links">
+                      {item.links.map((link) => (
+                        <a
+                          href={resolveHref(link.url)}
+                          target={isExternalUrl(link.url) ? '_blank' : undefined}
+                          rel={isExternalUrl(link.url) ? 'noopener noreferrer' : undefined}
+                        >
+                          {link.label} ↗
+                        </a>
+                      ))}
+                    </span>
+                  ) : (
+                    <span>{item.questions.length > 0 ? countLabel(item.questions.length, 'question') : 'Ongoing'}</span>
+                  )}
                 </div>
               </article>
             ))}
@@ -294,7 +308,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
           </div>
 
           <div class="research-rail">
-            <span class="research-rail-count">{countLabel(research.length, 'thread')}</span>
+            <span class="research-rail-count">{countLabel(research.length, 'project')}</span>
             <span class="research-rail-line" aria-hidden="true"><span></span></span>
           </div>
         </div>

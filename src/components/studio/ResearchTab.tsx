@@ -21,6 +21,7 @@ export default function ResearchTab({ draft, setDraft }: TabProps) {
         kicker: '',
         description: '',
         questions: [],
+        links: [],
         color: PASTELS[list.length % PASTELS.length] as Pastel,
         glyph: GLYPHS[list.length % GLYPHS.length] as GlyphName,
       },
@@ -30,13 +31,13 @@ export default function ResearchTab({ draft, setDraft }: TabProps) {
   return (
     <div class="panel">
       <PanelHead
-        kicker="03 · Research"
-        title={<>The threads you <em>pull on.</em></>}
-        text="These cards form the horizontal, scroll-driven Research section on the home page. Four or five cards work best. Each card gets a pastel-blue tint from its place in the row, a line-art glyph, and up to two or three guiding questions."
+        kicker="03 · Projects"
+        title={<>Projects <em>in orbit.</em></>}
+        text="These cards form the Projects section on the home page. Each card gets a line-art glyph and up to two or three guiding questions. Add GitHub or paper links in content.json."
       />
 
       {research.length === 0 && (
-        <p class="empty-note">No research cards yet. Add a thread to start the section.</p>
+        <p class="empty-note">No project cards yet. Add a project to start the section.</p>
       )}
 
       <div class="repeat-list">
@@ -80,7 +81,7 @@ export default function ResearchTab({ draft, setDraft }: TabProps) {
         ))}
       </div>
 
-      <MiniAdd label="Add research card" onClick={add} />
+      <MiniAdd label="Add project card" onClick={add} />
       {research.length === 4 && <p class="field-hint panel-foot-hint">Four cards fill the pinned horizontal section nicely on most screens.</p>}
     </div>
   );

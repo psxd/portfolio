@@ -25,11 +25,11 @@
       "empty": "No papers in this group yet."
     },
     "research": {
-      "topline": "Research",
-      "title": "Threads I pull on.",
-      "lead": "The questions that keep me at the whiteboard. Each thread pairs analytical dynamics with numerical optimization and starts from a real mission need.",
+      "topline": "Projects",
+      "title": "Projects in orbit.",
+      "lead": "Work I have built: tools, solvers, and studies. Each project pairs a real mission problem with code and papers you can read.",
       "outroKicker": "Next orbit",
-      "outroTitle": "Curious how these threads turn into papers?",
+      "outroTitle": "Curious how these projects turn into papers?",
       "outroCta": "Browse the papers",
       "railHint": "Drag or scroll to pan"
     },
@@ -136,7 +136,17 @@
         "How do solar perturbations reshape cislunar resonances?"
       ],
       "color": "lavender",
-      "glyph": "halo"
+      "glyph": "halo",
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/your-username/cislunar-manifolds"
+        },
+        {
+          "label": "Read the paper",
+          "url": "/paper1.html"
+        }
+      ]
     },
     {
       "title": "Low-Thrust Trajectory Design",
@@ -147,7 +157,17 @@
         "Where do eclipses and power limits bend the optimal path?"
       ],
       "color": "peach",
-      "glyph": "spiral"
+      "glyph": "spiral",
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/your-username/low-thrust-toolkit"
+        },
+        {
+          "label": "Read the paper",
+          "url": "/paper1.html"
+        }
+      ]
     },
     {
       "title": "Autonomous Orbit Determination",
@@ -158,7 +178,13 @@
         "When can a learned model safely replace a physics model?"
       ],
       "color": "mint",
-      "glyph": "grid"
+      "glyph": "grid",
+      "links": [
+        {
+          "label": "Open-source tools",
+          "url": "#github"
+        }
+      ]
     },
     {
       "title": "Space Sustainability & End-of-Life",
@@ -169,7 +195,13 @@
         "How do we plan safe exits with a degraded spacecraft?"
       ],
       "color": "sky",
-      "glyph": "resonance"
+      "glyph": "resonance",
+      "links": [
+        {
+          "label": "Read the paper",
+          "url": "/paper5.html"
+        }
+      ]
     }
   ],
   "papers": [

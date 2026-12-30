@@ -37,11 +37,11 @@ export const DEFAULT_COPY: SiteCopy = {
     empty: 'No papers in this group yet.',
   },
   research: {
-    topline: 'Research',
-    title: 'Threads I pull on.',
-    lead: 'The questions that keep me at the whiteboard. Each thread pairs analytical dynamics with numerical optimization and starts from a real mission need.',
+    topline: 'Projects',
+    title: 'Projects in orbit.',
+    lead: 'Work I have built: tools, solvers, and studies. Each project pairs a real mission problem with code and papers you can read.',
     outroKicker: 'Next orbit',
-    outroTitle: 'Curious how these threads turn into papers?',
+    outroTitle: 'Curious how these projects turn into papers?',
     outroCta: 'Browse the papers',
     railHint: 'Drag or scroll to pan',
   },
@@ -234,6 +234,13 @@ export function normalizeContent(raw: unknown): Content {
         kicker: text(item.kicker).trim(),
         description: text(item.description).trim(),
         questions: cleanList(item.questions, 8),
+        links: list(item.links)
+          .map((linkEntry) => {
+            const link = asObject(linkEntry);
+            return { label: text(link.label).trim(), url: text(link.url).trim() };
+          })
+          .filter((link) => link.url)
+          .slice(0, 6),
         color: asPastel(item.color, index),
         glyph: asGlyph(item.glyph, index),
       };
