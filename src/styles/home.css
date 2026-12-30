@@ -4498,6 +4498,44 @@
   overflow-wrap: break-word;
 }
 
+/* ---------- Research: plain vertical grid, no horizontal scroll or pinning ---------- */
+
+.research {
+  overflow: visible;
+}
+
+.research-inner {
+  display: block;
+}
+
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: clamp(16px, 2vw, 26px);
+  margin-top: clamp(24px, 3.6vh, 42px);
+  padding-block: 8px 6px;
+}
+
+.research-grid .research-card {
+  width: auto;
+  height: auto;
+  min-height: 420px;
+  scroll-snap-align: none;
+}
+
+.research-grid .research-card--outro {
+  min-height: 340px;
+  overflow: hidden;
+}
+
+.research-rail {
+  padding-bottom: 0;
+}
+
+.research-rail-line span {
+  transform: scaleX(1);
+}
+
 /* ---------- Tighter section spacing ---------- */
 
 .papers {

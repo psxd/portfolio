@@ -234,8 +234,8 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
     </div>
 
     <!-- ============ Research ============ -->
-    <section class="research" id="research" data-research aria-labelledby="research-title">
-      <div class="research-sticky">
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="research-inner">
         <div class="container">
           <div class="section-topline" data-reveal="fade">
             <span class="num">03</span>
@@ -250,8 +250,8 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
           </div>
         </div>
 
-        <div class="research-viewport" data-research-viewport>
-          <div class="research-track" data-research-track>
+        <div class="container">
+          <div class="research-grid">
             {research.map((item, index) => (
               <article class={`research-card research-card--${item.color}`}>
                 <div class="research-card-top">
@@ -292,15 +292,10 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
               </a>
             </article>
           </div>
-        </div>
 
-        <div class="container">
           <div class="research-rail">
-            <span class="research-rail-count">
-              <span data-research-current>01</span> / {formatPaperNumber(Math.max(1, research.length))}
-            </span>
+            <span class="research-rail-count">{countLabel(research.length, 'thread')}</span>
             <span class="research-rail-line" aria-hidden="true"><span></span></span>
-            <span class="research-rail-hint" data-research-hint>{copy.research.railHint}</span>
           </div>
         </div>
       </div>

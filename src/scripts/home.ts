@@ -2,7 +2,6 @@
 import './ui';
 
 const clamp = (value: number, min = 0, max = 1): number => Math.min(max, Math.max(min, value));
-const pad2 = (value: number): string => String(value).padStart(2, '0');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
@@ -144,114 +143,6 @@ function initPapers(): void {
   }
 }
 
-/* ---------- Research: pinned horizontal cards ---------- */
-
-function initResearch(): void {
-  const section = document.querySelector<HTMLElement>('[data-research]');
-  if (!section) return;
-  const viewport = section.querySelector<HTMLElement>('[data-research-viewport]');
-  const track = section.querySelector<HTMLElement>('[data-research-track]');
-  const currentEl = section.querySelector<HTMLElement>('[data-research-current]');
-  const hintEl = section.querySelector<HTMLElement>('[data-research-hint]');
-  if (!viewport || !track) return;
-
-  const cards = Array.from(track.querySelectorAll<HTMLElement>('.research-card:not(.research-card--outro)'));
-  const total = Math.max(1, cards.length);
-  const pinQuery = window.matchMedia('(min-width: 1000px) and (min-height: 800px) and (prefers-reduced-motion: no-preference)');
-
-  let pinned = false;
-  let distance = 0;
-  let ticking = false;
-
-  const setProgress = (progress: number, fromPinned: boolean) => {
-    const p = clamp(progress);
-    section.style.setProperty('--rail-p', p.toFixed(3));
-    if (!currentEl) return;
-    if (fromPinned) {
-      currentEl.textContent = pad2(Math.min(total, Math.round(p * (total - 1)) + 1));
-      return;
-    }
-    // Native horizontal scroll: pick the card nearest to the viewport's reading edge.
-    const box = viewport.getBoundingClientRect();
-    const edge = box.left + box.width * 0.34;
-    let nearest = 0;
-    let best = Number.POSITIVE_INFINITY;
-    cards.forEach((card, index) => {
-      const rect = card.getBoundingClientRect();
-      const delta = Math.abs(rect.left + rect.width / 2 - edge);
-      if (delta < best) {
-        best = delta;
-        nearest = index;
-      }
-    });
-    currentEl.textContent = pad2(nearest + 1);
-  };
-
-  const updatePinned = () => {
-    if (!pinned) return;
-    const rect = section.getBoundingClientRect();
-    const totalScroll = Math.max(1, section.offsetHeight - window.innerHeight);
-    const p = clamp(-rect.top / totalScroll);
-    track.style.transform = `translate3d(${(-p * distance).toFixed(2)}px, 0, 0)`;
-    setProgress(p, true);
-  };
-
-  const updateNative = () => {
-    if (pinned) return;
-    const max = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
-    setProgress(viewport.scrollLeft / max, false);
-  };
-
-  const setup = () => {
-    pinned = pinQuery.matches;
-    section.classList.toggle('is-pinned', pinned);
-    hidePeekIfAny();
-    if (pinned) {
-      viewport.scrollLeft = 0;
-      // track.scrollWidth includes both paddings, so this keeps the right page padding visible at the end.
-      distance = Math.max(0, track.scrollWidth - window.innerWidth);
-      section.style.setProperty('--pin-height', `${Math.round(window.innerHeight + distance)}px`);
-      if (hintEl) hintEl.textContent = 'Keep scrolling to pan';
-      track.style.transform = '';
-      updatePinned();
-    } else {
-      section.style.removeProperty('--pin-height');
-      track.style.transform = '';
-      if (hintEl) hintEl.textContent = 'Drag or scroll to pan';
-      window.requestAnimationFrame(updateNative);
-    }
-  };
-
-  const hidePeekIfAny = () => {
-    document.querySelector<HTMLElement>('[data-peek-card]')?.classList.remove('is-visible');
-  };
-
-  const onScroll = () => {
-    if (!pinned || ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(() => {
-      ticking = false;
-      updatePinned();
-    });
-  };
-
-  let resizeTimer: number | undefined;
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener(
-    'resize',
-    () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(setup, 140);
-    },
-    { passive: true },
-  );
-  viewport.addEventListener('scroll', updateNative, { passive: true });
-  if (typeof pinQuery.addEventListener === 'function') pinQuery.addEventListener('change', setup);
-
-  setup();
-  if (document.fonts?.ready) document.fonts.ready.then(setup).catch(() => undefined);
-}
-
 /* ---------- Journey line + stat counters ---------- */
 
 function initJourney(): void {
@@ -328,6 +219,5 @@ function initStats(): void {
 
 initHero();
 initPapers();
-initResearch();
 initJourney();
 initStats();
