@@ -120,31 +120,31 @@
     {
       "title": "Starlink Network Simulator",
       "kicker": "RF interference modeling",
-      "description": "Modeled Radio Frequency Interference calculations on a Starlink network simulator for failover scenarios.",
-      "questions": [
-        "Model mechanisms for calculating and mitigating self-imposed RF interference across the Starlink network.",
-        "Explore beam scheduling and planning algorithms for low interference requirements."
-      ],
-      "links": [
-        {
-          "label": "EPFD Network Visualizer",
-          "url": "https://github.com/psxd/epfdtool"
-        }
-      ],
+      "description": "Modeled Radio Frequency Interference calculations on a Starlink network simulator for failover scenarios. Modeled mechanisms of calculating and mitigating self imposed RF interference of the Starlink network along with beam scheduling and planning algorithms for low interference requirements.",
+      "links": [],
       "color": "lavender",
       "glyph": "orbit"
     },
     {
       "title": "Adaptive Collision Avoidance System for Safe Orbital Trajectories",
       "kicker": "Bachelor thesis",
-      "description": "Validated an ML-based autonomous onboard collision avoidance system assisted with LiDAR technology.",
-      "questions": [
-        "Trained and deployed a Bayesian Long Short-Term Memory (LSTM) neural network with Monte Carlo dropout for debris state propagation in Python.",
-        "Explored the implementation of an onboard LiDAR sensor for real-time debris detection and avoidance."
-      ],
+      "description": "Validated the working of an ML based autonomous onboard collision avoidance system assisted with LiDAR technology. Trained and deployed a Bayesian Long Short-Term Memory (LSTM) neural network with Monte Carlo dropout for debris state propagation on Python and explored the implementation of an onboard LiDAR sensor for real time debris detection and avoidance.",
       "links": [],
       "color": "peach",
       "glyph": "grid"
+    },
+    {
+      "title": "Determination of Non-Keplerian Orbital Trajectories",
+      "kicker": "Orbit determination",
+      "description": "Modeled major gravitational perturbation forces to perform orbit determination and quantify their influence on overall orbit path. Studied the varying influence of N body gravity and primary body oblateness perturbations to understand their influence on different types of real-world satellite orbits.",
+      "links": [
+        {
+          "label": "Read the paper",
+          "url": "/paper3.html"
+        }
+      ],
+      "color": "mint",
+      "glyph": "resonance"
     }
   ],
   "papers": [

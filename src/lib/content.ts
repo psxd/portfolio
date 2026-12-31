@@ -223,7 +223,6 @@ export function normalizeContent(raw: unknown): Content {
         title: text(item.title).trim(),
         kicker: text(item.kicker).trim(),
         description: text(item.description).trim(),
-        questions: cleanList(item.questions, 8),
         links: list(item.links)
           .map((linkEntry) => {
             const link = asObject(linkEntry);
@@ -435,7 +434,7 @@ export function validateContent(content: Content): string[] {
   });
   content.research.forEach((item, index) => {
     if (!item.title) errors.push(`Research card ${index + 1} needs a title.`);
-    if (hasUnsafeLink(item.description) || item.questions.some(hasUnsafeLink)) {
+    if (hasUnsafeLink(item.description)) {
       errors.push(`Research card ${index + 1} has a link with an unsafe URL.`);
     }
   });

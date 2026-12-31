@@ -1,6 +1,6 @@
 import type { GlyphName, Pastel, ResearchArea } from '../../lib/types';
 import { GLYPHS, PASTELS } from '../../lib/content';
-import { Area, Card, Input, ItemToolbar, Lines, MiniAdd, PanelHead, Select, moveItem, type TabProps } from './fields';
+import { Area, Card, Input, ItemToolbar, MiniAdd, PanelHead, Select, moveItem, type TabProps } from './fields';
 
 const pad2 = (value: number): string => String(value).padStart(2, '0');
 
@@ -20,7 +20,6 @@ export default function ResearchTab({ draft, setDraft }: TabProps) {
         title: '',
         kicker: '',
         description: '',
-        questions: [],
         links: [],
         color: PASTELS[list.length % PASTELS.length] as Pastel,
         glyph: GLYPHS[list.length % GLYPHS.length] as GlyphName,
@@ -33,7 +32,7 @@ export default function ResearchTab({ draft, setDraft }: TabProps) {
       <PanelHead
         kicker="03 · Projects"
         title={<>Projects <em>in orbit.</em></>}
-        text="These cards form the Projects section on the home page. Each card gets a line-art glyph and up to two or three guiding questions. Add GitHub or paper links in content.json."
+        text="These cards form the Projects section on the home page. Each card gets a line-art glyph and a description. Add GitHub or paper links in content.json."
       />
 
       {research.length === 0 && (
@@ -61,14 +60,6 @@ export default function ResearchTab({ draft, setDraft }: TabProps) {
               <Input label="Title" value={item.title} onInput={(v) => update(index, { title: v })} placeholder="Cislunar & Multi-Body Dynamics" />
               <Input label="Kicker" value={item.kicker} onInput={(v) => update(index, { kicker: v })} placeholder="Gravity's backstage" hint="A short poetic label at the top of the card." />
               <Area label="Description" value={item.description} onInput={(v) => update(index, { description: v })} rows={4} placeholder="Two or three sentences about the problem and your approach." />
-              <Lines
-                label="Guiding questions"
-                value={item.questions}
-                onChange={(next) => update(index, { questions: next })}
-                rows={3}
-                placeholder={'First question?\nSecond question?'}
-                hint="One question per line. Up to two looks cleanest in the card."
-              />
               <Select
                 label="Glyph"
                 value={item.glyph}

@@ -260,13 +260,6 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
                 <div class="research-card-body">
                   <h3>{item.title}</h3>
                   <p class="research-card-desc" set:html={richText(item.description)} />
-                  {item.questions.length > 0 && (
-                    <ul class="research-questions">
-                      {item.questions.map((question, qIndex) => (
-                        <li><span>Q{qIndex + 1}</span><Fragment set:html={richText(question)} /></li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
                 <div class="research-card-foot">
                   <span>Project {formatPaperNumber(index + 1)}</span>
@@ -283,7 +276,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
                       ))}
                     </span>
                   ) : (
-                    <span>{item.questions.length > 0 ? countLabel(item.questions.length, 'question') : 'Ongoing'}</span>
+                    <span>Ongoing</span>
                   )}
                 </div>
               </article>
