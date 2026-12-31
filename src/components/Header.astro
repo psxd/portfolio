@@ -27,8 +27,13 @@ const linkedinUrl = linkedin ? resolveHref(linkedin.url) : '';
   <div class="header-inner">
     {linkedinUrl && (
       <a class="header-linkedin" href={linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.13h4.56V24H.22V8.13zM8.34 8.13h4.37v2.17h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 6.99V24h-4.56v-7.77c0-1.85-.03-4.24-2.58-4.24-2.59 0-2.99 2.02-2.99 4.1V24H8.34V8.13z" />
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="24" height="24" rx="3.4" fill="currentColor" />
+          <g fill="#ffffff">
+            <circle cx="6.05" cy="6.3" r="1.55" />
+            <rect x="4.7" y="9.6" width="2.7" height="9.4" />
+            <path d="M10.4 9.6H13.1v1.3c.5-.9 1.5-1.6 3-1.6 2.1 0 3.6 1.4 3.6 4V19h-2.7v-5.3c0-1.3-.6-2.1-1.8-2.1-1.2 0-2.1.8-2.1 2.1V19h-2.7V9.6z" />
+          </g>
         </svg>
       </a>
     )}
