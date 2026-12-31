@@ -30,7 +30,7 @@ export interface Paper {
   year: string;
   status: string;
   tags: string[];
-  abstract: string;
+  content: string;
   pdfUrl: string;
   featured: boolean;
 }

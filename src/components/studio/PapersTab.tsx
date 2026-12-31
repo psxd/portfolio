@@ -113,7 +113,7 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
       year: String(new Date().getFullYear()),
       status: 'Published',
       tags: [],
-      abstract: '',
+      content: '',
       pdfUrl: '',
       featured: false,
     };
@@ -298,7 +298,7 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
                 title="Paper content"
                 subtitle="The text shown on the paper page when no PDF is uploaded. It also appears in the cursor preview card and in link previews."
               >
-                <Area label="Text" value={selected.abstract} onInput={(v) => updatePaper(selected, { abstract: v })} rows={7} placeholder="Write the paper text here. Add links with [text](https://example.com)." />
+                <Area label="Content" value={selected.content} onInput={(v) => updatePaper(selected, { content: v })} rows={7} placeholder="Write the paper content here. Add links with [text](https://example.com)." />
               </Card>
             </>
           ) : (

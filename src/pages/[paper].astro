@@ -34,13 +34,13 @@ const next = index < content.papers.length - 1 ? content.papers[index + 1] : nul
 const pdfHref = paper.pdfUrl ? resolveHref(paper.pdfUrl) : '';
 
 const pageTitle = `${paper.title} — ${profile.name || 'Portfolio'}`;
-const pageDescription = paper.abstract
-  ? `${plainText(paper.abstract).slice(0, 155).trim()}…`
+const pageDescription = paper.content
+  ? `${plainText(paper.content).slice(0, 155).trim()}…`
   : content.meta.description;
 const arrowIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} bodyClass={pdfHref ? 'paper-doc-body' : undefined}>
+<BaseLayout title={pageTitle} description={pageDescription} bodyClass={pdfHref ? 'paper-doc-body' : undefined} plain>
   {pdfHref ? (
     /* A paper with a PDF shows the PDF itself, hosted at /pdfs/ in this portfolio. */
     <main id="main" class="paper-doc">
@@ -99,13 +99,15 @@ const arrowIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path
       <div class="paper-body">
         <div class="container paper-single">
           <section class="paper-section paper-section--last" id="content">
-            <p class="paper-section-kicker">{copy.paper.abstractKicker}</p>
-            <h2>{copy.paper.abstractHeading}</h2>
-            {paper.abstract ? (
-              <p class="paper-abstract" set:html={richText(paper.abstract)} />
-            ) : (
-              <p class="paper-empty">The paper content has not been added yet.</p>
-            )}
+            <div class="paper-content-box">
+              <p class="paper-section-kicker">{copy.paper.abstractKicker}</p>
+              <h2>{copy.paper.abstractHeading}</h2>
+              {paper.content ? (
+                <p class="paper-abstract" set:html={richText(paper.content)} />
+              ) : (
+                <p class="paper-empty">The paper content has not been added yet.</p>
+              )}
+            </div>
           </section>
 
           <nav class="paper-pager" aria-label="More papers">

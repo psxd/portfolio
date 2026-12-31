@@ -186,7 +186,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
                     data-peek-tone={pastelAt(index)}
                     data-peek-meta={`${paper.year} · ${paper.status}`}
                     data-peek-title={paper.title}
-                    data-peek-text={plainText(paper.abstract)}
+                    data-peek-text={plainText(paper.content)}
                   >
                     <span class="paper-number">{formatPaperNumber(paper.id)}</span>
                     <span class="paper-main">

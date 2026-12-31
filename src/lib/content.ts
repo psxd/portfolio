@@ -256,7 +256,7 @@ export function normalizeContent(raw: unknown): Content {
       year: text(item.year).trim(),
       status: text(item.status).trim() || 'Published',
       tags: cleanList(item.tags, 10),
-      abstract: text(item.abstract).trim(),
+      content: text(item.content).trim() || text(item.abstract).trim(),
       pdfUrl: text(item.pdfUrl).trim(),
       featured: Boolean(item.featured),
     });
@@ -415,7 +415,7 @@ export function validateContent(content: Content): string[] {
     const label = `Paper ${paper.id || index + 1}`;
     if (!paper.title) errors.push(`${label} needs a title.`);
     if (!paper.year) errors.push(`${label} needs a year.`);
-    if (hasUnsafeLink(paper.abstract)) {
+    if (hasUnsafeLink(paper.content)) {
       errors.push(`${label} has a link with an unsafe URL.`);
     }
     if (!Number.isInteger(paper.id) || paper.id < 1 || seen.has(paper.id)) {

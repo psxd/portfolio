@@ -206,7 +206,7 @@
         "Cislunar dynamics",
         "Optimal control"
       ],
-      "abstract": "Fuel-optimal low-thrust transfers from a geostationary transfer orbit to a southern L2 near-rectilinear halo orbit are highly sensitive to the unstable manifold structure of the Earth–Moon system. This work combines an indirect single-shooting formulation with a homotopy on thrust acceleration to construct feasible spirals in under six hours of compute time. The resulting transfers reduce propellant use by 18.4% over a two-impulse benchmark while meeting eclipse and power constraints.",
+      "content": "Fuel-optimal low-thrust transfers from a geostationary transfer orbit to a southern L2 near-rectilinear halo orbit are highly sensitive to the unstable manifold structure of the Earth–Moon system. This work combines an indirect single-shooting formulation with a homotopy on thrust acceleration to construct feasible spirals in under six hours of compute time. The resulting transfers reduce propellant use by 18.4% over a two-impulse benchmark while meeting eclipse and power constraints.",
       "pdfUrl": "",
       "featured": true
     },
@@ -222,7 +222,7 @@
         "Solar sail",
         "Orbit design"
       ],
-      "abstract": "Displaced solar orbits can place a small heliophysics observatory far from the Sun–Earth line without a large propulsion budget. We survey artificial equilibrium points created by a low-performance solar sail and identify a family that remains shadow-free for most of the year. A continuation study quantifies sail-area and launch-energy trade-offs, showing that a 45-square-metre sail can hold an off-axis vantage point for a three-year mission.",
+      "content": "Displaced solar orbits can place a small heliophysics observatory far from the Sun–Earth line without a large propulsion budget. We survey artificial equilibrium points created by a low-performance solar sail and identify a family that remains shadow-free for most of the year. A continuation study quantifies sail-area and launch-energy trade-offs, showing that a 45-square-metre sail can hold an off-axis vantage point for a three-year mission.",
       "pdfUrl": "",
       "featured": false
     }
