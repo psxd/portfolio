@@ -343,8 +343,8 @@ function initField(canvas: HTMLCanvasElement): void {
         m0: rand() * TAU,
         n,
         kind,
-        size: (12 + rand() * 12) * KIND_SCALE[kind],
-        alpha: 0.3 + rand() * 0.28,
+        size: (17 + rand() * 14) * KIND_SCALE[kind],
+        alpha: 0.34 + rand() * 0.3,
         spin: rand() * TAU,
         spinSpeed: (rand() - 0.5) * 0.14,
         twinkle: rand() * TAU,
@@ -385,7 +385,7 @@ function initField(canvas: HTMLCanvasElement): void {
       ctx.translate(p.x, p.y);
       ctx.rotate(d.spin + (still ? 0 : d.spinSpeed * time));
       ctx.scale(k, k);
-      ctx.lineWidth = 1.5 / k;
+      ctx.lineWidth = 1.7 / k;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.strokeStyle = `rgba(${GRAY}, ${(d.alpha * twinkle).toFixed(3)})`;
