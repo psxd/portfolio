@@ -1,4 +1,6 @@
 ---
+import { href } from '../lib/content';
+
 const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '').trim();
 ---
 
@@ -15,6 +17,7 @@ const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '').trim();
     <p class="consent-title">Cookies &amp; analytics</p>
     <p class="consent-copy">
       This site can use Google Analytics cookies to see which pages are useful. No analytics data is collected unless you accept.
+      Read the <a href={href('privacy')}>privacy policy</a>.
     </p>
   </div>
   <div class="consent-actions">

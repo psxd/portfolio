@@ -1256,6 +1256,11 @@ pre {
   line-height: 1.55;
   color: var(--ink-2);
 }
+.consent-copy a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .consent-actions {
   display: flex;
   flex-wrap: wrap;
