@@ -27,6 +27,9 @@ interface DragBody extends OrbitBody {
   sx: number;
   sy: number;
   dragging: boolean;
+  // A dragged body stays where the user dropped it: its orbit freezes at parkT.
+  parked: boolean;
+  parkT: number;
 }
 
 interface DebrisDot extends DragBody {
@@ -281,9 +284,6 @@ function initField(canvas: HTMLCanvasElement): void {
   let dragId: number | null = null;
   let dragLastX = 0;
   let dragLastY = 0;
-  let dragLastT = 0;
-  let dragVX = 0;
-  let dragVY = 0;
   let dragTouch = false;
 
   const build = () => {
@@ -335,6 +335,8 @@ function initField(canvas: HTMLCanvasElement): void {
         sx: -9999,
         sy: -9999,
         dragging: false,
+        parked: false,
+        parkT: 0,
       });
     }
 
@@ -375,6 +377,8 @@ function initField(canvas: HTMLCanvasElement): void {
         sx: -9999,
         sy: -9999,
         dragging: false,
+        parked: false,
+        parkT: 0,
       });
     }
   };
@@ -401,10 +405,10 @@ function initField(canvas: HTMLCanvasElement): void {
     const damp = Math.exp(-2.4 * dt);
     const radius = 135;
 
-    // Move a body's pointer offset: hold still while dragged, spring back to its orbit
-    // after release, and get pushed away when the pointer passes near.
+    // Move a body's pointer offset: hold still while dragged or parked after a drop,
+    // and get pushed away when the pointer passes near.
     const stepBody = (d: DragBody, p: { x: number; y: number }) => {
-      if (d.dragging) {
+      if (d.dragging || d.parked) {
         d.vx = 0;
         d.vy = 0;
         return;
@@ -444,7 +448,7 @@ function initField(canvas: HTMLCanvasElement): void {
 
     // Draw the gray line art first, so the ink dots sit on top of it.
     drawings.forEach((d) => {
-      const p = orbitPoint(d, d.m0 + d.n * time, cx + px, cy + py);
+      const p = orbitPoint(d, d.m0 + d.n * (d.parked ? d.parkT : time), cx + px, cy + py);
       stepBody(d, p);
       const dx = p.x + d.ox;
       const dy = p.y + d.oy;
@@ -467,7 +471,7 @@ function initField(canvas: HTMLCanvasElement): void {
     });
 
     bodies.forEach((d) => {
-      const p = orbitPoint(d, d.m0 + d.n * time, cx + px, cy + py);
+      const p = orbitPoint(d, d.m0 + d.n * (d.parked ? d.parkT : time), cx + px, cy + py);
       stepBody(d, p);
       const dx = p.x + d.ox;
       const dy = p.y + d.oy;
@@ -567,9 +571,6 @@ function initField(canvas: HTMLCanvasElement): void {
     hit.dragging = true;
     dragLastX = event.clientX;
     dragLastY = event.clientY;
-    dragLastT = performance.now();
-    dragVX = 0;
-    dragVY = 0;
     dragTouch = event.pointerType === 'touch';
     document.body.style.cursor = 'grabbing';
     if (event.pointerType !== 'touch') event.preventDefault();
@@ -589,26 +590,26 @@ function initField(canvas: HTMLCanvasElement): void {
     (event) => {
       if (!dragBody || event.pointerId !== dragId) return;
       const now = performance.now();
-      const dtm = Math.max(0.004, (now - dragLastT) / 1000);
-      dragVX = (event.clientX - dragLastX) / dtm;
-      dragVY = (event.clientY - dragLastY) / dtm;
       dragBody.ox += event.clientX - dragLastX;
       dragBody.oy += event.clientY - dragLastY;
       dragLastX = event.clientX;
       dragLastY = event.clientY;
-      dragLastT = now;
       if (motionOff()) draw(now);
     },
     { passive: true },
   );
 
+  const park = (b: DebrisDot | DriftDrawing) => {
+    b.dragging = false;
+    b.parked = true;
+    b.parkT = time;
+    b.vx = 0;
+    b.vy = 0;
+  };
+
   const endDrag = (event: PointerEvent) => {
     if (!dragBody || event.pointerId !== dragId) return;
-    const b = dragBody;
-    b.dragging = false;
-    // Throw the body a little with the release speed; the spring then pulls it home.
-    b.vx = Math.max(-1600, Math.min(1600, dragVX)) * 0.55;
-    b.vy = Math.max(-1600, Math.min(1600, dragVY)) * 0.55;
+    park(dragBody);
     dragBody = null;
     dragId = null;
     dragTouch = false;
@@ -620,7 +621,7 @@ function initField(canvas: HTMLCanvasElement): void {
   window.addEventListener('pointercancel', endDrag);
   window.addEventListener('blur', () => {
     if (dragBody) {
-      dragBody.dragging = false;
+      park(dragBody);
       dragBody = null;
       dragId = null;
       dragTouch = false;
