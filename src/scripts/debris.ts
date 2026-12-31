@@ -17,19 +17,26 @@ interface OrbitBody {
   n: number;
 }
 
-interface DebrisDot extends OrbitBody {
-  size: number;
-  alpha: number;
-  twinkle: number;
-  accent: boolean;
-  // Interactive offset from the orbit path, in px. The pointer nudges dots away.
+interface DragBody extends OrbitBody {
+  // Interactive offset from the orbit path, in px. The pointer nudges or drags bodies.
   ox: number;
   oy: number;
   vx: number;
   vy: number;
+  // Last drawn screen position, in px, used for pointer hit tests.
+  sx: number;
+  sy: number;
+  dragging: boolean;
 }
 
-interface DriftDrawing extends OrbitBody {
+interface DebrisDot extends DragBody {
+  size: number;
+  alpha: number;
+  twinkle: number;
+  accent: boolean;
+}
+
+interface DriftDrawing extends DragBody {
   kind: number;
   size: number;
   alpha: number;
@@ -269,6 +276,15 @@ function initField(canvas: HTMLCanvasElement): void {
   let pointerY = 0;
   let resizeTimer: number | undefined;
   const pointer = { x: 0, y: 0, vx: 0, vy: 0, active: false, lastX: 0, lastY: 0, lastT: 0 };
+  // Drag state: the body held by the pointer, if any.
+  let dragBody: DebrisDot | DriftDrawing | null = null;
+  let dragId: number | null = null;
+  let dragLastX = 0;
+  let dragLastY = 0;
+  let dragLastT = 0;
+  let dragVX = 0;
+  let dragVY = 0;
+  let dragTouch = false;
 
   const build = () => {
     width = Math.max(1, window.innerWidth);
@@ -316,6 +332,9 @@ function initField(canvas: HTMLCanvasElement): void {
         oy: 0,
         vx: 0,
         vy: 0,
+        sx: -9999,
+        sy: -9999,
+        dragging: false,
       });
     }
 
@@ -349,6 +368,13 @@ function initField(canvas: HTMLCanvasElement): void {
         spinSpeed: (rand() - 0.5) * 0.14,
         twinkle: rand() * TAU,
         seed: 1 + Math.floor(rand() * 1_000_000),
+        ox: 0,
+        oy: 0,
+        vx: 0,
+        vy: 0,
+        sx: -9999,
+        sy: -9999,
+        dragging: false,
       });
     }
   };
@@ -375,57 +401,78 @@ function initField(canvas: HTMLCanvasElement): void {
     const damp = Math.exp(-2.4 * dt);
     const radius = 135;
 
+    // Move a body's pointer offset: hold still while dragged, spring back to its orbit
+    // after release, and get pushed away when the pointer passes near.
+    const stepBody = (d: DragBody, p: { x: number; y: number }) => {
+      if (d.dragging) {
+        d.vx = 0;
+        d.vy = 0;
+        return;
+      }
+      if (still) {
+        d.ox = 0;
+        d.oy = 0;
+        d.vx = 0;
+        d.vy = 0;
+        return;
+      }
+      const x = p.x + d.ox;
+      const y = p.y + d.oy;
+      let ax = -d.ox * spring;
+      let ay = -d.oy * spring;
+      if (pointer.active) {
+        const rx = x - pointer.x;
+        const ry = y - pointer.y;
+        const dist = Math.hypot(rx, ry);
+        if (dist < radius) {
+          const f = 1 - dist / radius;
+          const near = f * f;
+          const inv = dist > 0.001 ? 1 / dist : 0;
+          // Soft push away from the pointer.
+          ax += rx * inv * near * 420;
+          ay += ry * inv * near * 420;
+          // Carry bodies a little with the pointer motion.
+          ax += pointer.vx * near * 1.4;
+          ay += pointer.vy * near * 1.4;
+        }
+      }
+      d.vx = (d.vx + ax * dt) * damp;
+      d.vy = (d.vy + ay * dt) * damp;
+      d.ox += d.vx * dt;
+      d.oy += d.vy * dt;
+    };
+
     // Draw the gray line art first, so the ink dots sit on top of it.
     drawings.forEach((d) => {
       const p = orbitPoint(d, d.m0 + d.n * time, cx + px, cy + py);
-      if (p.x < -60 || p.y < -60 || p.x > width + 60 || p.y > height + 60) return;
+      stepBody(d, p);
+      const dx = p.x + d.ox;
+      const dy = p.y + d.oy;
+      d.sx = dx;
+      d.sy = dy;
+      if (dx < -60 || dy < -60 || dx > width + 60 || dy > height + 60) return;
       const twinkle = still ? 1 : 0.88 + 0.12 * Math.sin(now / 2400 + d.twinkle);
-      const k = d.size / KIND_EXTENT[d.kind];
+      const k = (d.size * (d.dragging ? 1.1 : 1)) / KIND_EXTENT[d.kind];
+      const alpha = d.alpha * twinkle * (d.dragging ? 1.22 : 1);
       ctx.save();
-      ctx.translate(p.x, p.y);
+      ctx.translate(dx, dy);
       ctx.rotate(d.spin + (still ? 0 : d.spinSpeed * time));
       ctx.scale(k, k);
       ctx.lineWidth = 1.7 / k;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = `rgba(${GRAY}, ${(d.alpha * twinkle).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${GRAY}, ${Math.min(0.85, alpha).toFixed(3)})`;
       drawKind(ctx, d.kind, d.seed);
       ctx.restore();
     });
 
     bodies.forEach((d) => {
       const p = orbitPoint(d, d.m0 + d.n * time, cx + px, cy + py);
-      if (still) {
-        d.ox = 0;
-        d.oy = 0;
-      } else {
-        const x = p.x + d.ox;
-        const y = p.y + d.oy;
-        let ax = -d.ox * spring;
-        let ay = -d.oy * spring;
-        if (pointer.active) {
-          const rx = x - pointer.x;
-          const ry = y - pointer.y;
-          const dist = Math.hypot(rx, ry);
-          if (dist < radius) {
-            const f = 1 - dist / radius;
-            const near = f * f;
-            const inv = dist > 0.001 ? 1 / dist : 0;
-            // Soft push away from the pointer.
-            ax += rx * inv * near * 420;
-            ay += ry * inv * near * 420;
-            // Carry dots a little with the pointer motion.
-            ax += pointer.vx * near * 1.4;
-            ay += pointer.vy * near * 1.4;
-          }
-        }
-        d.vx = (d.vx + ax * dt) * damp;
-        d.vy = (d.vy + ay * dt) * damp;
-        d.ox += d.vx * dt;
-        d.oy += d.vy * dt;
-      }
+      stepBody(d, p);
       const dx = p.x + d.ox;
       const dy = p.y + d.oy;
+      d.sx = dx;
+      d.sy = dy;
       if (dx < -8 || dy < -8 || dx > width + 8 || dy > height + 8) return;
       const twinkle = still ? 1 : 0.8 + 0.2 * Math.sin(now / 1600 + d.twinkle);
       ctx.beginPath();
@@ -491,6 +538,96 @@ function initField(canvas: HTMLCanvasElement): void {
 
   window.addEventListener('resize', scheduleRebuild, { passive: true });
 
+  const motionOff = () => reduceMotion.matches || document.documentElement.classList.contains('a11y-reduce-motion');
+
+  // Hit test in screen px. Drawings get a radius around their bounding size; dots a small halo.
+  const hitTest = (x: number, y: number): DebrisDot | DriftDrawing | null => {
+    let best: DebrisDot | DriftDrawing | null = null;
+    let bestScore = Infinity;
+    const test = (b: DebrisDot | DriftDrawing, r: number) => {
+      const dist = Math.hypot(x - b.sx, y - b.sy);
+      const score = dist / r;
+      if (score <= 1 && score < bestScore) {
+        bestScore = score;
+        best = b;
+      }
+    };
+    drawings.forEach((d) => test(d, d.size + 10));
+    bodies.forEach((d) => test(d, 20));
+    return best;
+  };
+
+  window.addEventListener('pointerdown', (event) => {
+    if (dragBody || motionOff()) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    const hit = hitTest(event.clientX, event.clientY);
+    if (!hit) return;
+    dragBody = hit;
+    dragId = event.pointerId;
+    hit.dragging = true;
+    dragLastX = event.clientX;
+    dragLastY = event.clientY;
+    dragLastT = performance.now();
+    dragVX = 0;
+    dragVY = 0;
+    dragTouch = event.pointerType === 'touch';
+    document.body.style.cursor = 'grabbing';
+    if (event.pointerType !== 'touch') event.preventDefault();
+  });
+
+  // On touch, stop the page from scrolling when a drag starts on a body.
+  window.addEventListener(
+    'touchstart',
+    (event) => {
+      if (dragTouch && event.cancelable) event.preventDefault();
+    },
+    { passive: false },
+  );
+
+  window.addEventListener(
+    'pointermove',
+    (event) => {
+      if (!dragBody || event.pointerId !== dragId) return;
+      const now = performance.now();
+      const dtm = Math.max(0.004, (now - dragLastT) / 1000);
+      dragVX = (event.clientX - dragLastX) / dtm;
+      dragVY = (event.clientY - dragLastY) / dtm;
+      dragBody.ox += event.clientX - dragLastX;
+      dragBody.oy += event.clientY - dragLastY;
+      dragLastX = event.clientX;
+      dragLastY = event.clientY;
+      dragLastT = now;
+      if (motionOff()) draw(now);
+    },
+    { passive: true },
+  );
+
+  const endDrag = (event: PointerEvent) => {
+    if (!dragBody || event.pointerId !== dragId) return;
+    const b = dragBody;
+    b.dragging = false;
+    // Throw the body a little with the release speed; the spring then pulls it home.
+    b.vx = Math.max(-1600, Math.min(1600, dragVX)) * 0.55;
+    b.vy = Math.max(-1600, Math.min(1600, dragVY)) * 0.55;
+    dragBody = null;
+    dragId = null;
+    dragTouch = false;
+    document.body.style.cursor = '';
+    const over = hitTest(event.clientX, event.clientY);
+    if (finePointer.matches && over) document.body.style.cursor = 'grab';
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('blur', () => {
+    if (dragBody) {
+      dragBody.dragging = false;
+      dragBody = null;
+      dragId = null;
+      dragTouch = false;
+      document.body.style.cursor = '';
+    }
+  });
+
   if (finePointer.matches) {
     window.addEventListener(
       'pointermove',
@@ -498,6 +635,9 @@ function initField(canvas: HTMLCanvasElement): void {
         targetX = (event.clientX / Math.max(width, 1)) * 2 - 1;
         targetY = (event.clientY / Math.max(height, 1)) * 2 - 1;
         if (event.pointerType === 'touch') return;
+        if (!dragBody && !motionOff()) {
+          document.body.style.cursor = hitTest(event.clientX, event.clientY) ? 'grab' : '';
+        }
         const now = performance.now();
         if (pointer.active && pointer.lastT) {
           const dtm = Math.min(0.1, Math.max(0.004, (now - pointer.lastT) / 1000));
