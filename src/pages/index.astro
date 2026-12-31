@@ -18,6 +18,8 @@ import {
   PASTELS,
   JOURNEY_TYPES,
   safeUrl,
+  richText,
+  plainText,
 } from '../lib/content';
 
 const { profile, papers, research, journey, skills, awards, stats, github, copy } = content;
@@ -110,7 +112,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
             </span>
           </h1>
 
-          <p class="hero-intro hero-anim">{profile.heroIntro}</p>
+          <p class="hero-intro hero-anim" set:html={richText(profile.heroIntro)} />
 
           <div class="hero-actions hero-anim">
             <a class="btn btn--ink" href="#papers">
@@ -149,9 +151,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
         </div>
         <div class="papers-head">
           <h2 class="papers-title" id="papers-title" data-reveal>{copy.papers.title}</h2>
-          <p class="papers-lead" data-reveal style="--delay:100ms">
-            {copy.papers.lead}
-          </p>
+          <p class="papers-lead" data-reveal style="--delay:100ms" set:html={richText(copy.papers.lead)} />
         </div>
 
         {papers.length > 0 ? (
@@ -186,7 +186,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
                     data-peek-tone={pastelAt(index)}
                     data-peek-meta={`${paper.year} · ${paper.status}`}
                     data-peek-title={paper.title}
-                    data-peek-text={paper.abstract}
+                    data-peek-text={plainText(paper.abstract)}
                   >
                     <span class="paper-number">{formatPaperNumber(paper.id)}</span>
                     <span class="paper-main">
@@ -244,9 +244,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
           </div>
           <div class="research-head-row">
             <h2 class="research-title" id="research-title" data-reveal>{copy.research.title}</h2>
-            <p class="research-lead" data-reveal style="--delay:90ms">
-              {copy.research.lead}
-            </p>
+            <p class="research-lead" data-reveal style="--delay:90ms" set:html={richText(copy.research.lead)} />
           </div>
         </div>
 
@@ -261,11 +259,11 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
                 </div>
                 <div class="research-card-body">
                   <h3>{item.title}</h3>
-                  <p class="research-card-desc">{item.description}</p>
+                  <p class="research-card-desc" set:html={richText(item.description)} />
                   {item.questions.length > 0 && (
                     <ul class="research-questions">
                       {item.questions.map((question, qIndex) => (
-                        <li><span>Q{qIndex + 1}</span>{question}</li>
+                        <li><span>Q{qIndex + 1}</span><Fragment set:html={richText(question)} /></li>
                       ))}
                     </ul>
                   )}
@@ -325,9 +323,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
             <span class="rule"></span>
           </div>
           <h2 class="journey-title" id="journey-title">{copy.journey.title}</h2>
-          <p class="journey-lead">
-            {copy.journey.lead}
-          </p>
+          <p class="journey-lead" set:html={richText(copy.journey.lead)} />
           {journey.length > 0 && (
             <div class="journey-legend" aria-label="Entry types">
               {JOURNEY_TYPES.map((type) => <span>{type}</span>)}
@@ -357,10 +353,10 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
                       {item.location}
                     </p>
                   )}
-                  {item.description && <p class="journey-desc">{item.description}</p>}
+                  {item.description && <p class="journey-desc" set:html={richText(item.description)} />}
                   {item.highlights.length > 0 && (
                     <ul class="journey-highlights">
-                      {item.highlights.map((highlight) => <li>{highlight}</li>)}
+                      {item.highlights.map((highlight) => <li set:html={richText(highlight)} />)}
                     </ul>
                   )}
                 </article>
@@ -383,9 +379,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
             <span class="rule"></span>
           </div>
           <h2 class="toolkit-title" id="toolkit-title" data-reveal>{copy.toolkit.title}</h2>
-          <p class="toolkit-lead" data-reveal style="--delay:90ms">
-            {copy.toolkit.lead}
-          </p>
+          <p class="toolkit-lead" data-reveal style="--delay:90ms" set:html={richText(copy.toolkit.lead)} />
         </div>
 
         <div class="bento">
@@ -474,9 +468,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
             <span class="rule"></span>
           </div>
           <h2 class="github-title" id="github-title" data-reveal>{copy.github.title}</h2>
-          <p class="github-lead" data-reveal style="--delay:90ms">
-            {copy.github.lead}
-          </p>
+          <p class="github-lead" data-reveal style="--delay:90ms" set:html={richText(copy.github.lead)} />
         </div>
 
         <div class="github-grid">
@@ -493,7 +485,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
                 {pulseDots.map((dot) => <span class="pulse-dot" style={`--o:${dot.o};--d:${dot.d};--dot:${dot.tone}`}></span>)}
               </div>
             </div>
-            <p class="github-card-note">{githubIntro}</p>
+            <p class="github-card-note" set:html={richText(githubIntro)} />
             <div class="github-card-stats">
               <div class="github-stat">
                 <strong>{repoCount}</strong>
@@ -576,9 +568,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
           <div class="contact-copy">
             <p class="contact-eyebrow">{copy.contact.eyebrow}</p>
             <h2 class="contact-title" id="contact-title">{copy.contact.title}</h2>
-            <p class="contact-text">
-              {copy.contact.text}
-            </p>
+            <p class="contact-text" set:html={richText(copy.contact.text)} />
             <div class="contact-actions">
               {email && (
                 <a class="btn btn--ink" href={`mailto:${email}`}>

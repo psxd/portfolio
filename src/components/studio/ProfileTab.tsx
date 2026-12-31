@@ -34,7 +34,7 @@ export default function ProfileTab({ draft, setDraft }: TabProps) {
       <PanelHead
         kicker="01 · Profile"
         title={<>Who you are, <em>in a few lines.</em></>}
-        text="This tab controls the hero, the about section, your contact details, and the numbers card. Every field is plain text, so write it the way you would say it."
+        text="This tab controls the hero, the about section, your contact details, and the numbers card. Every field is plain text, so write it the way you would say it. To add a link to any long text, write [text](https://example.com)."
       />
 
       <Card title="Identity" subtitle="Shown in the hero, the Orbit Passport card, the footer, and the contact panel.">

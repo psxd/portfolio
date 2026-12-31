@@ -93,7 +93,9 @@ export function Area(props: {
         placeholder={props.placeholder}
         onInput={(event) => props.onInput((event.currentTarget as HTMLTextAreaElement).value)}
       />
-      {props.hint && <span class="field-hint">{props.hint}</span>}
+      <span class="field-hint">
+        {props.hint && `${props.hint} `}Add a link with [text](https://example.com).
+      </span>
     </label>
   );
 }
@@ -143,7 +145,9 @@ export function Lines(props: {
         placeholder={props.placeholder}
         onInput={(event) => props.onChange((event.currentTarget as HTMLTextAreaElement).value.split('\n'))}
       />
-      {props.hint && <span class="field-hint">{props.hint}</span>}
+      <span class="field-hint">
+        {props.hint && `${props.hint} `}Add a link with [text](https://example.com).
+      </span>
     </label>
   );
 }

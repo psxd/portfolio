@@ -17,6 +17,8 @@ import {
   citationFor,
   bibtexFor,
   GLYPHS,
+  richText,
+  plainText,
 } from '../lib/content';
 
 export function getStaticPaths() {
@@ -54,7 +56,7 @@ const toc = [
 
 const pageTitle = `${paper.title} — ${profile.name || 'Portfolio'}`;
 const pageDescription = paper.abstract
-  ? `${paper.abstract.slice(0, 155).trim()}…`
+  ? `${plainText(paper.abstract).slice(0, 155).trim()}…`
   : content.meta.description;
 const copyIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" stroke="currentColor" stroke-width="1.4" /><path d="M10.5 3.5v-.2a1.3 1.3 0 0 0-1.3-1.3H3.8a1.3 1.3 0 0 0-1.3 1.3v5.4a1.3 1.3 0 0 0 1.3 1.3h.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>`;
 const arrowIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
@@ -139,7 +141,7 @@ const arrowIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path
               <p class="paper-section-kicker">{copy.paper.abstractKicker}</p>
               <h2>{copy.paper.abstractHeading}</h2>
               {paper.abstract ? (
-                <p class="paper-abstract">{paper.abstract}</p>
+                <p class="paper-abstract" set:html={richText(paper.abstract)} />
               ) : (
                 <p class="paper-empty">The abstract has not been added yet.</p>
               )}
@@ -153,7 +155,7 @@ const arrowIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path
                   {paper.keyFindings.map((finding, findingIndex) => (
                     <li class="finding-item">
                       <span class="finding-num" aria-hidden="true">{formatPaperNumber(findingIndex + 1)}</span>
-                      <p>{finding}</p>
+                      <p set:html={richText(finding)} />
                     </li>
                   ))}
                 </ol>

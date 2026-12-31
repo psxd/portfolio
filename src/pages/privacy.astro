@@ -1,0 +1,389 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { content, href } from '../lib/content';
+
+const name = content.profile.name || 'Pradosh Sivaramkumar';
+const email = content.profile.email || '';
+const site = 'https://psxd.github.io/portfolio/';
+const updated = 'December 31, 2026';
+---
+
+<BaseLayout
+  title={`Privacy Policy — ${name}`}
+  description={`How ${name} handles personal data on this portfolio site. The site uses GoatCounter, a cookieless analytics tool, for visit counts.`}
+>
+  <Header isHome={false} minimal />
+
+  <main id="main" class="privacy-page">
+    <div class="container privacy-inner">
+      <header class="privacy-hero">
+        <p class="privacy-kicker">Legal</p>
+        <h1>Privacy Policy</h1>
+        <p class="privacy-meta">Effective {updated} · Applies to {site}</p>
+      </header>
+
+      <div class="privacy-body">
+        <p class="privacy-lead">
+          This is a personal portfolio site. I keep the data I collect to a minimum: I only count page visits with
+          GoatCounter, a privacy-friendly analytics tool. The site sets no cookies, has no ads, and has no tracking
+          profiles.
+        </p>
+
+        <section>
+          <h2>1. Who I am</h2>
+          <p>
+            This portfolio is run by {name}. In this policy, “I” and “me” mean {name}, and “this site” means {site} and
+            its pages. This site is a static website. It has no user accounts, no comments, no payment features, and no
+            contact forms.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Visit counting with GoatCounter</h2>
+          <p>
+            This site uses <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a>,
+            a cookieless web analytics tool, to see which pages and papers people read. GoatCounter is run by me as a
+            hosted service at <code>psx.goatcounter.com</code>.
+          </p>
+          <p>When a page opens, a small script sends one request to GoatCounter with these details:</p>
+          <ul>
+            <li>The page path, for example <code>/portfolio/paper1</code>.</li>
+            <li>The site that referred you, if your browser sends one.</li>
+            <li>Your browser name and version, screen size, and language.</li>
+            <li>
+              A short hash made from your IP address, your browser details, and the site address, combined with a
+              rotating daily salt. GoatCounter uses this hash to tell visits apart for one day. The hash cannot be
+              reversed to your IP address, and it changes every day.
+            </li>
+          </ul>
+          <p>
+            GoatCounter does not use cookies, does not store your full IP address, does not follow you across other
+            websites, and does not build a profile of you. Because of this, the site does not need a cookie banner. A
+            browser setting such as “Do Not Track” or an ad blocker stops the request if you turn it on.
+          </p>
+          <p>
+            GoatCounter processes this data for me as a service provider. Its hosted service runs on servers in the
+            European Union. Read the
+            <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener noreferrer">GoatCounter privacy policy</a>
+            for details.
+          </p>
+        </section>
+
+        <section>
+          <h2>3. Hosting logs</h2>
+          <p>
+            This site is hosted on GitHub Pages, a service of GitHub, Inc. GitHub may record standard server logs such
+            as your IP address, browser type, the pages you request, and the date and time of your visit. GitHub uses
+            this information to deliver the site and keep it secure. See the
+            <a href="https://docs.github.com/en/site-policies/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Cookies and browser storage</h2>
+          <p>
+            This site sets no cookies. Nothing on the public site writes to your browser storage except one small
+            preference value:
+          </p>
+          <div class="privacy-table-wrap">
+            <table class="privacy-table">
+              <caption>Browser storage used by this site</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Purpose</th>
+                  <th scope="col">Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>orbit-a11y-v1</code></td>
+                  <td>Local storage (preference)</td>
+                  <td>Remembers your accessibility settings (text size, contrast, reduced motion)</td>
+                  <td>Until you clear it</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            This value stays on your device. It is never sent to me, and it is not used for tracking. You can clear it
+            at any time in your browser settings.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Emails you send me</h2>
+          <p>
+            If you email me using the address on this site, I receive your email address, your name if you include it,
+            and anything else you write in your message. I use it only to reply to you and to handle our conversation.
+            I do not sell or share it.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. How I use information</h2>
+          <p>I use the limited information described above only to:</p>
+          <ul>
+            <li>Run this site and keep it secure.</li>
+            <li>See which pages and papers people find useful, using visit counts only, so I can improve the site.</li>
+            <li>Reply to messages you send me.</li>
+          </ul>
+          <p>
+            I do not sell personal information. I do not use it for advertising, and I do not use it to make automated
+            decisions about you.
+          </p>
+        </section>
+
+        <section>
+          <h2>7. Legal bases for visitors in the EEA and UK</h2>
+          <p>
+            If you visit from the European Economic Area or the United Kingdom, I rely on legitimate interests to run
+            this site, keep it secure, count visits with a cookieless tool that does not identify you, and answer
+            emails you send me. You can object to this at any time by contacting me below.
+          </p>
+        </section>
+
+        <section>
+          <h2>8. How long information is kept</h2>
+          <ul>
+            <li>GoatCounter visit counts are kept for no longer than 14 months.</li>
+            <li>The daily hash used to tell visits apart expires after one day.</li>
+            <li>Hosting logs are kept by GitHub according to GitHub’s own policies.</li>
+            <li>Emails you send me are kept only as long as needed to handle our conversation or a follow-up you ask for.</li>
+            <li>The accessibility preference in local storage stays in your browser until you clear it.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>9. Your rights</h2>
+          <p>Depending on where you live, you may have the right to:</p>
+          <ul>
+            <li>Ask what personal information I hold about you, and get a copy of it.</li>
+            <li>Ask me to correct or delete your personal information.</li>
+            <li>Object to or ask me to limit how I use your personal information.</li>
+          </ul>
+          <p>
+            <strong>Visitors in the EEA or UK:</strong> you also have the right to complain to your local data
+            protection authority.
+          </p>
+          <p>
+            To use any of these rights, email me at the address below. I may need to confirm your request before I act
+            on it.
+          </p>
+        </section>
+
+        <section>
+          <h2>10. Links to other sites</h2>
+          <p>
+            This site links to external sites such as GitHub, Google Scholar, LinkedIn, ORCID, and publisher pages. I do
+            not control those sites, and this policy does not cover them. Please read their privacy policies before
+            using them.
+          </p>
+        </section>
+
+        <section>
+          <h2>11. Changes to this policy</h2>
+          <p>
+            I may update this policy from time to time. When I do, I will change the effective date at the top of this
+            page. Your continued use of the site after an update means the updated policy applies.
+          </p>
+        </section>
+
+        <section>
+          <h2>12. Contact</h2>
+          <p>
+            If you have a question about this policy or want to use your privacy rights, contact {name} at{' '}
+            {email ? (
+              <a href={`mailto:${email}`}>{email}</a>
+            ) : (
+              <a href={href('') + '#contact'}>the contact section of this site</a>
+            )}.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .privacy-page {
+    padding: calc(var(--header-h) + clamp(44px, 6vh, 82px)) 0 clamp(72px, 9vw, 120px);
+  }
+
+  .privacy-inner {
+    max-width: 860px;
+  }
+
+  .privacy-hero {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .privacy-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .privacy-hero h1 {
+    margin-top: 10px;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+  }
+
+  .privacy-meta {
+    margin-top: 14px;
+    font-size: 0.82rem;
+    color: var(--ink-2);
+  }
+
+  .privacy-body {
+    padding-top: 34px;
+    max-width: 720px;
+  }
+
+  .privacy-lead {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .privacy-body section {
+    margin-top: 38px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(10, 10, 10, 0.14);
+  }
+
+  .privacy-body h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .privacy-body p {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--ink-2);
+  }
+
+  .privacy-body ul {
+    margin: 12px 0 0;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+
+  .privacy-body li {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+
+  .privacy-body strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .privacy-body a {
+    color: var(--accent-deep);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .privacy-body code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 1px 4px;
+    border: 1px solid rgba(10, 10, 10, 0.14);
+    background: var(--paper-2);
+    color: var(--ink);
+  }
+
+  .privacy-table-wrap {
+    margin-top: 18px;
+    overflow-x: auto;
+    border: 1px solid var(--ink);
+    background: var(--paper-2);
+  }
+
+  .privacy-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .privacy-table caption {
+    padding: 12px 14px;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    border-bottom: 1px solid rgba(10, 10, 10, 0.14);
+  }
+
+  .privacy-table th,
+  .privacy-table td {
+    padding: 11px 14px;
+    vertical-align: top;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    border-bottom: 1px solid rgba(10, 10, 10, 0.12);
+  }
+
+  .privacy-table th {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: rgba(10, 10, 10, 0.04);
+  }
+
+  .privacy-table td {
+    color: var(--ink-2);
+  }
+
+  .privacy-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  html.a11y-contrast .privacy-table-wrap,
+  html.a11y-contrast .privacy-table td,
+  html.a11y-contrast .privacy-table th {
+    border-color: #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  @media (max-width: 640px) {
+    .privacy-page {
+      padding-top: calc(var(--header-h) + 32px);
+    }
+
+    .privacy-body section {
+      margin-top: 30px;
+      padding-top: 22px;
+    }
+  }
+</style>

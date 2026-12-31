@@ -58,7 +58,7 @@ The built files at the root are also included as a fallback. If you pick **Deplo
 ### Update content from the studio
 
 1. On this computer, run `npm run dev` and open `http://127.0.0.1:4321/studio`.
-2. Fill in the fields in each tab: Profile, Papers, Research, Journey, GitHub, Toolkit, Recognition, Section text. The **Section text** tab holds the section headings, intro lines, labels, and buttons. Leave a field empty to use the default text.
+2. Fill in the fields in each tab: Profile, Papers, Research, Journey, GitHub, Toolkit, Recognition, Section text. The **Section text** tab holds the section headings, intro lines, labels, and buttons. Leave a field empty to use the default text. In any long text field, write a link as `[label](https://example.com)`. It appears as a clickable link on the site.
 3. Open **Publish & settings** and check the two fields:
    - **Repository folder** — `/Users/pradosh/Documents/GitHub/portfolio` by default.
    - **Content file path** — keep `src/data/content.json` (relative to that folder).

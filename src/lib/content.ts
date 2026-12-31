@@ -359,6 +359,57 @@ export function normalizeContent(raw: unknown): Content {
   return { meta, copy, profile, stats, research, papers, journey, skills, awards, github };
 }
 
+/** Find `[label](url)` links inside plain text. */
+const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** True when a text value holds a `[label](url)` link with an unsafe URL. */
+export function hasUnsafeLink(value: string): boolean {
+  MARKDOWN_LINK.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = MARKDOWN_LINK.exec(value))) {
+    if (!safeUrl(match[2])) return true;
+  }
+  return false;
+}
+
+/** Turn `[label](url)` links in plain text into safe anchor tags. All other text is HTML-escaped. */
+export function richText(value: string): string {
+  const source = text(value);
+  let out = '';
+  let last = 0;
+  MARKDOWN_LINK.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = MARKDOWN_LINK.exec(source))) {
+    out += escapeHtml(source.slice(last, match.index));
+    const label = escapeHtml(match[1]);
+    const url = safeUrl(match[2]);
+    if (url) {
+      const target = resolveHref(url);
+      const external = isExternalUrl(url);
+      out += `<a class="inline-link" href="${escapeHtml(target)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
+    } else {
+      out += label;
+    }
+    last = match.index + match[0].length;
+  }
+  out += escapeHtml(source.slice(last));
+  return out;
+}
+
+/** Plain text with link markup removed, for meta tags and attributes. */
+export function plainText(value: string): string {
+  return text(value).replace(MARKDOWN_LINK, '$1');
+}
+
 export function validateContent(content: Content): string[] {
   const errors: string[] = [];
   const { profile, papers } = content;
@@ -372,10 +423,21 @@ export function validateContent(content: Content): string[] {
   }
   if (!profile.heroIntro) errors.push('Add a short hero introduction in Profile.');
   const seen = new Set<number>();
+  if (hasUnsafeLink(profile.heroIntro) || hasUnsafeLink(profile.summary)) {
+    errors.push('Profile text has a link with an unsafe URL.');
+  }
+  const copyValues: string[] = [];
+  for (const group of Object.values(content.copy)) {
+    for (const value of Object.values(group)) copyValues.push(String(value));
+  }
+  if (copyValues.some(hasUnsafeLink)) errors.push('Section text has a link with an unsafe URL.');
   papers.forEach((paper, index) => {
     const label = `Paper ${paper.id || index + 1}`;
     if (!paper.title) errors.push(`${label} needs a title.`);
     if (!paper.year) errors.push(`${label} needs a year.`);
+    if (hasUnsafeLink(paper.abstract) || paper.keyFindings.some(hasUnsafeLink)) {
+      errors.push(`${label} has a link with an unsafe URL.`);
+    }
     if (!Number.isInteger(paper.id) || paper.id < 1 || seen.has(paper.id)) {
       errors.push(`${label} has an invalid URL number. Save or reload to repair it.`);
     }
@@ -386,12 +448,22 @@ export function validateContent(content: Content): string[] {
   });
   content.research.forEach((item, index) => {
     if (!item.title) errors.push(`Research card ${index + 1} needs a title.`);
+    if (hasUnsafeLink(item.description) || item.questions.some(hasUnsafeLink)) {
+      errors.push(`Research card ${index + 1} has a link with an unsafe URL.`);
+    }
   });
   content.journey.forEach((item, index) => {
     if (!item.role) errors.push(`Journey entry ${index + 1} needs a role or degree.`);
+    if (hasUnsafeLink(item.description) || item.highlights.some(hasUnsafeLink)) {
+      errors.push(`Journey entry ${index + 1} has a link with an unsafe URL.`);
+    }
   });
+  if (hasUnsafeLink(content.github.intro)) errors.push('GitHub intro text has a link with an unsafe URL.');
   content.github.repos.forEach((repo, index) => {
     if (repo.url && !safeUrl(repo.url)) errors.push(`GitHub repository ${repo.name || index + 1} has an unsafe link URL.`);
+    if (hasUnsafeLink(repo.description)) {
+      errors.push(`GitHub repository ${repo.name || index + 1} description has a link with an unsafe URL.`);
+    }
   });
   return errors;
 }
