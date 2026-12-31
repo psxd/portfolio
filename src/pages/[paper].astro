@@ -109,7 +109,7 @@ const arrowIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path
       <!-- ============ Body: text content only ============ -->
       <div class="paper-body">
         <div class="container paper-single">
-          <section class="paper-section paper-section--last" id="content">
+          <section class={`paper-section${paper.references.length ? '' : ' paper-section--last'}`} id="content">
             <div class="paper-content-box">
               <p class="paper-section-kicker">{copy.paper.abstractKicker}</p>
               {contentHeading && <h2>{contentHeading}</h2>}
@@ -120,6 +120,19 @@ const arrowIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path
               )}
             </div>
           </section>
+
+          {paper.references.length > 0 && (
+            <section class="paper-section paper-section--last" id="references">
+              <div class="paper-content-box">
+                <p class="paper-section-kicker">{copy.paper.referencesKicker}</p>
+                <ul class="paper-references">
+                  {paper.references.map((reference) => (
+                    <li set:html={richText(reference)} />
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
 
           <nav class="paper-pager" aria-label="More papers">
             {prev ? (

@@ -90,6 +90,7 @@ export const DEFAULT_COPY: SiteCopy = {
     readPdf: 'Read the PDF',
     abstractKicker: 'Paper content',
     abstractHeading: '',
+    referencesKicker: 'References',
     prevLabel: '← Previous paper',
     nextLabel: 'Next paper →',
   },
@@ -259,6 +260,7 @@ export function normalizeContent(raw: unknown): Content {
       tags: cleanList(item.tags, 10),
       contentHeading: text(item.contentHeading).trim(),
       content: text(item.content).trim() || text(item.abstract).trim(),
+      references: cleanList(item.references, 60),
       pdfUrl: text(item.pdfUrl).trim(),
       featured: Boolean(item.featured),
     });
@@ -419,6 +421,9 @@ export function validateContent(content: Content): string[] {
     if (!paper.year) errors.push(`${label} needs a year.`);
     if (hasUnsafeLink(paper.content)) {
       errors.push(`${label} has a link with an unsafe URL.`);
+    }
+    if (paper.references.some(hasUnsafeLink)) {
+      errors.push(`${label} has a reference with an unsafe link URL.`);
     }
     if (paper.doiUrl && !doiLink(paper.doiUrl)) {
       errors.push(`${label} has an unsafe DOI link.`);

@@ -79,21 +79,22 @@
       "abstractKicker": "01 — Overview",
       "abstractHeading": "",
       "prevLabel": "← Previous paper",
-      "nextLabel": "Next paper →"
+      "nextLabel": "Next paper →",
+      "referencesKicker": "References"
     }
   },
   "profile": {
     "name": "Pradosh Sivaramkumar",
     "role": "Aerospace Engineering Graduate Student",
-    "focus": "Astrodynamics & Trajectory Design",
-    "kicker": "Astrodynamics · Space Policy |",
-    "heroLine1": "Orbits are",
-    "heroLine2": "stories in motion.",
-    "heroIntro": "I turn celestial mechanics into practical, fuel-light paths through space — from low-thrust spirals to cislunar orbits that stay put.",
-    "summary": "I am a graduate student in aerospace engineering, researching how spacecraft can move farther, smarter, and with less fuel. My work lives where celestial mechanics meets numerical optimization: low-thrust transfers, cislunar resonances, and autonomous orbit determination. Away from the solver, I enjoy turning hard orbital problems into clear figures, open tools, and good conversations.",
+    "focus": "",
+    "kicker": "",
+    "heroLine1": "",
+    "heroLine2": "",
+    "heroIntro": "",
+    "summary": "",
     "location": "Georgia Institute of Technology · Engineering Space Policy Lab (ESPL)",
-    "email": "you@e.com",
-    "availability": "Open to research collaborations",
+    "email": "",
+    "availability": "",
     "cvUrl": "",
     "socials": [
       {
@@ -141,12 +142,7 @@
         "Trained and deployed a Bayesian Long Short-Term Memory (LSTM) neural network with Monte Carlo dropout for debris state propagation in Python.",
         "Explored the implementation of an onboard LiDAR sensor for real-time debris detection and avoidance."
       ],
-      "links": [
-        {
-          "label": "GitHub profile",
-          "url": "https://github.com/psxd"
-        }
-      ],
+      "links": [],
       "color": "peach",
       "glyph": "grid"
     }
@@ -162,7 +158,12 @@
       "status": "NOI Submitted",
       "tags": [],
       "contentHeading": "",
-      "content": "This response best addresses the risk of inadequate sleep and irregular schedules along with the knowledge gaps BH-202 and\nEIHSO-203. To efficiently identify and mitigate behavioral health (BH) and performance risks during long term missions, a lunar\nhabitat requires passive and non-intrusive monitoring technology choices that inform key design decisions. Current methodologies that\nrely on periodic self assessments and wearable devices as observed in previous analog missions [1] introduce an avoidable cognitive\nand operational burden on the flight crew. Triboelectric nanogenerators have shown significant potential to be used in future space\n missions [2]. Applying this technology to flooring tiles enables passive health monitoring and data acquisition to inform a digital twin\nthat bridges an inaccessible physical infrastructure with real time operational analytics.\nA habitat wide digital twin synchronization driven by triboelectric kinetic energy harvesting tiles is thus proposed. The infrastructure\nimprovement transforms the physical flooring of the habitat, which is a fundamentally essential component, into a smart, self-powered\nsensor array that is capable of tracking routine human movements to efficiently synchronize habitat activities with the digital twin\nthat allows for advanced analyses without requiring manual inputs from the flight crew. By enabling in-depth gait analysis capabilities\nthrough measurement of step frequency, dwell times, transit speed, power generation, etc., the lunar habitat can continuously map\nneurobiological performance trends without active crew participation and resources. Making these tiles modular enables a forward\nthinking approach to maintenance by allowing individual units especially in high wear zones to be checked, repaired, upgraded and\neasily swapped out without requiring a system wide infrastructure overhaul or significant downtime.\nHowever, deploying this capability introduces a payload mass and volume penalty along with requiring protection against\nelectrostatically charged and abrasive lunar regolith. These concerns can be addressed by In-Situ Resource Utilization (ISRU) that\nuses lunar regolith based composites coupled with advanced onsite 3D printing technology [3]. Although the tiles are self powered, the\n additional integration into the digital twin and constant data acquisition would likely add to computational and bandwidth overhead.\nBy shifting from active monitoring to a completely passive self powered sensor grid, NASA gains a performance monitoring safety\nnet during communication blackouts and the power starved 14 day lunar night. This solution directly addresses knowledge gaps\nBH-202 by serving as a non intrusive habitat interface that passively monitors spatial crew behavior and EIHSO-203 by establishing\na self powered telemetry backbone that enables autonomous performance tracking during Earth independent operations with\nthe assumption that the data acquired through this interface is adequate to study neurobehavioral pacing, sleep deprivation, and operational fatigue trends.\nReferences:\n[1] Nasrini, J., Hermosillo, E., Dinges, D. F., Moore, T. M., Gur, R. C., & Basner, M. (2020). Cognitive performance during confinement\nand sleep restriction in NASA's Human Exploration Research Analog (HERA). Frontiers in physiology, 11, 394.\n[2] Shaukat, R. A., Rehman, M. M., Khan, M., Chang, R., Iorio, C. S., Samad, Y. A., & Shi, Y. (2026). Triboelectric nanogenerators for\nfuture space missions. Nano-Micro Letters, 18(1), 98.\n[3] Yohannan, A., Sonigara, K. K., Vaghasiya, J. V., & Pumera, M. (2026). Moon Regolith Simulant-Based All-3D-Printed Triboelectric\n Nanogenerator for Effective Mechanical Energy Conversion. Energy & Fuels, 40(7), 3551",
+      "content": "This response best addresses the risk of inadequate sleep and irregular schedules along with the knowledge gaps BH-202 and EIHSO-203. To efficiently identify and mitigate behavioral health (BH) and performance risks during long term missions, a lunar habitat requires passive and non-intrusive monitoring technology choices that inform key design decisions. Current methodologies that rely on periodic self assessments and wearable devices as observed in previous analog missions [1] introduce an avoidable cognitive and operational burden on the flight crew. Triboelectric nanogenerators have shown significant potential to be used in future space missions [2]. Applying this technology to flooring tiles enables passive health monitoring and data acquisition to inform a digital twin that bridges an inaccessible physical infrastructure with real time operational analytics.\n\nA habitat wide digital twin synchronization driven by triboelectric kinetic energy harvesting tiles is thus proposed. The infrastructure improvement transforms the physical flooring of the habitat, which is a fundamentally essential component, into a smart, self-powered sensor array that is capable of tracking routine human movements to efficiently synchronize habitat activities with the digital twin that allows for advanced analyses without requiring manual inputs from the flight crew. By enabling in-depth gait analysis capabilities through measurement of step frequency, dwell times, transit speed, power generation, etc., the lunar habitat can continuously map neurobiological performance trends without active crew participation and resources. Making these tiles modular enables a forward thinking approach to maintenance by allowing individual units especially in high wear zones to be checked, repaired, upgraded and easily swapped out without requiring a system wide infrastructure overhaul or significant downtime.\n\nHowever, deploying this capability introduces a payload mass and volume penalty along with requiring protection against electrostatically charged and abrasive lunar regolith. These concerns can be addressed by In-Situ Resource Utilization (ISRU) that uses lunar regolith based composites coupled with advanced onsite 3D printing technology [3]. Although the tiles are self powered, the additional integration into the digital twin and constant data acquisition would likely add to computational and bandwidth overhead. By shifting from active monitoring to a completely passive self powered sensor grid, NASA gains a performance monitoring safety net during communication blackouts and the power starved 14 day lunar night. This solution directly addresses knowledge gaps BH-202 by serving as a non intrusive habitat interface that passively monitors spatial crew behavior and EIHSO-203 by establishing a self powered telemetry backbone that enables autonomous performance tracking during Earth independent operations with the assumption that the data acquired through this interface is adequate to study neurobehavioral pacing, sleep deprivation, and operational fatigue trends.",
+      "references": [
+        "[1] Nasrini, J., Hermosillo, E., Dinges, D. F., Moore, T. M., Gur, R. C., & Basner, M. (2020). Cognitive performance during confinement and sleep restriction in NASA's Human Exploration Research Analog (HERA). Frontiers in physiology, 11, 394.",
+        "[2] Shaukat, R. A., Rehman, M. M., Khan, M., Chang, R., Iorio, C. S., Samad, Y. A., & Shi, Y. (2026). Triboelectric nanogenerators for future space missions. Nano-Micro Letters, 18(1), 98.",
+        "[3] Yohannan, A., Sonigara, K. K., Vaghasiya, J. V., & Pumera, M. (2026). Moon Regolith Simulant-Based All-3D-Printed Triboelectric Nanogenerator for Effective Mechanical Energy Conversion. Energy & Fuels, 40(7), 3551"
+      ],
       "pdfUrl": "",
       "featured": false
     },
@@ -177,6 +178,7 @@
       "tags": [],
       "contentHeading": "",
       "content": "",
+      "references": [],
       "pdfUrl": "/pdfs/paper-2-9609245d.pdf",
       "featured": false
     }

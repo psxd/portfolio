@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Paper } from '../../lib/types';
 import { href, resolveHref } from '../../lib/content';
 import { uploadPaperPdf } from '../../lib/publish';
-import { Area, Card, Check, Input, ItemToolbar, MiniAdd, PanelHead, Select, moveItem, type TabProps } from './fields';
+import { Area, Card, Check, Input, ItemToolbar, Lines, MiniAdd, PanelHead, Select, moveItem, type TabProps } from './fields';
 
 const STATUS_OPTIONS = ['Published', 'Conference', 'Under review', 'Preprint', 'Submitted'];
 const pad2 = (value: number): string => String(value).padStart(2, '0');
@@ -116,6 +116,7 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
       tags: [],
       contentHeading: '',
       content: '',
+      references: [],
       pdfUrl: '',
       featured: false,
     };
@@ -318,6 +319,14 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
                     hint="Shown above the paper content. Leave empty for no heading."
                   />
                   <Area label="Content" value={selected.content} onInput={(v) => updatePaper(selected, { content: v })} rows={7} placeholder="Write the paper content here. Add links with [text](https://example.com)." />
+                  <Lines
+                    label="References"
+                    value={selected.references}
+                    onChange={(next) => updatePaper(selected, { references: next })}
+                    rows={4}
+                    placeholder={'[1] Author, A. (2025). Paper title. Journal.'}
+                    hint="One reference per line. Shown in a separate References section at the end of the paper page."
+                  />
                 </div>
               </Card>
             </>

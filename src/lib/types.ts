@@ -33,6 +33,7 @@ export interface Paper {
   tags: string[];
   contentHeading: string;
   content: string;
+  references: string[];
   pdfUrl: string;
   featured: boolean;
 }
@@ -100,7 +101,7 @@ export interface SiteCopy {
   github: { topline: string; title: string; lead: string; cardTag: string; visitCta: string; empty: string };
   contact: { eyebrow: string; title: string; text: string; emailCta: string; copyCta: string; cvCta: string; emailLabel: string; sideLabel: string };
   footer: { brandSub: string; note: string };
-  paper: { back: string; readPdf: string; abstractKicker: string; abstractHeading: string; prevLabel: string; nextLabel: string };
+  paper: { back: string; readPdf: string; abstractKicker: string; abstractHeading: string; referencesKicker: string; prevLabel: string; nextLabel: string };
 }
 
 export interface Content {

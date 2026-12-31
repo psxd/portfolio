@@ -365,6 +365,23 @@
   color: var(--ink-2);
 }
 
+.paper-references {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.paper-references li {
+  padding-left: 1.9em;
+  text-indent: -1.9em;
+  overflow-wrap: anywhere;
+}
+
 .finding-list {
   margin-top: 24px;
   display: flex;
