@@ -133,7 +133,7 @@ const GROUPS: Array<{ key: GroupKey; title: string; subtitle: string; fields: Fi
       { key: 'back', label: 'Back link' },
       { key: 'readPdf', label: 'PDF button' },
       { key: 'abstractKicker', label: 'Content small label' },
-      { key: 'abstractHeading', label: 'Content heading' },
+      { key: 'abstractHeading', label: 'Default content heading' },
       { key: 'prevLabel', label: 'Previous paper link' },
       { key: 'nextLabel', label: 'Next paper link' },
     ],

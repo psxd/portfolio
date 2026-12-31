@@ -35,6 +35,7 @@ const next = index < content.papers.length - 1 ? content.papers[index + 1] : nul
 const pdfHref = paper.pdfUrl ? resolveHref(paper.pdfUrl) : '';
 const paperDoiHref = paper.doiUrl ? doiLink(paper.doiUrl) : '';
 const paperDoiLabel = paper.doiUrl.replace(/^doi:\s*/i, '').replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
+const contentHeading = paper.contentHeading || copy.paper.abstractHeading;
 
 const pageTitle = `${paper.title} — ${profile.name || 'Portfolio'}`;
 const pageDescription = paper.content
@@ -111,7 +112,7 @@ const arrowIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path
           <section class="paper-section paper-section--last" id="content">
             <div class="paper-content-box">
               <p class="paper-section-kicker">{copy.paper.abstractKicker}</p>
-              <h2>{copy.paper.abstractHeading}</h2>
+              {contentHeading && <h2>{contentHeading}</h2>}
               {paper.content ? (
                 <p class="paper-abstract" set:html={richText(paper.content)} />
               ) : (

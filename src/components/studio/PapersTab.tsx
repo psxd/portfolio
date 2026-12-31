@@ -114,6 +114,7 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
       year: String(new Date().getFullYear()),
       status: 'Published',
       tags: [],
+      contentHeading: '',
       content: '',
       pdfUrl: '',
       featured: false,
@@ -305,9 +306,19 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
 
               <Card
                 title="Paper content"
-                subtitle="The text shown on the paper page when no PDF is uploaded. It also appears in the cursor preview card and in link previews."
+                subtitle="The text shown on the paper page when no PDF is uploaded. Line breaks and blank lines appear as you type them. It also appears in the cursor preview card and in link previews."
               >
-                <Area label="Content" value={selected.content} onInput={(v) => updatePaper(selected, { content: v })} rows={7} placeholder="Write the paper content here. Add links with [text](https://example.com)." />
+                <div class="field-grid">
+                  <Input
+                    label="Content heading"
+                    value={selected.contentHeading}
+                    onInput={(v) => updatePaper(selected, { contentHeading: v })}
+                    placeholder="Overview"
+                    wide
+                    hint="Shown above the paper content. Leave empty for no heading."
+                  />
+                  <Area label="Content" value={selected.content} onInput={(v) => updatePaper(selected, { content: v })} rows={7} placeholder="Write the paper content here. Add links with [text](https://example.com)." />
+                </div>
               </Card>
             </>
           ) : (

@@ -31,6 +31,7 @@ export interface Paper {
   year: string;
   status: string;
   tags: string[];
+  contentHeading: string;
   content: string;
   pdfUrl: string;
   featured: boolean;
