@@ -29,7 +29,7 @@ const canonical = new URL(cleanPath || '/', Astro.site);
 {!import.meta.env.DEV && (
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://psx.goatcounter.com; connect-src 'self' https://psx.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests"
+    content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://psx.goatcounter.com; connect-src 'self' https://psx.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self'; upgrade-insecure-requests"
   />
 )}
 <script is:inline async src="https://gc.zgo.at/count.js" data-goatcounter="https://psx.goatcounter.com/count"></script>
