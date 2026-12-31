@@ -91,7 +91,7 @@
     "heroLine2": "stories in motion.",
     "heroIntro": "I turn celestial mechanics into practical, fuel-light paths through space — from low-thrust spirals to cislunar orbits that stay put.",
     "summary": "I am a graduate student in aerospace engineering, researching how spacecraft can move farther, smarter, and with less fuel. My work lives where celestial mechanics meets numerical optimization: low-thrust transfers, cislunar resonances, and autonomous orbit determination. Away from the solver, I enjoy turning hard orbital problems into clear figures, open tools, and good conversations.",
-    "location": "Georgia Institue of Technology · Engineering Space Policy Lab (ESPL)",
+    "location": "Georgia Institute of Technology · Engineering Space Policy Lab (ESPL)",
     "email": "you@e.com",
     "availability": "Open to research collaborations",
     "cvUrl": "",
@@ -117,80 +117,38 @@
   "stats": [],
   "research": [
     {
-      "title": "Cislunar & Multi-Body Dynamics",
-      "kicker": "Gravity's backstage",
-      "description": "I map the hidden highways of the Earth–Moon system: invariant manifolds, resonant orbit families, and the small nudges that move a spacecraft between them.",
+      "title": "Starlink Network Simulator",
+      "kicker": "RF interference modeling",
+      "description": "Modeled Radio Frequency Interference calculations on a Starlink network simulator for failover scenarios.",
       "questions": [
-        "Which halo families stay cheap to reach and easy to keep?",
-        "How do solar perturbations reshape cislunar resonances?"
+        "Model mechanisms for calculating and mitigating self-imposed RF interference across the Starlink network.",
+        "Explore beam scheduling and planning algorithms for low interference requirements."
       ],
       "links": [
         {
-          "label": "Code on GitHub",
-          "url": "https://github.com/your-username/cislunar-manifolds"
-        },
-        {
-          "label": "Read the paper",
-          "url": "/paper1.html"
+          "label": "EPFD Network Visualizer",
+          "url": "https://github.com/psxd/epfdtool"
         }
       ],
       "color": "lavender",
-      "glyph": "halo"
+      "glyph": "orbit"
     },
     {
-      "title": "Low-Thrust Trajectory Design",
-      "kicker": "Small push, long game",
-      "description": "Electric propulsion turns a tiny, steady push into a completely different route. I build optimization methods that find these slow, fuel-light paths without losing numerical grip.",
+      "title": "Adaptive Collision Avoidance System for Safe Orbital Trajectories",
+      "kicker": "Bachelor thesis",
+      "description": "Validated an ML-based autonomous onboard collision avoidance system assisted with LiDAR technology.",
       "questions": [
-        "How can homotopy make hard thrust arcs converge reliably?",
-        "Where do eclipses and power limits bend the optimal path?"
+        "Trained and deployed a Bayesian Long Short-Term Memory (LSTM) neural network with Monte Carlo dropout for debris state propagation in Python.",
+        "Explored the implementation of an onboard LiDAR sensor for real-time debris detection and avoidance."
       ],
       "links": [
         {
-          "label": "Code on GitHub",
-          "url": "https://github.com/your-username/low-thrust-toolkit"
-        },
-        {
-          "label": "Read the paper",
-          "url": "/paper1.html"
+          "label": "GitHub profile",
+          "url": "https://github.com/psxd"
         }
       ],
       "color": "peach",
-      "glyph": "spiral"
-    },
-    {
-      "title": "Autonomous Orbit Determination",
-      "kicker": "Knowing where you are",
-      "description": "Far from ground stations, a spacecraft has to estimate its own state. I combine dynamical models with lightweight filters and learned surrogates to keep that estimate honest.",
-      "questions": [
-        "How little tracking data does a robust estimate need?",
-        "When can a learned model safely replace a physics model?"
-      ],
-      "links": [
-        {
-          "label": "Open-source tools",
-          "url": "#github"
-        }
-      ],
-      "color": "mint",
       "glyph": "grid"
-    },
-    {
-      "title": "Space Sustainability & End-of-Life",
-      "kicker": "Leaving orbit gracefully",
-      "description": "Every mission needs a quiet exit. I design graveyard and re-entry trajectories that respect resonances, fuel budgets, and the long-term health of the orbital environment.",
-      "questions": [
-        "Which disposal orbits stay stable for a century or more?",
-        "How do we plan safe exits with a degraded spacecraft?"
-      ],
-      "links": [
-        {
-          "label": "Read the paper",
-          "url": "/paper5.html"
-        }
-      ],
-      "color": "sky",
-      "glyph": "resonance"
     }
   ],
   "papers": [
@@ -226,152 +184,155 @@
   "journey": [
     {
       "type": "Education",
-      "role": "B.Tech in Aerospace Engineering",
-      "org": "Your Undergraduate University",
-      "location": "",
-      "start": "2017",
-      "end": "2021",
-      "description": "Built a foundation in fluid mechanics, flight dynamics, and numerical methods, then found my way into orbital mechanics through a final-year project on lunar transfer design.",
-      "highlights": [
-        "Graduated first class with distinction",
-        "Bachelor's thesis: Low-energy transfers in the Earth–Moon system"
-      ]
-    },
-    {
-      "type": "Education",
       "role": "M.S. in Aerospace Engineering",
-      "org": "Your Graduate University",
-      "location": "Astrodynamics & Mission Design Lab",
-      "start": "2021",
-      "end": "2023",
-      "description": "Focused on celestial mechanics and optimal control. My thesis explored reduced-order models for low-energy lunar transfers.",
+      "org": "Georgia Institute of Technology",
+      "location": "Atlanta, GA, USA",
+      "start": "",
+      "end": "Expected December 2027",
+      "description": "Current GPA 3.72/4.0 (3 semesters).",
       "highlights": [
-        "Thesis: Reduced-order models for low-energy lunar transfers",
-        "Coursework: Advanced celestial mechanics, optimal control, estimation theory"
-      ]
-    },
-    {
-      "type": "Industry",
-      "role": "Trajectory Design Intern",
-      "org": "Company Name",
-      "location": "Summer internship",
-      "start": "2022",
-      "end": "2022",
-      "description": "Supported preliminary trajectory trades for a small lunar orbiter and built an internal tool for quick porkchop plot generation.",
-      "highlights": [
-        "Automated launch-window scans for a small lunar orbiter",
-        "Built an internal porkchop plot generator used by the mission design team"
+        "Relevant coursework: Orbital Mechanics, Strength of Materials, Airline Economic Management, Space Policy"
       ]
     },
     {
       "type": "Education",
-      "role": "Ph.D. in Aerospace Engineering",
-      "org": "Your University",
-      "location": "Astrodynamics & Mission Design Lab",
-      "start": "2023",
-      "end": "Expected 2027",
-      "description": "Dissertation: Low-thrust pathways to cislunar resonant orbits. My research combines dynamical systems theory, numerical optimization, and eclipse-aware mission design.",
+      "role": "B.Tech in Aerospace Engineering",
+      "org": "SRM Institute of Science and Technology",
+      "location": "Chennai, TN, India",
+      "start": "",
+      "end": "May 2025",
+      "description": "GPA 9.58/10.0.",
       "highlights": [
-        "Graduate research assistantship",
-        "Focus: low-thrust transfers, cislunar resonances, and autonomous navigation"
+        "Relevant coursework: Fatigue and fracture mechanics, Theory of elasticity, Aircraft structures, Composite materials and structures, Experimental stress analysis, Fiber optics and optoelectronics, Rocket Propulsion"
       ]
     },
     {
       "type": "Research",
       "role": "Graduate Research Assistant",
-      "org": "Your University",
-      "location": "Astrodynamics & Mission Design Lab",
-      "start": "2023",
+      "org": "Georgia Institute of Technology",
+      "location": "Engineering Space Policy Laboratory (ESPL)",
+      "start": "Feb 2026",
       "end": "Present",
-      "description": "Develop indirect optimization methods for low-thrust cislunar transfers and study station-keeping strategies for resonant orbits under realistic power and navigation constraints.",
-      "highlights": [
-        "Built a homotopy-based indirect solver for fuel-optimal low-thrust arcs",
-        "Developed shadow-aware station-keeping strategies for cislunar resonant orbits",
-        "Mentored three undergraduate researchers on orbital mechanics projects"
-      ]
+      "description": "Modeling the near-Earth space environment to advance the understanding of ITU Satellite Regulations, with a focus on Equivalent Power Flux Density (EPFD) limits.",
+      "highlights": []
     },
     {
-      "type": "Teaching",
-      "role": "Teaching Assistant",
-      "org": "Your University",
-      "location": "Orbital Mechanics & Space Flight Dynamics",
-      "start": "2024",
-      "end": "Present",
-      "description": "Run weekly problem-solving sessions and labs for a 90-student orbital mechanics course. I also build interactive notebooks that let students see perturbations change an orbit in real time.",
-      "highlights": [
-        "Designed interactive notebooks for orbital perturbation exercises",
-        "Received the departmental Outstanding Teaching Assistant Award"
-      ]
+      "type": "Research",
+      "role": "Graduate Research Assistant",
+      "org": "Georgia Institute of Technology",
+      "location": "Advanced Networked System Laboratory (ANSL)",
+      "start": "Summer 2026",
+      "end": "",
+      "description": "Worked over the summer on Radio Frequency Interference implementation on a Starlink network simulator tool as part of an NSF funded project.",
+      "highlights": []
+    },
+    {
+      "type": "Industry",
+      "role": "Human Resources Intern",
+      "org": "Universal Tribes",
+      "location": "Pune, India",
+      "start": "Aug 2024",
+      "end": "Oct 2024",
+      "description": "Assisted in streamlining recruitment processes, responsible for hiring and managing sales teams. Contributed to enhancing onboarding experience and HR initiatives for improved workplace culture and efficiency.",
+      "highlights": []
+    },
+    {
+      "type": "Industry",
+      "role": "Project Management Intern",
+      "org": "Banao Technologies",
+      "location": "Bangalore, India",
+      "start": "Apr 2024",
+      "end": "Jun 2024",
+      "description": "Managed cross-functional teams to ensure timely delivery of marketing contracts, including overseeing tasks and deadlines. Conducted market research to give strategic recommendations on optimizing campaign performance.",
+      "highlights": []
     }
   ],
   "skills": [
     {
-      "category": "Languages",
+      "category": "Programming",
       "items": [
         "Python",
-        "Julia",
-        "MATLAB",
-        "C++",
-        "Fortran",
-        "SQL"
+        "LaTeX"
       ]
     },
     {
-      "category": "Astro tools",
+      "category": "Software",
       "items": [
-        "GMAT",
-        "STK / Ansys",
-        "Orekit",
-        "SPICE",
-        "Tudat",
-        "poliastro"
+        "CATIA",
+        "AUTOCAD",
+        "GMAT"
       ]
     },
     {
-      "category": "Methods",
+      "category": "Languages",
       "items": [
-        "Direct & indirect optimization",
-        "Homotopy continuation",
-        "Boundary-value solvers",
-        "Kalman filtering",
-        "Differentiable simulation",
-        "ML surrogates"
+        "English (native)",
+        "Tamil (native)",
+        "Hindi (professional)"
       ]
     }
   ],
   "awards": [],
   "github": {
-    "username": "your-username",
-    "profileUrl": "https://github.com/your-username",
-    "intro": "I publish the code behind my papers: trajectory solvers, small simulation tools, and teaching notebooks. Everything is open to read, run, and break.",
+    "username": "psxd",
+    "profileUrl": "https://github.com/psxd",
+    "intro": "I publish the code behind my papers and projects: orbital simulations, policy tools, data visualizers, and small experiments. Everything is open to read, run, and break.",
     "repos": [
       {
-        "name": "low-thrust-toolkit",
-        "description": "Indirect optimization and homotopy continuation for fuel-optimal low-thrust transfers.",
-        "language": "Javascript, Python",
+        "name": "portfolio",
+        "description": "Source for this portfolio: a fast, animated Astro site with a browser studio and clean paper pages.",
+        "language": "CSS",
         "stars": "",
-        "url": "https://github.com/your-username/low-thrust-toolkit"
+        "url": "https://github.com/psxd/portfolio"
       },
       {
-        "name": "lambert-julia",
-        "description": "A differentiable multi-revolution Lambert solver in Julia, with exact sensitivities.",
-        "language": "Julia",
+        "name": "epfdtool",
+        "description": "EPFD Network Visualizer: a tool for viewing Equivalent Power Flux Density calculations across satellite networks.",
+        "language": "JavaScript",
         "stars": "",
-        "url": "https://github.com/your-username/lambert-julia"
+        "url": "https://github.com/psxd/epfdtool"
       },
       {
-        "name": "cislunar-manifolds",
-        "description": "Scripts to compute invariant manifolds and resonant families in the Earth–Moon system.",
-        "language": "MATLAB",
+        "name": "comments-hcitc",
+        "description": "Static publication of Engineering Space Policy Laboratory interfaces: Episodes of Concern records and orbital reconstruction visualizations.",
+        "language": "JavaScript",
         "stars": "",
-        "url": "https://github.com/your-username/cislunar-manifolds"
+        "url": "https://github.com/psxd/comments-hcitc"
       },
       {
-        "name": "porkchop",
-        "description": "Fast launch-window scans and porkchop plots for preliminary mission design.",
-        "language": "TypeScript",
+        "name": "goldendome",
+        "description": "Congressional news scraper and stance classifier: a pipeline that reads Google News RSS and classifies stance with a local Ollama model.",
+        "language": "Python",
         "stars": "",
-        "url": "https://github.com/your-username/porkchop"
+        "url": "https://github.com/psxd/goldendome"
+      },
+      {
+        "name": "airline-vis",
+        "description": "Airline Visualizer: an interactive view of airline schedule data.",
+        "language": "JavaScript",
+        "stars": "",
+        "url": "https://github.com/psxd/airline-vis"
+      },
+      {
+        "name": "astronaut-skills-certificate",
+        "description": "Bioastronautics Skills Certificate page.",
+        "language": "HTML",
+        "stars": "",
+        "url": "https://github.com/psxd/astronaut-skills-certificate"
+      },
+      {
+        "name": "temp-hcitc",
+        "description": "Temporary HCITC site.",
+        "language": "HTML",
+        "stars": "",
+        "url": "https://github.com/psxd/temp-hcitc"
+      },
+      {
+        "name": "libra",
+        "description": "Public repository on GitHub.",
+        "language": "",
+        "stars": "",
+        "url": "https://github.com/psxd/libra"
       }
     ]
   }
