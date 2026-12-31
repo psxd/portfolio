@@ -1,10 +1,10 @@
 /*
- * Floating debris field: ink fragments drift on slow Kepler orbits across the whole
- * viewport, on every page. The canvas is fixed behind the page content. No planets,
- * no satellites, no orbit rings.
+ * Floating background field: ink debris dots and gray hand-drawn space objects
+ * (satellites, planets, comets, rockets, moons, stars) drift on slow Kepler orbits
+ * across the whole viewport, on every page. The canvas is fixed behind the page content.
  */
 
-interface DebrisDot {
+interface OrbitBody {
   a: number;
   e: number;
   inc: number;
@@ -15,6 +15,9 @@ interface DebrisDot {
   b: number;
   m0: number;
   n: number;
+}
+
+interface DebrisDot extends OrbitBody {
   size: number;
   alpha: number;
   twinkle: number;
@@ -26,9 +29,21 @@ interface DebrisDot {
   vy: number;
 }
 
+interface DriftDrawing extends OrbitBody {
+  kind: number;
+  size: number;
+  alpha: number;
+  spin: number;
+  spinSpeed: number;
+  twinkle: number;
+  seed: number;
+}
+
 const TAU = Math.PI * 2;
 const INK = '10, 10, 10';
 const ACCENT = '213, 85, 46';
+// Muted gray keeps the drawn objects in the background, behind the ink page content.
+const GRAY = '118, 118, 126';
 
 function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
@@ -52,8 +67,8 @@ function solveKepler(meanAnomaly: number, e: number): number {
   return E;
 }
 
-/** Position (px) of a debris dot on its tilted, rotated ellipse at a mean anomaly. */
-function orbitPoint(body: DebrisDot, meanAnomaly: number, cx: number, cy: number): { x: number; y: number } {
+/** Position (px) of a body on its tilted, rotated ellipse at a mean anomaly. */
+function orbitPoint(body: OrbitBody, meanAnomaly: number, cx: number, cy: number): { x: number; y: number } {
   const E = solveKepler(meanAnomaly, body.e);
   const xOrb = body.a * (Math.cos(E) - body.e);
   const yOrb = body.b * Math.sin(E);
@@ -63,6 +78,171 @@ function orbitPoint(body: DebrisDot, meanAnomaly: number, cx: number, cy: number
     x: cx + xp * body.cosR - yp * body.sinR,
     y: cy + xp * body.sinR + yp * body.cosR,
   };
+}
+
+/* ---------- Hand-drawn space drawings (gray line art) ---------- */
+
+// Drawing kinds, in pick order: satellite, comet, ringed planet, rocket, moon, star.
+const KIND_EXTENT = [13, 9, 11, 10, 6.5, 6.5];
+const KIND_SCALE = [1, 0.85, 0.95, 0.8, 0.75, 0.6];
+
+function fract(x: number): number {
+  return x - Math.floor(x);
+}
+
+/** Stable pseudo-random value in [0, 1) for a seed and index, so the line wobble never flickers. */
+function wob(seed: number, i: number): number {
+  return fract(Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453);
+}
+
+/** A hand-drawn line: a straight segment with a small, fixed bow. */
+function sketchLine(
+  ctx: CanvasRenderingContext2D,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  seed: number,
+  i: number,
+): void {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy) || 1;
+  const off = (wob(seed, i) - 0.5) * Math.min(2.2, len * 0.2);
+  ctx.moveTo(x1, y1);
+  ctx.quadraticCurveTo((x1 + x2) / 2 - (dy / len) * off, (y1 + y2) / 2 + (dx / len) * off, x2, y2);
+}
+
+function sketchRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  seed: number,
+  i: number,
+): void {
+  ctx.beginPath();
+  sketchLine(ctx, x, y, x + w, y, seed, i);
+  sketchLine(ctx, x + w, y, x + w, y + h, seed, i + 1);
+  sketchLine(ctx, x + w, y + h, x, y + h, seed, i + 2);
+  sketchLine(ctx, x, y + h, x, y, seed, i + 3);
+  ctx.stroke();
+}
+
+function drawSatellite(ctx: CanvasRenderingContext2D, seed: number): void {
+  // Core body and camera line.
+  sketchRect(ctx, -4, -3, 8, 6, seed, 0);
+  ctx.beginPath();
+  sketchLine(ctx, -2.6, 1.2, 2.6, 1.2, seed, 6);
+  ctx.stroke();
+  // Solar panels on both sides, with a divider line each.
+  sketchRect(ctx, -13, -2.8, 8, 5.6, seed, 10);
+  sketchRect(ctx, 5, -2.8, 8, 5.6, seed, 20);
+  ctx.beginPath();
+  sketchLine(ctx, -9, -2.8, -9, 2.8, seed, 30);
+  sketchLine(ctx, 9, -2.8, 9, 2.8, seed, 31);
+  ctx.stroke();
+  // Dish and antenna on top.
+  ctx.beginPath();
+  ctx.arc(0, -5.4, 2.6, Math.PI, TAU);
+  ctx.stroke();
+  ctx.beginPath();
+  sketchLine(ctx, 0, -5.4, 0, -3, seed, 40);
+  sketchLine(ctx, 0, -8, 0, -9.8, seed, 41);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, -10.4, 0.7, 0, TAU);
+  ctx.stroke();
+}
+
+function drawPlanet(ctx: CanvasRenderingContext2D, seed: number): void {
+  const tilt = -0.38;
+  // Back half of the ring.
+  ctx.save();
+  ctx.rotate(tilt);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 10.5, 2.8, 0, Math.PI, TAU);
+  ctx.stroke();
+  ctx.restore();
+  // Planet circle and surface stripe.
+  ctx.beginPath();
+  ctx.arc(0, 0, 5.5, 0, TAU);
+  ctx.stroke();
+  ctx.beginPath();
+  sketchLine(ctx, -4.4, -1.6, 4.4, -1.6, seed, 20);
+  ctx.stroke();
+  // Front half of the ring.
+  ctx.save();
+  ctx.rotate(tilt);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 10.5, 2.8, 0, 0, Math.PI);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawComet(ctx: CanvasRenderingContext2D, seed: number): void {
+  // Three tail streaks trailing from the head.
+  ctx.beginPath();
+  sketchLine(ctx, -9, -1.8, 3.2, -0.4, seed, 0);
+  sketchLine(ctx, -7, 0, 2.8, 0, seed, 1);
+  sketchLine(ctx, -9, 1.8, 3.2, 0.4, seed, 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(4.6, 0, 2.4, 0, TAU);
+  ctx.stroke();
+}
+
+function drawRocket(ctx: CanvasRenderingContext2D, seed: number): void {
+  ctx.beginPath();
+  ctx.moveTo(0, -9.5);
+  ctx.quadraticCurveTo(-4.2, -2, -3.4, 5);
+  ctx.lineTo(3.4, 5);
+  ctx.quadraticCurveTo(4.2, -2, 0, -9.5);
+  ctx.stroke();
+  // Fins.
+  ctx.beginPath();
+  sketchLine(ctx, -3.4, 1.5, -6.2, 6, seed, 4);
+  sketchLine(ctx, -6.2, 6, -3.4, 5, seed, 5);
+  sketchLine(ctx, 3.4, 1.5, 6.2, 6, seed, 6);
+  sketchLine(ctx, 6.2, 6, 3.4, 5, seed, 7);
+  ctx.stroke();
+  // Porthole and flame lines.
+  ctx.beginPath();
+  ctx.arc(0, -2, 1.7, 0, TAU);
+  ctx.stroke();
+  ctx.beginPath();
+  sketchLine(ctx, 0, 6.2, 0, 9, seed, 8);
+  sketchLine(ctx, -1.5, 6, -2.2, 8.4, seed, 9);
+  sketchLine(ctx, 1.5, 6, 2.2, 8.4, seed, 10);
+  ctx.stroke();
+}
+
+function drawMoon(ctx: CanvasRenderingContext2D): void {
+  ctx.beginPath();
+  ctx.arc(0, 0, 6, 0.75, TAU - 0.75, false);
+  ctx.arc(2.6, 0, 5.2, TAU - 0.95, 0.95, true);
+  ctx.closePath();
+  ctx.stroke();
+}
+
+function drawStar(ctx: CanvasRenderingContext2D): void {
+  ctx.beginPath();
+  ctx.moveTo(0, -7);
+  ctx.quadraticCurveTo(1, -1, 6, 0);
+  ctx.quadraticCurveTo(1, 1, 0, 7);
+  ctx.quadraticCurveTo(-1, 1, -6, 0);
+  ctx.quadraticCurveTo(-1, -1, 0, -7);
+  ctx.stroke();
+}
+
+function drawKind(ctx: CanvasRenderingContext2D, kind: number, seed: number): void {
+  if (kind === 0) drawSatellite(ctx, seed);
+  else if (kind === 1) drawComet(ctx, seed);
+  else if (kind === 2) drawPlanet(ctx, seed);
+  else if (kind === 3) drawRocket(ctx, seed);
+  else if (kind === 4) drawMoon(ctx);
+  else drawStar(ctx);
 }
 
 function initField(canvas: HTMLCanvasElement): void {
@@ -78,6 +258,7 @@ function initField(canvas: HTMLCanvasElement): void {
   let cx = 0;
   let cy = 0;
   let bodies: DebrisDot[] = [];
+  let drawings: DriftDrawing[] = [];
   let raf = 0;
   let last = 0;
   let time = 0;
@@ -137,6 +318,39 @@ function initField(canvas: HTMLCanvasElement): void {
         vy: 0,
       });
     }
+
+    // Hand-drawn space objects: fewer than the dots, on slower orbits.
+    const drawCount = Math.round(Math.min(12, Math.max(6, (width * height) / 110000)));
+    drawings = [];
+    for (let i = 0; i < drawCount; i += 1) {
+      const a = maxR * (0.15 + Math.pow(rand(), 0.6) * 0.78);
+      const e = rand() * rand() * 0.25;
+      const inc = 0.3 + rand() * 0.7;
+      const rot = rand() * Math.PI;
+      const argP = rand() * TAU;
+      const n = 0.035 * Math.pow(refA / a, 1.5) * (rand() < 0.2 ? -1 : 1);
+      const pick = rand();
+      const kind = pick < 0.32 ? 0 : pick < 0.5 ? 1 : pick < 0.66 ? 2 : pick < 0.8 ? 3 : pick < 0.9 ? 4 : 5;
+      drawings.push({
+        a,
+        e,
+        inc,
+        cosR: Math.cos(rot),
+        sinR: Math.sin(rot),
+        cosP: Math.cos(argP),
+        sinP: Math.sin(argP),
+        b: a * Math.sqrt(1 - e * e),
+        m0: rand() * TAU,
+        n,
+        kind,
+        size: (12 + rand() * 12) * KIND_SCALE[kind],
+        alpha: 0.3 + rand() * 0.28,
+        spin: rand() * TAU,
+        spinSpeed: (rand() - 0.5) * 0.14,
+        twinkle: rand() * TAU,
+        seed: 1 + Math.floor(rand() * 1_000_000),
+      });
+    }
   };
 
   const draw = (now: number) => {
@@ -160,6 +374,24 @@ function initField(canvas: HTMLCanvasElement): void {
     const spring = 5.5;
     const damp = Math.exp(-2.4 * dt);
     const radius = 135;
+
+    // Draw the gray line art first, so the ink dots sit on top of it.
+    drawings.forEach((d) => {
+      const p = orbitPoint(d, d.m0 + d.n * time, cx + px, cy + py);
+      if (p.x < -60 || p.y < -60 || p.x > width + 60 || p.y > height + 60) return;
+      const twinkle = still ? 1 : 0.88 + 0.12 * Math.sin(now / 2400 + d.twinkle);
+      const k = d.size / KIND_EXTENT[d.kind];
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(d.spin + (still ? 0 : d.spinSpeed * time));
+      ctx.scale(k, k);
+      ctx.lineWidth = 1.5 / k;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = `rgba(${GRAY}, ${(d.alpha * twinkle).toFixed(3)})`;
+      drawKind(ctx, d.kind, d.seed);
+      ctx.restore();
+    });
 
     bodies.forEach((d) => {
       const p = orbitPoint(d, d.m0 + d.n * time, cx + px, cy + py);
