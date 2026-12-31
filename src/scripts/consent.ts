@@ -33,9 +33,10 @@ declare global {
   }
 }
 
-function gtag(...args: unknown[]): void {
+function gtag(..._args: unknown[]): void {
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(args);
+  /* gtag.js only reads the Arguments object, not a plain array. Keep `arguments` here. */
+  window.dataLayer.push(arguments as unknown);
 }
 
 function loadAnalytics(granted: boolean): void {
