@@ -83,7 +83,7 @@ export const DEFAULT_COPY: SiteCopy = {
   },
   footer: {
     brandSub: 'Astrodynamics',
-    note: 'Made with Artificial Intelligence and Rocket fuel.',
+    note: '',
   },
   paper: {
     back: 'All papers',
