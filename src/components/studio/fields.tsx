@@ -107,20 +107,37 @@ export function Select(props: {
   options: Array<string | { value: string; label: string }>;
   hint?: string;
   wide?: boolean;
+  /** When true, the field accepts typed text and shows the options as suggestions. */
+  suggestions?: boolean;
 }) {
+  const listId = `suggest-${props.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  const items = props.options.map((option) => (typeof option === 'string' ? { value: option, label: option } : option));
   return (
     <label class={`field${props.wide ? ' field--wide' : ''}`}>
       <span class="field-label">{props.label}</span>
-      <select
-        class="input input--select"
-        value={props.value}
-        onChange={(event) => props.onChange((event.currentTarget as HTMLSelectElement).value)}
-      >
-        {props.options.map((option) => {
-          const item = typeof option === 'string' ? { value: option, label: option } : option;
-          return <option value={item.value}>{item.label}</option>;
-        })}
-      </select>
+      {props.suggestions ? (
+        <>
+          {h('input', {
+            class: 'input',
+            type: 'text',
+            value: props.value,
+            list: listId,
+            autocomplete: 'off',
+            onInput: (event: Event) => props.onChange((event.currentTarget as HTMLInputElement).value),
+          })}
+          <datalist id={listId}>
+            {items.map((item) => <option value={item.value}>{item.label}</option>)}
+          </datalist>
+        </>
+      ) : (
+        <select
+          class="input input--select"
+          value={props.value}
+          onChange={(event) => props.onChange((event.currentTarget as HTMLSelectElement).value)}
+        >
+          {items.map((item) => <option value={item.value}>{item.label}</option>)}
+        </select>
+      )}
       {props.hint && <span class="field-hint">{props.hint}</span>}
     </label>
   );

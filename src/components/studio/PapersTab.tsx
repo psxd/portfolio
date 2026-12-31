@@ -223,7 +223,8 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
                     value={selected.status}
                     onChange={(v) => updatePaper(selected, { status: v })}
                     options={STATUS_OPTIONS}
-                    hint="Used for the coloured pill and the filter buttons on the home page."
+                    suggestions
+                    hint="Pick a common status or type your own. Used for the coloured pill and the filter buttons on the home page."
                   />
                   <PaperIdField
                     key={`${selected.id}-${papers.indexOf(selected)}`}
