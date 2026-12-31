@@ -1,4 +1,9 @@
-/* Cookie consent for Google Analytics. Analytics loads only after the visitor accepts. */
+/*
+ * Cookie consent for Google Analytics.
+ * The Google tag loads in consent mode with analytics storage denied by default,
+ * so Google can detect the tag while no analytics cookie is set.
+ * Analytics storage is granted only after the visitor clicks Accept.
+ */
 
 const STORAGE_KEY = 'orbit-consent-v1';
 
@@ -24,7 +29,7 @@ function saveChoice(value: Choice): void {
 const banner = document.querySelector<HTMLElement>('[data-consent]');
 const gaId = (banner?.dataset.gaId || '').trim();
 const validGaId = /^G-[A-Z0-9]{4,}$/i.test(gaId);
-let gaLoaded = false;
+let tagLoaded = false;
 
 declare global {
   interface Window {
@@ -39,24 +44,47 @@ function gtag(..._args: unknown[]): void {
   window.dataLayer.push(arguments as unknown);
 }
 
+function clearAnalyticsCookies(): void {
+  const host = window.location.hostname;
+  document.cookie.split(';').forEach((entry) => {
+    const name = entry.split('=')[0].trim();
+    if (name !== '_ga' && !name.startsWith('_ga_')) return;
+    const expired = `${name}=; Max-Age=0; path=/`;
+    document.cookie = expired;
+    document.cookie = `${expired}; domain=${host}`;
+    document.cookie = `${expired}; domain=.${host}`;
+  });
+}
+
 function loadAnalytics(granted: boolean): void {
   if (!validGaId) return;
   window.gtag = window.gtag || gtag;
-  window.gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: granted ? 'granted' : 'denied',
-  });
-  if (!gaLoaded) {
-    gaLoaded = true;
+
+  if (!tagLoaded) {
+    tagLoaded = true;
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: granted ? 'granted' : 'denied',
+    });
     const script = document.createElement('script');
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
     document.head.appendChild(script);
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { anonymize_ip: true });
+    return;
   }
-  window.gtag('js', new Date());
-  window.gtag('config', gaId, { anonymize_ip: true });
+
+  if (granted) {
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    // The first page view was sent without consent. Send it now with consent.
+    window.gtag('event', 'page_view');
+  } else {
+    window.gtag('consent', 'update', { analytics_storage: 'denied' });
+    clearAnalyticsCookies();
+  }
 }
 
 function showBanner(show: boolean): void {
@@ -80,11 +108,11 @@ if (banner) {
   });
 
   const stored = readChoice();
-  if (stored === 'granted') {
-    loadAnalytics(true);
-  } else if (stored === '') {
+  loadAnalytics(stored === 'granted');
+  if (stored === '') {
     showBanner(true);
   }
 }
 
 export {};
+

@@ -66,11 +66,13 @@ const updated = 'December 31, 2026';
               date and time of your visit. This information is used to deliver the site and keep it secure.
             </li>
             <li>
-              <strong>Google Analytics.</strong> If you click <strong>Accept analytics</strong>, this site uses Google
-              Analytics 4 to understand how visitors use the site. Google Analytics collects information such as the
-              pages you view, the time you spend on them, the site you came from, your approximate location (city or
-              region level), your device and browser type, and a randomized identifier stored in a cookie. Google
-              Analytics does not store your full IP address.
+              <strong>Google Analytics.</strong> This site uses Google Analytics 4 to understand how visitors use
+              the site. The Google tag loads when a page opens, but analytics storage is denied by default. Until
+              you click <strong>Accept analytics</strong>, the tag sets no analytics cookie and sends only
+              cookieless pings that are not used to identify you. After you click <strong>Accept analytics</strong>,
+              Google Analytics collects information such as the pages you view, the time you spend on them, the
+              site you came from, your approximate location (city or region level), your device and browser type,
+              and a randomized identifier stored in a cookie. Google Analytics does not store your full IP address.
             </li>
             <li>
               <strong>Browser storage.</strong> The site stores a few small values in your browser’s local storage.
@@ -134,9 +136,10 @@ const updated = 'December 31, 2026';
         <section>
           <h2>6. Cookies and your choices</h2>
           <p>
-            Analytics cookies are loaded only after you click <strong>Accept analytics</strong>. If you click
-            <strong>Decline</strong>, or if you do not make a choice, no Google Analytics script runs and no analytics
-            cookie is set.
+            The Google tag loads with analytics storage denied. Until you click <strong>Accept analytics</strong>, no
+            Google Analytics cookie is set and only cookieless pings are sent. If you click <strong>Decline</strong>,
+            analytics storage stays denied, no analytics cookie is set, and any analytics cookie already set by this
+            site is removed.
           </p>
 
           <div class="privacy-table-wrap">
