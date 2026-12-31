@@ -951,6 +951,30 @@ pre {
   box-shadow: none;
 }
 
+/* LinkedIn icon: black, on the right of the name row. */
+.header-linkedin {
+  position: absolute;
+  top: 14px;
+  right: var(--page-pad);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: clamp(1.7rem, 3.4vw, 2.9rem);
+  color: var(--ink);
+  transition: transform 0.25s var(--ease-out), opacity 0.25s ease;
+}
+
+.header-linkedin svg {
+  width: 22px;
+  height: 22px;
+}
+
+.header-linkedin:hover {
+  transform: translateY(-1px);
+  opacity: 0.72;
+}
+
 /* Name: big, centered, fills the header row. */
 .brand {
   display: flex;
