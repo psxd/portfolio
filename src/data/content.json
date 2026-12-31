@@ -26,9 +26,9 @@
     },
     "research": {
       "topline": "Projects",
-      "title": "Projects in orbit.",
-      "lead": "Work I have built: tools, solvers, and studies. Each project pairs a real mission problem with code and papers you can read.",
-      "outroKicker": "Next orbit",
+      "title": "Projects.",
+      "lead": "Work I have built",
+      "outroKicker": "Next Project",
       "outroTitle": "Curious how these projects turn into papers?",
       "outroCta": "Browse the papers",
       "railHint": "Drag or scroll to pan"
