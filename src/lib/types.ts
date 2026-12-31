@@ -27,6 +27,7 @@ export interface Paper {
   title: string;
   authors: string;
   venue: string;
+  doiUrl: string;
   year: string;
   status: string;
   tags: string[];

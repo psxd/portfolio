@@ -119,6 +119,14 @@
   color: var(--ink-2);
 }
 
+.paper-hero-doi {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
 .paper-hero-tags {
   margin-top: 20px;
   display: flex;

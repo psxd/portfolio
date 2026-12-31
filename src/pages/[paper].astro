@@ -12,6 +12,7 @@ import {
   pastelAt,
   statusTone,
   formatPaperNumber,
+  doiLink,
   GLYPHS,
   richText,
   plainText,
@@ -32,6 +33,8 @@ const glyph = GLYPHS[index % GLYPHS.length];
 const prev = index > 0 ? content.papers[index - 1] : null;
 const next = index < content.papers.length - 1 ? content.papers[index + 1] : null;
 const pdfHref = paper.pdfUrl ? resolveHref(paper.pdfUrl) : '';
+const paperDoiHref = paper.doiUrl ? doiLink(paper.doiUrl) : '';
+const paperDoiLabel = paper.doiUrl.replace(/^doi:\s*/i, '').replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
 
 const pageTitle = `${paper.title} — ${profile.name || 'Portfolio'}`;
 const pageDescription = paper.content
@@ -80,6 +83,13 @@ const arrowIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path
 
             {paper.authors && <p class="paper-hero-authors">{paper.authors}</p>}
             {paper.venue && <p class="paper-hero-venue">{paper.venue}</p>}
+            {paperDoiHref && (
+              <p class="paper-hero-doi">
+                <a class="inline-link" href={paperDoiHref} target="_blank" rel="noopener noreferrer">
+                  DOI: {paperDoiLabel} <span aria-hidden="true">↗</span>
+                </a>
+              </p>
+            )}
 
             {paper.tags.length > 0 && (
               <ul class="paper-hero-tags" aria-label="Topics">

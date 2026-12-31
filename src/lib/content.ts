@@ -253,6 +253,7 @@ export function normalizeContent(raw: unknown): Content {
       title: text(item.title).trim(),
       authors: text(item.authors).trim(),
       venue: text(item.venue).trim(),
+      doiUrl: text(item.doiUrl).trim(),
       year: text(item.year).trim(),
       status: text(item.status).trim() || 'Published',
       tags: cleanList(item.tags, 10),
@@ -418,6 +419,9 @@ export function validateContent(content: Content): string[] {
     if (hasUnsafeLink(paper.content)) {
       errors.push(`${label} has a link with an unsafe URL.`);
     }
+    if (paper.doiUrl && !doiLink(paper.doiUrl)) {
+      errors.push(`${label} has an unsafe DOI link.`);
+    }
     if (!Number.isInteger(paper.id) || paper.id < 1 || seen.has(paper.id)) {
       errors.push(`${label} has an invalid URL number. Save or reload to repair it.`);
     }
@@ -474,6 +478,15 @@ export function resolveHref(url: string): string {
   if (/^(https?:|mailto:|tel:)/i.test(value) || value.startsWith('#')) return value;
   if (value.startsWith('/')) return `${BASE}${value}`;
   return `${BASE}/${value.replace(/^\.\//, '')}`;
+}
+
+/** Turn a DOI value or URL into a safe https link. Returns "" when it is not safe. */
+export function doiLink(value: string): string {
+  const raw = value.trim();
+  if (!raw) return '';
+  const bare = raw.replace(/^doi:\s*/i, '');
+  if (/^10\.\d{4,9}\/\S+$/.test(bare)) return `https://doi.org/${bare}`;
+  return safeUrl(raw);
 }
 
 export function isExternalUrl(url: string): boolean {

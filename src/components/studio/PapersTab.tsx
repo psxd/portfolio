@@ -110,6 +110,7 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
       title: '',
       authors: draft.profile.name,
       venue: '',
+      doiUrl: '',
       year: String(new Date().getFullYear()),
       status: 'Published',
       tags: [],
@@ -217,6 +218,14 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
                     hint="Write authors in citation order, separated by commas."
                   />
                   <Input label="Venue / journal" value={selected.venue} onInput={(v) => updatePaper(selected, { venue: v })} placeholder="Journal of Guidance, Control, and Dynamics" />
+                  <Input
+                    label="DOI link"
+                    value={selected.doiUrl}
+                    onInput={(v) => updatePaper(selected, { doiUrl: v })}
+                    placeholder="https://doi.org/10.2514/1.G000000"
+                    wide
+                    hint="Optional. Paste a DOI link or a DOI such as 10.2514/1.G000000. It appears under the journal name on the paper page."
+                  />
                   <Input label="Year" value={selected.year} onInput={(v) => updatePaper(selected, { year: v })} placeholder="2026" />
                   <Select
                     label="Status"
