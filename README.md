@@ -5,7 +5,7 @@ A fast, animated portfolio for an aerospace engineering student or researcher. I
 ## What is inside
 
 - **Home page** — full-width hero with a floating debris dot field, about, papers, pinned horizontal research cards, scroll-drawn journey timeline, toolkit bento, GitHub section, and a contact panel.
-- **Paper pages** — one clean page for every paper at `/paper1`, `/paper2`, and so on, with abstract, key findings, links, and ready-to-copy citations.
+- **Paper pages** — one clean page for every paper at `/paper1`, `/paper2`, and so on. Click a paper to see its PDF, or its text when no PDF is uploaded.
 - **Content studio** — a manual editor at `/studio`. It saves a draft in your browser and publishes by writing `src/data/content.json` into your local repository folder.
 - **Placeholders** — sample text, sample papers, and sample repositories are included. Replace them with your own content.
 
@@ -71,7 +71,7 @@ The save endpoint is `integrations/local-publish.mjs`, a dev-only Vite middlewar
 
 1. In the studio, open **Papers** and pick a paper.
 2. In the **Paper PDF** card, choose a PDF file (up to 25 MB). The local dev server saves it in `public/pdfs/` and gives it its own link, for example `/pdfs/paper-1-ab12cd34.pdf`. Opening that link shows the PDF directly. Upload again to replace it.
-3. The paper page (for example `/paper1`) now shows the PDF itself in a full-page viewer, with a small top bar: **All papers**, the paper title, and a **Read the PDF** button. Papers without a PDF keep the normal text page.
+3. The paper page (for example `/paper1`) now shows only the PDF itself in a full-page viewer, with a small top bar: **All papers**, the paper title, and a **Read the PDF** button. Papers without a PDF show only the text from the **Paper content** box.
 4. Publish to copy the PDF into the repository folder. The PDF is then hosted at `public/pdfs/…` (for example `/pdfs/paper-1-ab12cd34.pdf`), so it works on GitHub Pages too.
 
 PDF upload works only with `npm run dev`, like publishing.

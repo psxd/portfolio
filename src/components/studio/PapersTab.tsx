@@ -1,9 +1,9 @@
 import { h } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import type { Paper, PaperLink } from '../../lib/types';
+import type { Paper } from '../../lib/types';
 import { href, resolveHref } from '../../lib/content';
 import { uploadPaperPdf } from '../../lib/publish';
-import { Area, Card, Check, Input, ItemToolbar, Lines, MiniAdd, PanelHead, Select, moveItem, type TabProps } from './fields';
+import { Area, Card, Check, Input, ItemToolbar, MiniAdd, PanelHead, Select, moveItem, type TabProps } from './fields';
 
 const STATUS_OPTIONS = ['Published', 'Conference', 'Under review', 'Preprint', 'Submitted'];
 const pad2 = (value: number): string => String(value).padStart(2, '0');
@@ -114,8 +114,6 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
       status: 'Published',
       tags: [],
       abstract: '',
-      keyFindings: [],
-      links: [],
       pdfUrl: '',
       featured: false,
     };
@@ -146,12 +144,6 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
     }
   };
 
-  const updateLink = (paper: Paper, index: number, patch: Partial<PaperLink>) => {
-    updatePaper(paper, {
-      links: paper.links.map((link, i) => (i === index ? { ...link, ...patch } : link)),
-    });
-  };
-
   const previewHref = selected && Number.isInteger(selected.id) && selected.id > 0 ? href(`paper${selected.id}`) : '';
 
   return (
@@ -159,7 +151,7 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
       <PanelHead
         kicker="02 · Papers"
         title={<>One page for <em>every paper.</em></>}
-        text="Each paper gets a clean address such as /paper1 with its abstract, key findings, links, and a ready-to-copy citation. The URL number stays the same when you reorder papers, so old links keep working."
+        text="Each paper gets a clean address such as /paper1. Upload a PDF or write the paper text. When a visitor clicks the paper, they see only the PDF or that text. The URL number stays the same when you reorder papers, so old links keep working."
       />
 
       <div class="papers-workspace">
@@ -260,7 +252,7 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
 
               <Card
                 title="Paper PDF"
-                subtitle="Upload the PDF for this paper. It is saved in public/pdfs and hosted at /pdfs/paper-1-ab12cd34.pdf. The paper page (for example /paper1) then shows this PDF itself. Upload again to replace it."
+                subtitle="Upload the PDF for this paper. It is saved in public/pdfs and hosted at /pdfs/paper-1-ab12cd34.pdf. The paper page (for example /paper1) then shows only this PDF. Upload again to replace it."
               >
                 {selected.pdfUrl ? (
                   <div class="pdf-current">
@@ -301,52 +293,11 @@ export default function PapersTab({ draft, setDraft }: TabProps) {
                 </label>
               </Card>
 
-              <Card title="Abstract" subtitle="Shown on the paper page, in the cursor preview card, and in link previews.">
-                <Area label="Abstract" value={selected.abstract} onInput={(v) => updatePaper(selected, { abstract: v })} rows={7} placeholder="A clear paragraph: the problem, the method, and the main result." />
-              </Card>
-
-              <Card title="Key findings" subtitle="Short result statements. They appear as a numbered list on the paper page.">
-                <Lines
-                  label="Findings"
-                  value={selected.keyFindings}
-                  onChange={(next) => updatePaper(selected, { keyFindings: next })}
-                  rows={5}
-                  placeholder={'First key result.\nSecond key result.\nThird key result.'}
-                  hint="One finding per line. Leave empty to hide this section."
-                />
-              </Card>
-
               <Card
-                title="Links"
-                subtitle="DOI, PDF, code, data, talk slides, or anything else. Shown as cards on the paper page."
-                tools={
-                  <MiniAdd
-                    label="Add link"
-                    onClick={() => updatePaper(selected, { links: [...selected.links, { label: '', url: '' }] })}
-                  />
-                }
+                title="Paper content"
+                subtitle="The text shown on the paper page when no PDF is uploaded. It also appears in the cursor preview card and in link previews."
               >
-                {selected.links.length === 0 ? (
-                  <p class="empty-note">No links yet. Add a DOI, a PDF, or a code repository.</p>
-                ) : (
-                  <div class="repeat-list">
-                    {selected.links.map((link, linkIndex) => (
-                      <div class="link-row" key={linkIndex}>
-                        <Input label="Label" value={link.label} placeholder="DOI, PDF, Code" onInput={(v) => updateLink(selected, linkIndex, { label: v })} />
-                        <Input label="URL" value={link.url} placeholder="https://…" mono onInput={(v) => updateLink(selected, linkIndex, { url: v })} />
-                        <button
-                          type="button"
-                          class="icon-btn icon-btn--danger link-remove"
-                          aria-label={`Remove link ${linkIndex + 1}`}
-                          title="Remove link"
-                          onClick={() => updatePaper(selected, { links: selected.links.filter((_, i) => i !== linkIndex) })}
-                        >
-                          ✕
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                <Area label="Text" value={selected.abstract} onInput={(v) => updatePaper(selected, { abstract: v })} rows={7} placeholder="Write the paper text here. Add links with [text](https://example.com)." />
               </Card>
             </>
           ) : (

@@ -21,7 +21,7 @@
     "papers": {
       "topline": "Papers",
       "title": "Selected papers.",
-      "lead": "Journal articles, conference papers, and preprints. Every paper has its own page with the abstract, key findings, and a ready-to-copy citation.",
+      "lead": "Journal articles, conference papers, and preprints. Click a paper to open its PDF or read its text.",
       "empty": "No papers in this group yet."
     },
     "research": {
@@ -76,19 +76,8 @@
     "paper": {
       "back": "All papers",
       "readPdf": "Read the PDF",
-      "tocLabel": "On this page",
       "abstractKicker": "01 — Overview",
       "abstractHeading": "Abstract",
-      "findingsKicker": "02 — Results",
-      "findingsHeading": "Key findings",
-      "linksKicker": "03 — Explore",
-      "linksHeading": "Read & links",
-      "pdfCardTitle": "PDF",
-      "localFile": "Local file",
-      "citeKicker": "04 — Reuse",
-      "citeHeading": "Cite this paper",
-      "plainText": "Plain text",
-      "bibtex": "BibTeX",
       "prevLabel": "← Previous paper",
       "nextLabel": "Next paper →"
     }
@@ -218,21 +207,6 @@
         "Optimal control"
       ],
       "abstract": "Fuel-optimal low-thrust transfers from a geostationary transfer orbit to a southern L2 near-rectilinear halo orbit are highly sensitive to the unstable manifold structure of the Earth–Moon system. This work combines an indirect single-shooting formulation with a homotopy on thrust acceleration to construct feasible spirals in under six hours of compute time. The resulting transfers reduce propellant use by 18.4% over a two-impulse benchmark while meeting eclipse and power constraints.",
-      "keyFindings": [
-        "A homotopy on thrust magnitude converges where direct shooting stalls.",
-        "The L2 stable manifold lowers insertion Δv by 18.4%.",
-        "Eclipse-aware thruster scheduling keeps power margins positive across the spiral."
-      ],
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.0000/example.jgcd.2026.1"
-        },
-        {
-          "label": "PDF",
-          "url": "https://example.com/papers/paper1.pdf"
-        }
-      ],
       "pdfUrl": "",
       "featured": true
     },
@@ -249,17 +223,6 @@
         "Orbit design"
       ],
       "abstract": "Displaced solar orbits can place a small heliophysics observatory far from the Sun–Earth line without a large propulsion budget. We survey artificial equilibrium points created by a low-performance solar sail and identify a family that remains shadow-free for most of the year. A continuation study quantifies sail-area and launch-energy trade-offs, showing that a 45-square-metre sail can hold an off-axis vantage point for a three-year mission.",
-      "keyFindings": [
-        "A shadow-free family of displaced solar orbits exists for modest sail sizes.",
-        "A 45-square-metre sail holds the vantage point for a three-year mission.",
-        "Continuation maps the trade between sail area and launch energy."
-      ],
-      "links": [
-        {
-          "label": "Preprint",
-          "url": "https://example.com/papers/paper5.pdf"
-        }
-      ],
       "pdfUrl": "",
       "featured": false
     }

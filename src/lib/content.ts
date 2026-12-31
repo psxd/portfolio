@@ -33,7 +33,7 @@ export const DEFAULT_COPY: SiteCopy = {
   papers: {
     topline: 'Papers',
     title: 'Selected papers.',
-    lead: 'Journal articles, conference papers, and preprints. Every paper has its own page with the abstract, key findings, and a ready-to-copy citation.',
+    lead: 'Journal articles, conference papers, and preprints. Click a paper to open its PDF or read its text.',
     empty: 'No papers in this group yet.',
   },
   research: {
@@ -88,19 +88,8 @@ export const DEFAULT_COPY: SiteCopy = {
   paper: {
     back: 'All papers',
     readPdf: 'Read the PDF',
-    tocLabel: 'On this page',
-    abstractKicker: '01 — Overview',
+    abstractKicker: 'Paper content',
     abstractHeading: 'Abstract',
-    findingsKicker: '02 — Results',
-    findingsHeading: 'Key findings',
-    linksKicker: '03 — Explore',
-    linksHeading: 'Read & links',
-    pdfCardTitle: 'PDF',
-    localFile: 'Local file',
-    citeKicker: '04 — Reuse',
-    citeHeading: 'Cite this paper',
-    plainText: 'Plain text',
-    bibtex: 'BibTeX',
     prevLabel: '← Previous paper',
     nextLabel: 'Next paper →',
   },
@@ -259,13 +248,6 @@ export function normalizeContent(raw: unknown): Content {
       id = nextId;
     }
     usedIds.add(id);
-    const links = list(item.links)
-      .map((linkEntry) => {
-        const link = asObject(linkEntry);
-        return { label: text(link.label).trim(), url: text(link.url).trim() };
-      })
-      .filter((link) => link.url)
-      .slice(0, 10);
     papers.push({
       id,
       title: text(item.title).trim(),
@@ -275,8 +257,6 @@ export function normalizeContent(raw: unknown): Content {
       status: text(item.status).trim() || 'Published',
       tags: cleanList(item.tags, 10),
       abstract: text(item.abstract).trim(),
-      keyFindings: cleanList(item.keyFindings, 8),
-      links,
       pdfUrl: text(item.pdfUrl).trim(),
       featured: Boolean(item.featured),
     });
@@ -435,16 +415,13 @@ export function validateContent(content: Content): string[] {
     const label = `Paper ${paper.id || index + 1}`;
     if (!paper.title) errors.push(`${label} needs a title.`);
     if (!paper.year) errors.push(`${label} needs a year.`);
-    if (hasUnsafeLink(paper.abstract) || paper.keyFindings.some(hasUnsafeLink)) {
+    if (hasUnsafeLink(paper.abstract)) {
       errors.push(`${label} has a link with an unsafe URL.`);
     }
     if (!Number.isInteger(paper.id) || paper.id < 1 || seen.has(paper.id)) {
       errors.push(`${label} has an invalid URL number. Save or reload to repair it.`);
     }
     seen.add(paper.id);
-    paper.links.forEach((link) => {
-      if (link.url && !safeUrl(link.url)) errors.push(`${label} has an unsafe link URL.`);
-    });
   });
   content.research.forEach((item, index) => {
     if (!item.title) errors.push(`Research card ${index + 1} needs a title.`);
@@ -545,33 +522,6 @@ export function typeTone(type: string): Pastel {
 
 export function formatPaperNumber(id: number): string {
   return String(id).padStart(2, '0');
-}
-
-export function citationFor(paper: Paper): string {
-  const parts = [`${paper.authors || 'Author'} (${paper.year || 'n.d.'}).`, `${paper.title}.`];
-  if (paper.venue) parts.push(`${paper.venue}.`);
-  return parts.join(' ');
-}
-
-export function bibtexFor(paper: Paper): string {
-  const firstAuthor = (paper.authors.split(',')[0] || paper.authors || 'author').trim();
-  const keyName = firstAuthor.toLowerCase().replace(/[^a-z0-9]/g, '') || 'paper';
-  const key = `${keyName}${paper.year || ''}paper${paper.id}`;
-  const status = paper.status.toLowerCase();
-  const type = status.includes('conference') ? 'inproceedings' : status.includes('preprint') || status.includes('review') ? 'misc' : 'article';
-  const venueField = type === 'inproceedings' ? 'booktitle' : type === 'misc' ? 'howpublished' : 'journal';
-  const lines = [
-    `@${type}{${key},`,
-    `  author = {${paper.authors || 'Author'}},`,
-    `  title = {${paper.title}},`,
-  ];
-  if (paper.venue) lines.push(`  ${venueField} = {${paper.venue}},`);
-  lines.push(`  year = {${paper.year || 'n.d.'}},`);
-  const doiLink = paper.links.find((link) => link.label.toLowerCase().includes('doi'));
-  if (doiLink) lines.push(`  doi = {${doiLink.url.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '')}},`);
-  if (status.includes('review')) lines.push('  note = {Under review}');
-  lines.push('}');
-  return lines.join('\n');
 }
 
 export function countLabel(count: number, singular: string, plural = `${singular}s`): string {
