@@ -1,5 +1,5 @@
 /*
- * Floating debris field: small ink dots drift on slow Kepler orbits across the whole
+ * Floating debris field: ink fragments drift on slow Kepler orbits across the whole
  * viewport, on every page. The canvas is fixed behind the page content. No planets,
  * no satellites, no orbit rings.
  */
@@ -100,7 +100,8 @@ function initField(canvas: HTMLCanvasElement): void {
     cy = height / 2;
 
     const maxR = Math.hypot(width, height) * 0.52;
-    const count = Math.round(Math.min(340, Math.max(90, (width * height) / 4800)));
+    // Fewer, larger fragments read as debris. Many tiny dots look like screen dust.
+    const count = Math.round(Math.min(84, Math.max(24, (width * height) / 15000)));
     const rand = mulberry32(20261227);
     const refA = maxR * 0.5;
 
@@ -125,10 +126,11 @@ function initField(canvas: HTMLCanvasElement): void {
         b: a * Math.sqrt(1 - e * e),
         m0: rand() * TAU,
         n,
-        size: 0.6 + rand() * 1.1,
-        alpha: 0.16 + rand() * 0.42,
+        // Mostly medium fragments with a few small chips and a few large pieces.
+        size: 1.5 + Math.pow(rand(), 1.7) * 2.4,
+        alpha: 0.3 + rand() * 0.36,
         twinkle: rand() * TAU,
-        accent: rand() < 0.07,
+        accent: rand() < 0.09,
         ox: 0,
         oy: 0,
         vx: 0,
