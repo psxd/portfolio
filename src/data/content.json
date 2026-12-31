@@ -124,8 +124,6 @@
         "Which halo families stay cheap to reach and easy to keep?",
         "How do solar perturbations reshape cislunar resonances?"
       ],
-      "color": "lavender",
-      "glyph": "halo",
       "links": [
         {
           "label": "Code on GitHub",
@@ -135,7 +133,9 @@
           "label": "Read the paper",
           "url": "/paper1.html"
         }
-      ]
+      ],
+      "color": "lavender",
+      "glyph": "halo"
     },
     {
       "title": "Low-Thrust Trajectory Design",
@@ -145,8 +145,6 @@
         "How can homotopy make hard thrust arcs converge reliably?",
         "Where do eclipses and power limits bend the optimal path?"
       ],
-      "color": "peach",
-      "glyph": "spiral",
       "links": [
         {
           "label": "Code on GitHub",
@@ -156,7 +154,9 @@
           "label": "Read the paper",
           "url": "/paper1.html"
         }
-      ]
+      ],
+      "color": "peach",
+      "glyph": "spiral"
     },
     {
       "title": "Autonomous Orbit Determination",
@@ -166,14 +166,14 @@
         "How little tracking data does a robust estimate need?",
         "When can a learned model safely replace a physics model?"
       ],
-      "color": "mint",
-      "glyph": "grid",
       "links": [
         {
           "label": "Open-source tools",
           "url": "#github"
         }
-      ]
+      ],
+      "color": "mint",
+      "glyph": "grid"
     },
     {
       "title": "Space Sustainability & End-of-Life",
@@ -183,46 +183,26 @@
         "Which disposal orbits stay stable for a century or more?",
         "How do we plan safe exits with a degraded spacecraft?"
       ],
-      "color": "sky",
-      "glyph": "resonance",
       "links": [
         {
           "label": "Read the paper",
           "url": "/paper5.html"
         }
-      ]
+      ],
+      "color": "sky",
+      "glyph": "resonance"
     }
   ],
   "papers": [
     {
       "id": 1,
-      "title": "Low-Thrust Transfers to Near-Rectilinear Halo Orbits via Indirect Optimization",
-      "authors": "Your Name, Co-author A, and Co-author B",
-      "venue": "Journal of Guidance, Control, and Dynamics",
+      "title": "Digital Twin Synchronization Driven by Triboelectric Kinetic Energy Harvesting Tiles",
+      "authors": "Pradosh Sivaramkumar",
+      "venue": "NASA Moon Base RFI",
       "year": "2026",
-      "status": "Published",
-      "tags": [
-        "Low-thrust",
-        "Cislunar dynamics",
-        "Optimal control"
-      ],
-      "content": "Fuel-optimal low-thrust transfers from a geostationary transfer orbit to a southern L2 near-rectilinear halo orbit are highly sensitive to the unstable manifold structure of the Earth–Moon system. This work combines an indirect single-shooting formulation with a homotopy on thrust acceleration to construct feasible spirals in under six hours of compute time. The resulting transfers reduce propellant use by 18.4% over a two-impulse benchmark while meeting eclipse and power constraints.",
-      "pdfUrl": "",
-      "featured": true
-    },
-    {
-      "id": 5,
-      "title": "Riding the Solar Wind: Displaced Solar Orbits for Low-Cost Heliophysics",
-      "authors": "Your Name, Co-author C, and Co-author B",
-      "venue": "Advances in Space Research",
-      "year": "2026",
-      "status": "Under review",
-      "tags": [
-        "Heliophysics",
-        "Solar sail",
-        "Orbit design"
-      ],
-      "content": "Displaced solar orbits can place a small heliophysics observatory far from the Sun–Earth line without a large propulsion budget. We survey artificial equilibrium points created by a low-performance solar sail and identify a family that remains shadow-free for most of the year. A continuation study quantifies sail-area and launch-energy trade-offs, showing that a 45-square-metre sail can hold an off-axis vantage point for a three-year mission.",
+      "status": "NOI Submitted",
+      "tags": [],
+      "content": "This response best addresses the risk of inadequate sleep and irregular schedules along with the knowledge gaps BH-202 and\nEIHSO-203. To efficiently identify and mitigate behavioral health (BH) and performance risks during long term missions, a lunar\nhabitat requires passive and non-intrusive monitoring technology choices that inform key design decisions. Current methodologies that\nrely on periodic self assessments and wearable devices as observed in previous analog missions [1] introduce an avoidable cognitive\nand operational burden on the flight crew. Triboelectric nanogenerators have shown significant potential to be used in future space\n missions [2]. Applying this technology to flooring tiles enables passive health monitoring and data acquisition to inform a digital twin\nthat bridges an inaccessible physical infrastructure with real time operational analytics.\nA habitat wide digital twin synchronization driven by triboelectric kinetic energy harvesting tiles is thus proposed. The infrastructure\nimprovement transforms the physical flooring of the habitat, which is a fundamentally essential component, into a smart, self-powered\nsensor array that is capable of tracking routine human movements to efficiently synchronize habitat activities with the digital twin\nthat allows for advanced analyses without requiring manual inputs from the flight crew. By enabling in-depth gait analysis capabilities\nthrough measurement of step frequency, dwell times, transit speed, power generation, etc., the lunar habitat can continuously map\nneurobiological performance trends without active crew participation and resources. Making these tiles modular enables a forward\nthinking approach to maintenance by allowing individual units especially in high wear zones to be checked, repaired, upgraded and\neasily swapped out without requiring a system wide infrastructure overhaul or significant downtime.\nHowever, deploying this capability introduces a payload mass and volume penalty along with requiring protection against\nelectrostatically charged and abrasive lunar regolith. These concerns can be addressed by In-Situ Resource Utilization (ISRU) that\nuses lunar regolith based composites coupled with advanced onsite 3D printing technology [3]. Although the tiles are self powered, the\n additional integration into the digital twin and constant data acquisition would likely add to computational and bandwidth overhead.\nBy shifting from active monitoring to a completely passive self powered sensor grid, NASA gains a performance monitoring safety\nnet during communication blackouts and the power starved 14 day lunar night. This solution directly addresses knowledge gaps\nBH-202 by serving as a non intrusive habitat interface that passively monitors spatial crew behavior and EIHSO-203 by establishing\na self powered telemetry backbone that enables autonomous performance tracking during Earth independent operations with\nthe assumption that the data acquired through this interface is adequate to study neurobehavioral pacing, sleep deprivation, and operational fatigue trends.\nReferences:\n[1] Nasrini, J., Hermosillo, E., Dinges, D. F., Moore, T. M., Gur, R. C., & Basner, M. (2020). Cognitive performance during confinement\nand sleep restriction in NASA's Human Exploration Research Analog (HERA). Frontiers in physiology, 11, 394.\n[2] Shaukat, R. A., Rehman, M. M., Khan, M., Chang, R., Iorio, C. S., Samad, Y. A., & Shi, Y. (2026). Triboelectric nanogenerators for\nfuture space missions. Nano-Micro Letters, 18(1), 98.\n[3] Yohannan, A., Sonigara, K. K., Vaghasiya, J. V., & Pumera, M. (2026). Moon Regolith Simulant-Based All-3D-Printed Triboelectric\n Nanogenerator for Effective Mechanical Energy Conversion. Energy & Fuels, 40(7), 3551",
       "pdfUrl": "",
       "featured": false
     }
