@@ -20,13 +20,13 @@
     },
     "papers": {
       "topline": "Papers",
-      "title": "Selected papers.",
+      "title": "Featured Literature.",
       "lead": "Journal articles, conference papers, and preprints. Click a paper to open its PDF or read its text.",
       "empty": "No papers in this group yet."
     },
     "research": {
       "topline": "Projects",
-      "title": "Projects.",
+      "title": "Projects I have worked on.",
       "lead": "Work I have built",
       "outroKicker": "Next Project",
       "outroTitle": "Curious how these projects turn into papers?",
@@ -43,7 +43,7 @@
     "toolkit": {
       "topline": "Toolkit",
       "title": "Instruments of the trade.",
-      "lead": "The languages, tools, and methods I reach for when an orbit refuses to behave.",
+      "lead": "The languages, tools, and methods Ive used in my work.",
       "skillsKicker": "Experience",
       "skillsTitle": "Tools that turn equations into trajectories.",
       "awardsKicker": "Recognition",
@@ -54,7 +54,7 @@
     "github": {
       "topline": "GitHub · Open source",
       "title": "Code in the open.",
-      "lead": "Solvers, notebooks, and small tools I use in my own research. Fork them, open an issue, or send a better idea.",
+      "lead": "Tools I've develped to present my research. Fork them, open an issue, or send a better idea.",
       "cardTag": "GitHub profile",
       "visitCta": "Visit GitHub",
       "empty": "Repositories will appear here once they are added in the studio."
@@ -62,7 +62,7 @@
     "contact": {
       "eyebrow": "07 — Contact",
       "title": "Have an orbit worth chasing?",
-      "text": "I am always glad to hear about hard trajectory problems, research collaborations, and talks. Send a note and I will reply within a few days.",
+      "text": "I am always open to collaborate and connect, reach out and say hi!",
       "emailCta": "Email me",
       "copyCta": "Copy email",
       "cvCta": "View CV",
