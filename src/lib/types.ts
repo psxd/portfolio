@@ -93,12 +93,12 @@ export interface GithubInfo {
 export interface SiteCopy {
   header: { cta: string; ctaSub: string; subAllPapers: string; subAbout: string; mobileKicker: string };
   hero: { topline: string; idLabel: string; scroll: string; primaryCta: string; secondaryCta: string };
-  papers: { topline: string; title: string; lead: string; empty: string };
-  research: { topline: string; title: string; lead: string; outroKicker: string; outroTitle: string; outroCta: string; railHint: string };
-  journey: { topline: string; title: string; lead: string; quote: string; empty: string };
-  toolkit: { topline: string; title: string; lead: string; skillsKicker: string; skillsTitle: string; awardsKicker: string; awardsTitle: string; noteKicker: string; noteCta: string };
-  github: { topline: string; title: string; lead: string; cardTag: string; visitCta: string; empty: string };
-  contact: { eyebrow: string; title: string; text: string; emailCta: string; copyCta: string; cvCta: string; emailLabel: string; sideLabel: string };
+  papers: { topline: string; title: string; empty: string };
+  research: { topline: string; title: string; outroKicker: string; outroTitle: string; outroCta: string; railHint: string };
+  journey: { topline: string; title: string; empty: string };
+  toolkit: { topline: string; title: string; skillsKicker: string; skillsTitle: string; awardsKicker: string; awardsTitle: string; noteKicker: string; noteCta: string };
+  github: { topline: string; title: string; cardTag: string; visitCta: string; empty: string };
+  contact: { eyebrow: string; title: string; emailCta: string; copyCta: string; cvCta: string; emailLabel: string; sideLabel: string };
   footer: { brandSub: string; note: string };
   paper: { back: string; readPdf: string; abstractKicker: string; abstractHeading: string; referencesKicker: string; prevLabel: string; nextLabel: string };
 }

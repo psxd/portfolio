@@ -42,7 +42,6 @@ const GROUPS: Array<{ key: GroupKey; title: string; subtitle: string; fields: Fi
     fields: [
       { key: 'topline', label: 'Section label' },
       { key: 'title', label: 'Heading' },
-      { key: 'lead', label: 'Intro text', long: true },
       { key: 'empty', label: 'Text when a filter has no papers' },
     ],
   },
@@ -53,7 +52,6 @@ const GROUPS: Array<{ key: GroupKey; title: string; subtitle: string; fields: Fi
     fields: [
       { key: 'topline', label: 'Section label' },
       { key: 'title', label: 'Heading' },
-      { key: 'lead', label: 'Intro text', long: true },
       { key: 'outroKicker', label: 'Last card small label' },
       { key: 'outroTitle', label: 'Last card heading', long: true },
       { key: 'outroCta', label: 'Last card button' },
@@ -67,8 +65,6 @@ const GROUPS: Array<{ key: GroupKey; title: string; subtitle: string; fields: Fi
     fields: [
       { key: 'topline', label: 'Section label' },
       { key: 'title', label: 'Heading' },
-      { key: 'lead', label: 'Intro text', long: true },
-      { key: 'quote', label: 'Quote', long: true },
       { key: 'empty', label: 'Text when there are no entries' },
     ],
   },
@@ -79,7 +75,6 @@ const GROUPS: Array<{ key: GroupKey; title: string; subtitle: string; fields: Fi
     fields: [
       { key: 'topline', label: 'Section label' },
       { key: 'title', label: 'Heading' },
-      { key: 'lead', label: 'Intro text', long: true },
       { key: 'skillsKicker', label: 'Skills card small label' },
       { key: 'skillsTitle', label: 'Skills card heading' },
       { key: 'awardsKicker', label: 'Awards card small label' },
@@ -95,7 +90,6 @@ const GROUPS: Array<{ key: GroupKey; title: string; subtitle: string; fields: Fi
     fields: [
       { key: 'topline', label: 'Section label' },
       { key: 'title', label: 'Heading' },
-      { key: 'lead', label: 'Intro text', long: true },
       { key: 'cardTag', label: 'Profile card small label' },
       { key: 'visitCta', label: 'Profile card button' },
       { key: 'empty', label: 'Text when there are no repositories' },
@@ -108,7 +102,6 @@ const GROUPS: Array<{ key: GroupKey; title: string; subtitle: string; fields: Fi
     fields: [
       { key: 'eyebrow', label: 'Small label' },
       { key: 'title', label: 'Heading' },
-      { key: 'text', label: 'Text', long: true },
       { key: 'emailCta', label: 'Email button' },
       { key: 'copyCta', label: 'Copy email button' },
       { key: 'cvCta', label: 'CV button' },
