@@ -114,10 +114,12 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
           <p class="hero-intro hero-anim" set:html={richText(profile.heroIntro)} />
 
           <div class="hero-actions hero-anim">
-            <a class="btn btn--ink" href="#papers">
-              <span>{copy.hero.primaryCta}</span>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
+            {cvUrl && (
+              <a class="btn btn--ink" href={cvUrl} target="_blank" rel="noopener noreferrer">
+                <span>{copy.hero.primaryCta}</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+            )}
             <a class="btn btn--ghost" href="#contact">
               <span>{copy.hero.secondaryCta}</span>
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5h11v7h-11zM3 5l5 3.6L13 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>

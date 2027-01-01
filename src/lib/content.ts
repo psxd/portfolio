@@ -27,7 +27,7 @@ export const DEFAULT_COPY: SiteCopy = {
     topline: 'About',
     idLabel: 'Portfolio',
     scroll: 'Scroll to explore',
-    primaryCta: 'Read the papers',
+    primaryCta: 'View CV',
     secondaryCta: 'Get in touch',
   },
   papers: {
