@@ -53,11 +53,11 @@ export default function ProfileTab({ draft, setDraft }: TabProps) {
           <Input label="Email" type="email" value={profile.email} onInput={(v) => setProfile('email', v)} placeholder="you@example.com" />
           <Input label="Availability" value={profile.availability} onInput={(v) => setProfile('availability', v)} placeholder="Open to research collaborations" hint="Shown in the hero status pill and the Currently card." />
           <Input
-            label="CV link (optional)"
+            label="Resume link (optional)"
             value={profile.cvUrl}
             onInput={(v) => setProfile('cvUrl', v)}
             placeholder="cv.pdf or https://…"
-            hint="Put a PDF in the public folder and write cv.pdf here, or paste a full link. Leave empty to hide the CV button."
+            hint="Put a PDF in the public folder and write cv.pdf here, or paste a full link. Leave empty to hide the Resume button."
           />
         </div>
       </Card>

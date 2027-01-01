@@ -104,7 +104,7 @@ const GROUPS: Array<{ key: GroupKey; title: string; subtitle: string; fields: Fi
       { key: 'title', label: 'Heading' },
       { key: 'emailCta', label: 'Email button' },
       { key: 'copyCta', label: 'Copy email button' },
-      { key: 'cvCta', label: 'CV button' },
+      { key: 'cvCta', label: 'Resume button' },
       { key: 'emailLabel', label: 'Email row label' },
       { key: 'sideLabel', label: 'Social links label' },
     ],

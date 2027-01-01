@@ -27,7 +27,7 @@ export const DEFAULT_COPY: SiteCopy = {
     topline: 'About',
     idLabel: 'Portfolio',
     scroll: 'Scroll to explore',
-    primaryCta: 'View CV',
+    primaryCta: 'View Resume',
     secondaryCta: 'Get in touch',
   },
   papers: {
@@ -70,7 +70,7 @@ export const DEFAULT_COPY: SiteCopy = {
     title: 'Contact',
     emailCta: 'Email me',
     copyCta: 'Copy email',
-    cvCta: 'View CV',
+    cvCta: 'View Resume',
     emailLabel: 'Direct line',
     sideLabel: 'Find me elsewhere',
   },

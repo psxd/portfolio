@@ -6,7 +6,7 @@ import { content, homeHref, resolveHref } from '../lib/content';
 
 const { profile, copy } = content;
 const cvPdfHref = profile.cvUrl ? resolveHref(profile.cvUrl) : '';
-const pageTitle = `CV — ${profile.name || 'Portfolio'}`;
+const pageTitle = `Resume — ${profile.name || 'Portfolio'}`;
 ---
 
 <BaseLayout title={pageTitle} description={content.meta.description} bodyClass="paper-doc-body" plain>
@@ -16,12 +16,12 @@ const pageTitle = `CV — ${profile.name || 'Portfolio'}`;
       <a class="paper-doc-back" href={homeHref('about')}>
         <span aria-hidden="true">←</span> {copy.paper.back}
       </a>
-      <span class="paper-doc-title">CV</span>
+      <span class="paper-doc-title">Resume</span>
     </div>
     {cvPdfHref ? (
-      <iframe class="paper-doc-frame" src={cvPdfHref} title="CV (PDF)"></iframe>
+      <iframe class="paper-doc-frame" src={cvPdfHref} title="Resume (PDF)"></iframe>
     ) : (
-      <p class="paper-empty">The CV has not been added yet.</p>
+      <p class="paper-empty">The resume has not been added yet.</p>
     )}
   </main>
   <script>
