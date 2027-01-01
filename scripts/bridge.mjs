@@ -118,8 +118,9 @@ const cycle = () => {
       try {
         git(['push', 'origin', 'HEAD:main']);
         log('Push done.');
-      } catch {
-        log('Push failed. The bridge will retry.');
+      } catch (error) {
+        const detail = String(error?.stderr || error?.message || '').trim().split('\n')[0];
+        log(`Push failed (${detail || 'no detail'}). The bridge will retry.`);
       }
     }
   }
