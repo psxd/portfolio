@@ -26,7 +26,7 @@
     "research": {
       "topline": "Projects",
       "title": "Projects",
-      "outroKicker": "Next orbit",
+      "outroKicker": "Next Project",
       "outroTitle": "Curious how these projects turn into papers?",
       "outroCta": "Browse the papers",
       "railHint": "Drag or scroll to pan"
@@ -71,9 +71,9 @@
       "readPdf": "Read the PDF",
       "abstractKicker": "01 — Overview",
       "abstractHeading": "",
+      "referencesKicker": "References",
       "prevLabel": "← Previous paper",
-      "nextLabel": "Next paper →",
-      "referencesKicker": "References"
+      "nextLabel": "Next paper →"
     }
   },
   "profile": {
@@ -81,12 +81,12 @@
     "role": "Aerospace Engineering Graduate Student",
     "focus": "",
     "kicker": "",
-    "heroLine1": "",
-    "heroLine2": "",
-    "heroIntro": "",
+    "heroLine1": ".",
+    "heroLine2": "z",
+    "heroIntro": ".",
     "summary": "",
-    "location": "Georgia Institute of Technology · Engineering Space Policy Lab (ESPL)",
-    "email": "",
+    "location": "[Georgia Institute of Technology](https://www.gatech.edu/) · Engineering Space Policy Lab (ESPL)",
+    "email": "pradosh@gatech.edu",
     "availability": "",
     "cvUrl": "",
     "socials": [
