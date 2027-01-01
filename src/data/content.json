@@ -174,6 +174,21 @@
       "references": [],
       "pdfUrl": "/pdfs/paper-2-9609245d.pdf",
       "featured": false
+    },
+    {
+      "id": 3,
+      "title": "Analysis of N-Body Gravity and J2 Perturbations on Orbital Trajectories",
+      "authors": "Pradosh Sivaramkumar",
+      "venue": "Journal of Aeronautics, Astronautics and Aviation",
+      "doiUrl": "https://doi.org/10.6125/JoAAA.202507_57(7S).06",
+      "year": "2026",
+      "status": "Published",
+      "tags": [],
+      "contentHeading": "",
+      "content": "",
+      "references": [],
+      "pdfUrl": "/pdfs/paper-3-3c9b276c.pdf",
+      "featured": false
     }
   ],
   "journey": [
