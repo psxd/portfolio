@@ -79,14 +79,15 @@ const cycle = () => {
   }
 
   const head = git(['rev-parse', 'HEAD']);
-  const remote = git(['rev-parse', 'origin/main']);
+  // FETCH_HEAD holds the tip of origin/main, even when the clone has no remote-tracking ref.
+  const remote = git(['rev-parse', 'FETCH_HEAD']);
 
   if (head !== remote) {
-    if (succeeds(['merge-base', '--is-ancestor', 'HEAD', 'origin/main'])) {
+    if (succeeds(['merge-base', '--is-ancestor', 'HEAD', remote])) {
       // Local is behind: fast-forward to the commits on GitHub.
       log('New commits on origin/main. Pulling them.');
       try {
-        git(['pull', '--ff-only', 'origin', 'main']);
+        git(['merge', '--ff-only', remote]);
       } catch {
         log('Could not fast-forward. Merge or rebase by hand, then restart the bridge.');
         return false;
@@ -104,15 +105,15 @@ const cycle = () => {
         return false;
       }
       if (commitAll('Rebuild site output')) log('Committed the rebuilt files.');
-    } else if (!succeeds(['merge-base', '--is-ancestor', 'origin/main', 'HEAD'])) {
+    } else if (!succeeds(['merge-base', '--is-ancestor', remote, 'HEAD'])) {
       log('Local and origin/main have different commits. Merge them by hand, then restart the bridge.');
       return false;
     }
   }
 
   // Push anything that is still only local.
-  if (succeeds(['merge-base', '--is-ancestor', 'origin/main', 'HEAD'])) {
-    if (git(['rev-parse', 'HEAD']) !== git(['rev-parse', 'origin/main'])) {
+  if (succeeds(['merge-base', '--is-ancestor', remote, 'HEAD'])) {
+    if (git(['rev-parse', 'HEAD']) !== git(['rev-parse', 'FETCH_HEAD'])) {
       log('Pushing local commits to origin/main...');
       try {
         git(['push', 'origin', 'HEAD:main']);
