@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import '../styles/paper.css';
+import { content, homeHref, resolveHref } from '../lib/content';
+
+const { profile, copy } = content;
+const cvPdfHref = profile.cvUrl ? resolveHref(profile.cvUrl) : '';
+const pageTitle = `CV — ${profile.name || 'Portfolio'}`;
+---
+
+<BaseLayout title={pageTitle} description={content.meta.description} bodyClass="paper-doc-body" plain>
+  <Header isHome={false} />
+  <main id="main" class="paper-doc">
+    <div class="paper-doc-bar">
+      <a class="paper-doc-back" href={homeHref('about')}>
+        <span aria-hidden="true">←</span> {copy.paper.back}
+      </a>
+      <span class="paper-doc-title">CV</span>
+    </div>
+    {cvPdfHref ? (
+      <iframe class="paper-doc-frame" src={cvPdfHref} title="CV (PDF)"></iframe>
+    ) : (
+      <p class="paper-empty">The CV has not been added yet.</p>
+    )}
+  </main>
+  <script>
+    const setDocTop = () => {
+      const header = document.querySelector('[data-header]');
+      const height = header instanceof HTMLElement ? header.offsetHeight : 0;
+      document.documentElement.style.setProperty('--paper-doc-top', `${height}px`);
+    };
+    setDocTop();
+    window.addEventListener('resize', setDocTop, { passive: true });
+    const docHeader = document.querySelector('[data-header]');
+    if (docHeader instanceof HTMLElement && 'ResizeObserver' in window) {
+      new ResizeObserver(setDocTop).observe(docHeader);
+    }
+  </script>
+</BaseLayout>
