@@ -47,22 +47,41 @@ const arrowIcon = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path
 <BaseLayout title={pageTitle} description={pageDescription} bodyClass={pdfHref ? 'paper-doc-body' : undefined} plain>
   {pdfHref ? (
     /* A paper with a PDF shows the PDF itself, hosted at /pdfs/ in this portfolio. */
+    <>
+    <Header isHome={false} />
     <main id="main" class="paper-doc">
       <div class="paper-doc-bar">
         <a class="paper-doc-back" href={homeHref('papers')}>
           <span aria-hidden="true">←</span> {copy.paper.back}
         </a>
         <span class="paper-doc-title">{paper.title}</span>
-        <a class="paper-doc-open" href={pdfHref} target="_blank" rel="noopener noreferrer">
-          <span>{copy.paper.readPdf}</span>
-          <Fragment set:html={arrowIcon} />
-        </a>
+        {next && (
+          <a class="paper-doc-open" href={href(`paper${next.id}`)}>
+            <span>{copy.paper.nextLabel}</span>
+            <Fragment set:html={arrowIcon} />
+          </a>
+        )}
       </div>
       <iframe class="paper-doc-frame" src={pdfHref} title={`${paper.title} (PDF)`}></iframe>
     </main>
+    <script>
+      import '../scripts/paper';
+      const setDocTop = () => {
+        const header = document.querySelector('[data-header]');
+        const height = header instanceof HTMLElement ? header.offsetHeight : 0;
+        document.documentElement.style.setProperty('--paper-doc-top', `${height}px`);
+      };
+      setDocTop();
+      window.addEventListener('resize', setDocTop, { passive: true });
+      const docHeader = document.querySelector('[data-header]');
+      if (docHeader instanceof HTMLElement && 'ResizeObserver' in window) {
+        new ResizeObserver(setDocTop).observe(docHeader);
+      }
+    </script>
+    </>
   ) : (
   <>
-  <Header isHome={false} minimal />
+  <Header isHome={false} />
   <main id="main" class="paper-page">
     <article>
       <!-- ============ Hero ============ -->

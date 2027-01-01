@@ -844,9 +844,11 @@
 .paper-doc {
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
   height: 100vh;
   height: 100dvh;
   width: 100%;
+  padding-top: var(--paper-doc-top, 0px);
   background: var(--paper);
 }
 
