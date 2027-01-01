@@ -1,7 +1,8 @@
 /*
  * Floating background field: ink debris dots and gray hand-drawn space objects
- * (satellites, planets, comets, rockets, moons, stars) drift on slow Kepler orbits
- * across the whole viewport, on every page. The canvas is fixed behind the page content.
+ * (satellites, planets, comets, rockets, moons, stars) plus astronaut cats, dogs,
+ * dolphins, and horses drift on slow Kepler orbits across the whole viewport, on
+ * every page. The canvas is fixed behind the page content.
  */
 
 interface OrbitBody {
@@ -92,9 +93,10 @@ function orbitPoint(body: OrbitBody, meanAnomaly: number, cx: number, cy: number
 
 /* ---------- Hand-drawn space drawings (gray line art) ---------- */
 
-// Drawing kinds, in pick order: satellite, comet, ringed planet, rocket, moon, star.
-const KIND_EXTENT = [13, 9, 11, 10, 6.5, 6.5];
-const KIND_SCALE = [1, 0.85, 0.95, 0.8, 0.75, 0.6];
+// Drawing kinds, in pick order: satellite, comet, ringed planet, rocket, moon, star,
+// then astronaut cat, dog, dolphin, and horse.
+const KIND_EXTENT = [13, 9, 11, 10, 6.5, 6.5, 14, 14.5, 16, 15];
+const KIND_SCALE = [1, 0.85, 0.95, 0.8, 0.75, 0.6, 1.05, 1.05, 1, 1.05];
 
 function fract(x: number): number {
   return x - Math.floor(x);
@@ -246,13 +248,204 @@ function drawStar(ctx: CanvasRenderingContext2D): void {
   ctx.stroke();
 }
 
+function drawAstroCat(ctx: CanvasRenderingContext2D, seed: number): void {
+  // Helmet bubble and head.
+  ctx.beginPath();
+  ctx.arc(0, -3, 8.6, 0, TAU);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, -3, 4.6, 0, TAU);
+  ctx.stroke();
+  // Ears.
+  ctx.beginPath();
+  ctx.moveTo(-4.4, -5.2);
+  ctx.lineTo(-5.4, -8.4);
+  ctx.lineTo(-1.6, -7.2);
+  ctx.moveTo(4.4, -5.2);
+  ctx.lineTo(5.4, -8.4);
+  ctx.lineTo(1.6, -7.2);
+  ctx.stroke();
+  // Eyes, nose, and whiskers.
+  ctx.beginPath();
+  ctx.arc(-1.8, -3.2, 0.7, 0, TAU);
+  ctx.moveTo(2.5, -3.2);
+  ctx.arc(1.8, -3.2, 0.7, 0, TAU);
+  ctx.moveTo(-0.9, -1.9);
+  ctx.lineTo(0, -1);
+  ctx.lineTo(0.9, -1.9);
+  sketchLine(ctx, -3, -2.4, -6.4, -2.9, seed, 20);
+  sketchLine(ctx, -3, -1.5, -6.4, -0.7, seed, 21);
+  sketchLine(ctx, 3, -2.4, 6.4, -2.9, seed, 22);
+  sketchLine(ctx, 3, -1.5, 6.4, -0.7, seed, 23);
+  ctx.stroke();
+  // Suit body, chest panel, and arms.
+  ctx.beginPath();
+  ctx.moveTo(-4.6, 4.6);
+  ctx.quadraticCurveTo(-6, 9.4, -4, 12.4);
+  ctx.lineTo(4, 12.4);
+  ctx.quadraticCurveTo(6, 9.4, 4.6, 4.6);
+  ctx.stroke();
+  sketchRect(ctx, -2.4, 6.6, 4.8, 3.2, seed, 5);
+  ctx.beginPath();
+  sketchLine(ctx, -4.8, 6.2, -8.2, 8.8, seed, 10);
+  sketchLine(ctx, 4.8, 6.2, 8.2, 8.8, seed, 11);
+  ctx.stroke();
+}
+
+function drawAstroDog(ctx: CanvasRenderingContext2D, seed: number): void {
+  // Helmet bubble and head.
+  ctx.beginPath();
+  ctx.arc(0, -3, 8.6, 0, TAU);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, -3, 4.6, 0, TAU);
+  ctx.stroke();
+  // Floppy ears.
+  ctx.beginPath();
+  ctx.moveTo(-4.2, -5.4);
+  ctx.quadraticCurveTo(-7.4, -4.2, -6.8, 0.2);
+  ctx.quadraticCurveTo(-6.8, 1.6, -5.2, 0.8);
+  ctx.moveTo(4.2, -5.4);
+  ctx.quadraticCurveTo(7.4, -4.2, 6.8, 0.2);
+  ctx.quadraticCurveTo(6.8, 1.6, 5.2, 0.8);
+  ctx.stroke();
+  // Snout, nose, and eyes.
+  ctx.beginPath();
+  ctx.ellipse(0, 0.4, 2.4, 1.8, 0, 0, TAU);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, -0.5, 0.7, 0, TAU);
+  ctx.moveTo(-1.1, -3.7);
+  ctx.arc(-1.8, -3.7, 0.7, 0, TAU);
+  ctx.moveTo(2.5, -3.7);
+  ctx.arc(1.8, -3.7, 0.7, 0, TAU);
+  ctx.stroke();
+  // Suit body, chest panel, and arms.
+  ctx.beginPath();
+  ctx.moveTo(-4.6, 4.6);
+  ctx.quadraticCurveTo(-6, 9.4, -4, 12.4);
+  ctx.lineTo(4, 12.4);
+  ctx.quadraticCurveTo(6, 9.4, 4.6, 4.6);
+  ctx.stroke();
+  sketchRect(ctx, -2.4, 6.6, 4.8, 3.2, seed, 6);
+  ctx.beginPath();
+  sketchLine(ctx, -4.8, 6.2, -8.2, 8.8, seed, 12);
+  sketchLine(ctx, 4.8, 6.2, 8.2, 8.8, seed, 13);
+  ctx.stroke();
+}
+
+function drawAstroDolphin(ctx: CanvasRenderingContext2D, seed: number): void {
+  // Helmet bubble around the head.
+  ctx.beginPath();
+  ctx.arc(8, -2.6, 5.2, 0, TAU);
+  ctx.stroke();
+  // Back and forehead.
+  ctx.beginPath();
+  ctx.moveTo(12.2, -1.2);
+  ctx.quadraticCurveTo(10.5, -5.8, 5.6, -6.2);
+  ctx.quadraticCurveTo(-1, -7.2, -7, -4.2);
+  ctx.quadraticCurveTo(-10, -2.8, -12.6, -4.6);
+  ctx.stroke();
+  // Tail flukes.
+  ctx.beginPath();
+  ctx.moveTo(-12.6, -4.6);
+  ctx.quadraticCurveTo(-14.4, -7.4, -15.6, -6.4);
+  ctx.moveTo(-12.6, -4.6);
+  ctx.quadraticCurveTo(-13.6, -1.4, -15, -1.2);
+  ctx.stroke();
+  // Dorsal fin.
+  ctx.beginPath();
+  ctx.moveTo(-1.6, -6.6);
+  ctx.quadraticCurveTo(0.4, -11.2, 3.4, -6.8);
+  ctx.stroke();
+  // Belly line.
+  ctx.beginPath();
+  ctx.moveTo(12.2, -1.2);
+  ctx.quadraticCurveTo(10.4, 1.4, 6.4, 2.2);
+  ctx.quadraticCurveTo(0, 3.6, -5.6, 1.4);
+  ctx.quadraticCurveTo(-9.4, 0, -12.6, -4.6);
+  ctx.stroke();
+  // Flipper.
+  ctx.beginPath();
+  ctx.moveTo(2.6, 2.2);
+  ctx.quadraticCurveTo(2.2, 5.8, 0, 6.8);
+  ctx.quadraticCurveTo(-1.6, 4.6, -1.4, 2.8);
+  ctx.stroke();
+  // Eye and smile.
+  ctx.beginPath();
+  ctx.arc(8, -2.8, 0.7, 0, TAU);
+  ctx.stroke();
+  ctx.beginPath();
+  sketchLine(ctx, 11.4, -0.9, 8.6, -0.8, seed, 3);
+  ctx.stroke();
+}
+
+function drawAstroHorse(ctx: CanvasRenderingContext2D, seed: number): void {
+  // Helmet bubble.
+  ctx.beginPath();
+  ctx.arc(0, -3, 9, 0, TAU);
+  ctx.stroke();
+  // Ears.
+  ctx.beginPath();
+  ctx.moveTo(-3.2, -7);
+  ctx.lineTo(-4.4, -10.8);
+  ctx.lineTo(-1.2, -8.6);
+  ctx.moveTo(3.2, -7);
+  ctx.lineTo(4.4, -10.8);
+  ctx.lineTo(1.2, -8.6);
+  ctx.stroke();
+  // Long face.
+  ctx.beginPath();
+  ctx.moveTo(-4.2, -6.6);
+  ctx.quadraticCurveTo(-4.6, -2.4, -2.6, 0.8);
+  ctx.quadraticCurveTo(-1.8, 2.2, 0, 2.2);
+  ctx.quadraticCurveTo(1.8, 2.2, 2.6, 0.8);
+  ctx.quadraticCurveTo(4.6, -2.4, 4.2, -6.6);
+  ctx.stroke();
+  // Muzzle, eyes, nostrils, and mane strokes.
+  ctx.beginPath();
+  ctx.ellipse(0, 0.4, 2.2, 1.5, 0, 0, TAU);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(-2.4, -3.4, 0.7, 0, TAU);
+  ctx.moveTo(3.1, -3.4);
+  ctx.arc(2.4, -3.4, 0.7, 0, TAU);
+  ctx.moveTo(-0.6, 0.4);
+  ctx.arc(-1, 0.4, 0.4, 0, TAU);
+  ctx.moveTo(1.1, 0.4);
+  ctx.arc(0.8, 0.4, 0.3, 0, TAU);
+  sketchLine(ctx, -1.4, -8.2, -0.4, -5.2, seed, 30);
+  sketchLine(ctx, 0, -8.4, 0.2, -5, seed, 31);
+  sketchLine(ctx, 1.4, -8.2, 0.6, -5.2, seed, 32);
+  ctx.stroke();
+  // Suit collar, body, chest panel, and arms.
+  ctx.beginPath();
+  ctx.ellipse(0, 5.8, 4.6, 1.4, 0, 0, TAU);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-4.6, 6.4);
+  ctx.quadraticCurveTo(-6, 10, -4, 12.8);
+  ctx.lineTo(4, 12.8);
+  ctx.quadraticCurveTo(6, 10, 4.6, 6.4);
+  ctx.stroke();
+  sketchRect(ctx, -2.4, 8, 4.8, 3, seed, 8);
+  ctx.beginPath();
+  sketchLine(ctx, -4.8, 7.4, -8.4, 9.6, seed, 14);
+  sketchLine(ctx, 4.8, 7.4, 8.4, 9.6, seed, 15);
+  ctx.stroke();
+}
+
 function drawKind(ctx: CanvasRenderingContext2D, kind: number, seed: number): void {
   if (kind === 0) drawSatellite(ctx, seed);
   else if (kind === 1) drawComet(ctx, seed);
   else if (kind === 2) drawPlanet(ctx, seed);
   else if (kind === 3) drawRocket(ctx, seed);
   else if (kind === 4) drawMoon(ctx);
-  else drawStar(ctx);
+  else if (kind === 5) drawStar(ctx);
+  else if (kind === 6) drawAstroCat(ctx, seed);
+  else if (kind === 7) drawAstroDog(ctx, seed);
+  else if (kind === 8) drawAstroDolphin(ctx, seed);
+  else drawAstroHorse(ctx, seed);
 }
 
 function initField(canvas: HTMLCanvasElement): void {
@@ -351,7 +544,21 @@ function initField(canvas: HTMLCanvasElement): void {
       const argP = rand() * TAU;
       const n = 0.035 * Math.pow(refA / a, 1.5) * (rand() < 0.2 ? -1 : 1);
       const pick = rand();
-      const kind = pick < 0.32 ? 0 : pick < 0.5 ? 1 : pick < 0.66 ? 2 : pick < 0.8 ? 3 : pick < 0.9 ? 4 : 5;
+      // The first four drawings are always the four astronaut animals.
+      const kind =
+        i < 4
+          ? 6 + i
+          : pick < 0.32
+            ? 0
+            : pick < 0.5
+              ? 1
+              : pick < 0.66
+                ? 2
+                : pick < 0.8
+                  ? 3
+                  : pick < 0.9
+                    ? 4
+                    : 5;
       drawings.push({
         a,
         e,
@@ -388,10 +595,12 @@ function initField(canvas: HTMLCanvasElement): void {
     last = now;
     const still = reduceMotion.matches || document.documentElement.classList.contains('a11y-reduce-motion');
     if (!still) time += dt;
-    pointerX += (targetX - pointerX) * 0.05;
-    pointerY += (targetY - pointerY) * 0.05;
-    const px = still ? 0 : pointerX * 10;
-    const py = still ? 0 : pointerY * 8;
+    // Follow the pointer quickly so the field tilts with small mouse moves.
+    const follow = 1 - Math.exp(-10 * dt);
+    pointerX += (targetX - pointerX) * follow;
+    pointerY += (targetY - pointerY) * follow;
+    const px = still ? 0 : pointerX * 26;
+    const py = still ? 0 : pointerY * 20;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
@@ -403,7 +612,7 @@ function initField(canvas: HTMLCanvasElement): void {
 
     const spring = 5.5;
     const damp = Math.exp(-2.4 * dt);
-    const radius = 135;
+    const radius = 190;
 
     // Move a body's pointer offset: hold still while dragged or parked after a drop,
     // and get pushed away when the pointer passes near.
@@ -433,11 +642,11 @@ function initField(canvas: HTMLCanvasElement): void {
           const near = f * f;
           const inv = dist > 0.001 ? 1 / dist : 0;
           // Soft push away from the pointer.
-          ax += rx * inv * near * 420;
-          ay += ry * inv * near * 420;
-          // Carry bodies a little with the pointer motion.
-          ax += pointer.vx * near * 1.4;
-          ay += pointer.vy * near * 1.4;
+          ax += rx * inv * near * 760;
+          ay += ry * inv * near * 760;
+          // Carry bodies with the pointer motion.
+          ax += pointer.vx * near * 2.6;
+          ay += pointer.vy * near * 2.6;
         }
       }
       d.vx = (d.vx + ax * dt) * damp;
@@ -644,8 +853,8 @@ function initField(canvas: HTMLCanvasElement): void {
           const dtm = Math.min(0.1, Math.max(0.004, (now - pointer.lastT) / 1000));
           const vx = Math.max(-2400, Math.min(2400, (event.clientX - pointer.lastX) / dtm));
           const vy = Math.max(-2400, Math.min(2400, (event.clientY - pointer.lastY) / dtm));
-          pointer.vx += (vx - pointer.vx) * 0.35;
-          pointer.vy += (vy - pointer.vy) * 0.35;
+          pointer.vx += (vx - pointer.vx) * 0.55;
+          pointer.vy += (vy - pointer.vy) * 0.55;
         }
         pointer.x = event.clientX;
         pointer.y = event.clientY;
