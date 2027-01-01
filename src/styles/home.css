@@ -160,6 +160,12 @@
   color: var(--ink-3);
 }
 
+.hero-id a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .hero-title {
   margin-top: 12px;
   font-family: var(--font-display);

@@ -27,7 +27,7 @@ const focus = splitKicker(profile.kicker);
 const socials = profile.socials.filter((social) => social.label && safeUrl(social.url));
 const email = profile.email;
 const cvUrl = profile.cvUrl ? resolveHref(profile.cvUrl) : '';
-const year = new Date().getFullYear();
+const updated = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date());
 
 const words = (value: string): string[] => value.trim().split(/\s+/).filter(Boolean);
 const fullName = profile.name || 'Your Name';
@@ -90,11 +90,11 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
           <p class="hero-id hero-anim">
             <strong>{copy.hero.idLabel}</strong>
             <span class="slash">/</span>
-            <span>Vol. {year}</span>
+            <span>Last updated {updated}</span>
             {profile.location && (
               <>
                 <span class="slash">/</span>
-                <span>{profile.location}</span>
+                <span set:html={richText(profile.location)} />
               </>
             )}
           </p>
