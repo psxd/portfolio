@@ -2203,6 +2203,12 @@
   letter-spacing: -0.015em;
 }
 
+/* Skills title sits on one line at desktop widths. */
+.bento-skills .bento-card-title {
+  max-width: none;
+  font-size: clamp(1.3rem, 1.8vw, 1.95rem);
+}
+
 .bento-card-title em {
   font-style: italic;
 }
