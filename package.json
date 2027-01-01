@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:root": "node scripts/build-root.mjs",
+    "bridge": "node scripts/bridge.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

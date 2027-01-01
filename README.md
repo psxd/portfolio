@@ -83,6 +83,30 @@ PDF upload works only with `npm run dev`, like publishing.
 - **Export JSON** downloads a backup of your content. **Import JSON** loads a backup into the draft. **Reset to published** discards the local draft.
 - Saving checks your content first. Missing names, bad email addresses, papers without titles or years, duplicate paper numbers, and unsafe links are listed before you can save.
 
+## Sync bridge
+
+The sync bridge keeps the local repository folder and GitHub in step. Run it in the folder where you run the studio:
+
+```bash
+npm run bridge
+```
+
+While it runs, it checks GitHub every 15 seconds:
+
+- **Direct commits on GitHub:** it pulls them fast-forward into the local folder, runs `npm run build:root` so the built root files match the new source, and commits the rebuilt files. The GitHub Actions workflow deploys the site at the same time.
+- **Local edits (for example, from the studio):** it rebuilds the site into the root, commits all local changes, and pushes them to `main`.
+- **New dependencies:** if a pulled commit changes `package.json` or `package-lock.json`, it runs `npm ci` before the build.
+
+If local and GitHub commits have moved apart, the bridge stops and asks you to merge or rebase by hand. It never force-pushes and never throws away local work. It uses the author `Pradosh Sivaramkumar <97172287+psxd@users.noreply.github.com>` for its commits.
+
+Run one pass only:
+
+```bash
+node scripts/bridge.mjs --once
+```
+
+Change the check interval (in seconds) with `BRIDGE_INTERVAL=30 npm run bridge`. Stop the bridge with Ctrl+C.
+
 ## Add a CV
 
 Put a PDF in the `public` folder, for example `public/cv.pdf`. Then set **CV link** in the studio Profile tab to `cv.pdf`. The contact panel shows a **View CV** button only when this field is filled. A full `https://` link also works.
