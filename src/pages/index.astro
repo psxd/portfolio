@@ -37,7 +37,7 @@ const line2 = [firstName];
 const githubUrl = github.profileUrl ? safeUrl(github.profileUrl) : github.username ? `https://github.com/${github.username}` : '';
 const githubExternal = isExternalUrl(githubUrl);
 const githubName = github.username || 'your-username';
-const githubIntro = github.intro || 'Open-source solvers, notebooks, and small tools from my research. Everything is open to read, run, and break.';
+const githubIntro = github.intro || '';
 const repoCount = github.repos.length;
 const parseStars = (value: string): number => {
   const match = value.trim().toLowerCase().match(/^([\d.]+)\s*([km])?/);
@@ -466,7 +466,7 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
                 {pulseDots.map((dot) => <span class="pulse-dot" style={`--o:${dot.o};--d:${dot.d};--dot:${dot.tone}`}></span>)}
               </div>
             </div>
-            <p class="github-card-note" set:html={richText(githubIntro)} />
+            {githubIntro && <p class="github-card-note" set:html={richText(githubIntro)} />}
             <div class="github-card-stats">
               <div class="github-stat">
                 <strong>{repoCount}</strong>

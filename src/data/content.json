@@ -48,7 +48,7 @@
     },
     "github": {
       "topline": "GitHub · Open source",
-      "title": "GitHub",
+      "title": "Code in the open",
       "cardTag": "GitHub profile",
       "visitCta": "Visit GitHub",
       "empty": "Repositories will appear here once they are added in the studio."
@@ -286,7 +286,7 @@
   "github": {
     "username": "psxd",
     "profileUrl": "https://github.com/psxd",
-    "intro": "I publish the code behind my papers and projects: orbital simulations, policy tools, data visualizers, and small experiments. Everything is open to read, run, and break.",
+    "intro": "",
     "repos": [
       {
         "name": "portfolio",

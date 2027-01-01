@@ -60,7 +60,7 @@ export const DEFAULT_COPY: SiteCopy = {
   },
   github: {
     topline: 'GitHub · Open source',
-    title: 'GitHub',
+    title: 'Code in the open',
     cardTag: 'GitHub profile',
     visitCta: 'Visit GitHub',
     empty: 'Repositories will appear here once they are added in the studio.',
