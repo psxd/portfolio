@@ -1,11 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <radialGradient id="planet" cx="35%" cy="30%" r="75%">
-      <stop offset="0" stop-color="#F2905F"/>
-      <stop offset="0.55" stop-color="#D5552E"/>
-      <stop offset="1" stop-color="#8A2D12"/>
-    </radialGradient>
-  </defs>
-  <rect width="64" height="64" rx="12" fill="#0A0A0A"/>
-  <circle cx="32" cy="32" r="16" fill="url(#planet)"/>
+  <rect width="64" height="64" fill="#000000"/>
+  <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="700" fill="#FFFFFF">P</text>
 </svg>
