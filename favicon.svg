@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="planet" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#F2905F"/>
+      <stop offset="0.55" stop-color="#D5552E"/>
+      <stop offset="1" stop-color="#8A2D12"/>
+    </radialGradient>
+  </defs>
   <rect width="64" height="64" rx="12" fill="#0A0A0A"/>
-  <ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(-28 32 32)" fill="none" stroke="#F4F4F0" stroke-width="4"/>
-  <circle cx="32" cy="32" r="7.5" fill="#D5552E"/>
-  <circle cx="53.2" cy="20.7" r="4.6" fill="#F4F4F0"/>
+  <ellipse cx="32" cy="32" rx="25" ry="8.5" transform="rotate(-24 32 32)" fill="none" stroke="#F4F4F0" stroke-width="2"/>
+  <circle cx="32" cy="32" r="7" fill="url(#planet)"/>
+  <circle cx="54.8" cy="21.8" r="2.8" fill="#F4F4F0"/>
 </svg>
