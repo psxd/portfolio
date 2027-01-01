@@ -16,7 +16,6 @@ import {
   formatPaperNumber,
   countLabel,
   PASTELS,
-  JOURNEY_TYPES,
   safeUrl,
   richText,
   plainText,
@@ -314,11 +313,6 @@ const presentFilters = filterOrder.filter((key) => paperGroups.includes(key));
             <span class="rule"></span>
           </div>
           <h2 class="journey-title" id="journey-title">{copy.journey.title}</h2>
-          {journey.length > 0 && (
-            <div class="journey-legend" aria-label="Entry types">
-              {JOURNEY_TYPES.map((type) => <span>{type}</span>)}
-            </div>
-          )}
         </div>
 
         {journey.length > 0 ? (
